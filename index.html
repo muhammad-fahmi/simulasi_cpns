@@ -1073,6 +1073,10 @@
             <strong>Sesi Ujian Sebelumnya Tersimpan:</strong> Anda memiliki sesi simulasi yang belum selesai (<span id="resume-meta-text"></span>). Anda dapat melanjutkan sesi tersebut atau memulai paket soal baru.
           </div>
 
+          <div class="notice-bar notice-bar--warning" style="margin-top: var(--space-lg);" id="landing-violation-notice" hidden>
+            <strong>Sesi Ujian Dihentikan:</strong> <span id="landing-violation-text"></span>
+          </div>
+
           <div class="landing-actions">
             <button type="button" class="btn btn--primary" id="btn-start-exam" onclick="startNewExam()">
               <span>Mulai Simulasi CAT 2026 (110 Soal Baru)</span>
@@ -3201,6 +3205,7 @@
         durationUsed: 0,
         violations: 0,
         away: false,
+        terminated: false,
         finished: false
       };
     }
@@ -3277,6 +3282,14 @@
         const answered = appState.activeExam.answers.filter(a => a !== null).length;
         const fObj = FORMASI_CONFIG.find(f => f.id === appState.activeExam.formasiId) || FORMASI_CONFIG[0];
         resumeMeta.textContent = `${fObj.nama}, dijawab ${answered}/110 soal, sisa waktu ${formatTime(appState.activeExam.remainingSec)}`;
+      }
+
+      const violationNotice = document.getElementById('landing-violation-notice');
+      const violationText = document.getElementById('landing-violation-text');
+      const terminated = !!(appState.activeExam && appState.activeExam.terminated);
+      if (violationNotice) violationNotice.hidden = !terminated;
+      if (terminated && violationText) {
+        violationText.textContent = `Sesi ujian dihentikan otomatis karena Anda meninggalkan halaman ujian sebanyak ${appState.activeExam.violations} kali (batas maksimal 3 kali). Silakan mulai simulasi baru apabila ingin mencoba kembali.`;
       }
     }
 
@@ -3388,7 +3401,7 @@
       if (detail) {
         detail.textContent = initial
           ? `Sesi ujian Anda sebelumnya terdeteksi meninggalkan halaman. Pelanggaran tercatat: ${exam.violations || 0} kali. Timer sedang dijeda.`
-          : `Halaman ujian kehilangan fokus. Pelanggaran tercatat: ${exam.violations || 0} kali. Timer telah dijeda dan akan berjalan lagi setelah Anda menekan tombol di bawah.`;
+          : `Halaman ujian kehilangan fokus. Pelanggaran tercatat: ${exam.violations || 0} dari 3 kali yang diizinkan. Timer telah dijeda dan akan berjalan lagi setelah Anda menekan tombol di bawah. Pelanggaran berikutnya akan menghentikan ujian dan mengembalikan Anda ke halaman awal.`;
       }
       overlay.hidden = false;
     }
@@ -3399,6 +3412,17 @@
       exam.away = true;
       exam.violations = (exam.violations || 0) + 1;
       stopTimer();
+
+      // Lebih dari 3 pelanggaran: ujian digugurkan dan kembali ke halaman awal.
+      if (exam.violations > 3) {
+        exam.finished = true;
+        exam.terminated = true;
+        exam.away = false;
+        switchView('landing');
+        renderLanding();
+        saveAppStateSafe();
+        return;
+      }
       saveAppStateSafe();
     }
 
