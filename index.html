@@ -2978,11 +2978,13 @@
           filled: startFilled,
           dot: false
         };
+        // Pengganggu sengaja dibuat hampir identik: beda rotasi satu langkah,
+        // isian, jumlah titik, atau kombinasi keduanya.
         const distractors = [
-          { ...ans, rot: (ans.rot + 90) % 360 },
+          { ...ans, rot: (ans.rot + stepRot) % 360 },
           { ...ans, filled: !ans.filled },
-          { ...ans, count: 4 },
-          { ...ans, rot: (ans.rot + 180) % 360, filled: !ans.filled }
+          { ...ans, count: ans.count - 1 },
+          { ...ans, rot: (ans.rot + stepRot * 2) % 360, filled: !ans.filled }
         ];
         const all = shuffleArray([ans, ...distractors]);
         const correctIdx = all.indexOf(ans);
@@ -3005,7 +3007,16 @@
         const oddCount = commonCount === 2 ? 4 : 2;
         const rots = [0, 90, 180, 270];
         const commonItems = rots.map(r => ({ shape, rot: r, count: commonCount, filled, dot: true, isOdd: false }));
-        const oddItem = { shape, rot: pick(rots), count: oddCount, filled: !filled, dot: true, isOdd: true };
+        // Bedakan hanya satu atribut agar gambar yang menyimpang tidak terlalu kasat mata.
+        const oddByCount = Math.random() > 0.5;
+        const oddItem = {
+          shape,
+          rot: pick(rots),
+          count: oddByCount ? oddCount : commonCount,
+          filled: oddByCount ? filled : !filled,
+          dot: true,
+          isOdd: true
+        };
         const all = shuffleArray([...commonItems, oddItem]);
         const correctIdx = all.findIndex(x => x.isOdd);
         return {
@@ -3016,7 +3027,7 @@
           optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot)),
           options: ['Gambar A', 'Gambar B', 'Gambar C', 'Gambar D', 'Gambar E'],
           correctIdx,
-          explanation: `Keempat gambar lainnya memiliki ${commonCount} titik penanda biru dan kondisi isian seragam, sedangkan pilihan benar memiliki ${oddCount} titik serta kondisi isian berlawanan.`
+          explanation: `Keempat gambar lainnya memiliki ${commonCount} titik penanda biru dan kondisi isian seragam. Pilihan benar menyimpang hanya pada ${oddByCount ? `jumlah titik (${oddCount})` : 'kondisi isian (berlawanan)'}, sehingga tampak hampir sama namun berbeda secara signifikan.`
         };
       }
     }
@@ -3351,11 +3362,12 @@
         optsEl.innerHTML = q.options.map((optText, oIdx) => {
           const isSel = chosen === oIdx;
           const svgHtml = q.optionsSvg ? `<div class="figural-box" style="flex-shrink:0;">${q.optionsSvg[oIdx]}</div>` : '';
+          const textHtml = q.optionsSvg ? '' : `<span class="option-text">${optText}</span>`;
           return `
-            <button type="button" class="option-btn ${isSel ? 'is-selected' : ''}" onclick="selectAnswer(${oIdx})" role="radio" aria-checked="${isSel}">
+            <button type="button" class="option-btn ${isSel ? 'is-selected' : ''}" onclick="selectAnswer(${oIdx})" role="radio" aria-checked="${isSel}" aria-label="${q.optionsSvg ? `Gambar pilihan ${letters[oIdx]}` : ''}">
               <span class="option-key">${letters[oIdx]}</span>
               ${svgHtml}
-              <span class="option-text">${q.optionsSvg ? `Pilihan ${letters[oIdx]}` : optText}</span>
+              ${textHtml}
             </button>
           `;
         }).join('');
@@ -3759,7 +3771,7 @@
               <div class="review-opt-main">
                 <span class="review-opt-key">${letters[oIdx]}.</span>
                 ${svgOpt}
-                <span>${q.optionsSvg ? `Pilihan ${letters[oIdx]}` : optText}</span>
+                ${q.optionsSvg ? '' : `<span>${optText}</span>`}
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">${badges}</div>
             </div>
