@@ -995,6 +995,7 @@
       <div class="masthead-meta">
         <span class="tag" id="header-paket-tag">Paket Soal: Dinamis 2026</span>
         <span class="tag tag--neutral" id="header-status-tag">Siap Ujian</span>
+        <span class="tag tag--neutral" id="header-source-tag">Sumber: Memuat soal online…</span>
       </div>
     </header>
 
@@ -1277,7 +1278,7 @@
 
     <footer class="app-footer">
       <span>Simulasi CAT SKD CPNS 2026 · Mengacu pada standar 110 soal (30 TWK, 35 TIU, 45 TKP) dan durasi 100 menit.</span>
-      <span>Sumber konseptual: Portal CAT BKN, KemenPAN-RB, &amp; modul latihan SKD nasional.</span>
+      <span>Konsep: Portal CAT BKN &amp; KemenPAN-RB · Bank soal online: repo publik lolos-cpns (terkonversi) + bank bawaan.</span>
     </footer>
   </div>
 
@@ -2561,6 +2562,70 @@
     ];
 
     // =========================================================================
+    // 4b. BANK SOAL ONLINE (dari repo publik, dimuat saat aplikasi dibuka)
+    //     Format JSON mengikuti format TWK_POOL / TKP_POOL / TIU_VERBAL_POOL.
+    // =========================================================================
+    const ONLINE_BANK_URL = 'https://raw.githubusercontent.com/muhammad-fahmi/simulasi_cpns/master/bank-soal-online.json';
+    const ONLINE_BANK = { twk: [], tiu: [], tkp: [], loaded: false, available: false };
+
+    function onlineBankCount() {
+      return ONLINE_BANK.twk.length + ONLINE_BANK.tiu.length + ONLINE_BANK.tkp.length;
+    }
+
+    function updateSourceTag() {
+      const el = document.getElementById('header-source-tag');
+      if (!el) return;
+      if (ONLINE_BANK.available && onlineBankCount() > 0) {
+        el.textContent = `Sumber: Online ${onlineBankCount()} soal + Bawaan`;
+        el.className = 'tag tag--positive';
+      } else {
+        el.textContent = 'Sumber: Soal Bawaan (offline)';
+        el.className = 'tag tag--neutral';
+      }
+    }
+
+    async function loadOnlineBank() {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        let res;
+        try {
+          res = await fetch(ONLINE_BANK_URL, { cache: 'no-store', signal: controller.signal });
+        } finally {
+          clearTimeout(timeoutId);
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const validTwkTiu = (arr) => (Array.isArray(arr) ? arr : []).filter(
+          q => Array.isArray(q) && q.length >= 6 && Array.isArray(q[3]) && q[3].length === 5 &&
+               Number.isInteger(q[4]) && q[4] >= 0 && q[4] <= 4
+        );
+        const validTkp = (arr) => (Array.isArray(arr) ? arr : []).filter(
+          q => Array.isArray(q) && q.length >= 5 && Array.isArray(q[3]) && q[3].length === 5 &&
+               q[3].every(o => Array.isArray(o) && o.length === 2 && Number.isFinite(o[1]))
+        );
+
+        const twk = validTwkTiu(data.twk);
+        const tiu = validTwkTiu(data.tiu);
+        const tkp = validTkp(data.tkp);
+        if (twk.length + tiu.length + tkp.length === 0) throw new Error('Bank soal online kosong');
+
+        ONLINE_BANK.twk = twk;
+        ONLINE_BANK.tiu = tiu;
+        ONLINE_BANK.tkp = tkp;
+        ONLINE_BANK.available = true;
+      } catch (err) {
+        // Gagal memuat (offline/CORS/gangguan): pertahankan data yang sudah ada bila ada.
+        ONLINE_BANK.available = onlineBankCount() > 0;
+      } finally {
+        ONLINE_BANK.loaded = true;
+        updateSourceTag();
+      }
+      return ONLINE_BANK;
+    }
+
+    // =========================================================================
     // 5. GENERATOR PROSEDURAL TIU (NUMERIK, SILOGISME PARAMETRIK, FIGURAL SVG)
     // =========================================================================
     function randInt(min, max) {
@@ -2974,24 +3039,27 @@
     let navSectionFilter = 'ALL';
     let mobileNavOpen = false;
 
-    function pickFreshSubset(pool, count, seenIds) {
-      const unseen = pool.filter(item => !seenIds.includes(item[0]));
+    function pickFreshSubset(pool, count, seenIds, onlineCount) {
+      // Bagian awal pool adalah soal online; utamakan yang belum pernah dipakai.
+      const n = onlineCount || 0;
+      const unseenOnline = pool.slice(0, n).filter(item => !seenIds.includes(item[0]));
+      const unseenOffline = pool.slice(n).filter(item => !seenIds.includes(item[0]));
       const seen = pool.filter(item => seenIds.includes(item[0]));
-      const ordered = [...shuffleArray(unseen), ...shuffleArray(seen)];
-      const chosen = ordered.slice(0, count);
-      return chosen;
+      const ordered = [...shuffleArray(unseenOnline), ...shuffleArray(unseenOffline), ...shuffleArray(seen)];
+      return ordered.slice(0, count);
     }
 
     function generateNewExamPacket() {
       appState.examRound += 1;
       const paketCode = `PKT-2026-${String(appState.examRound).padStart(2, '0')}`;
 
-      // 1. TWK: 30 soal
-      const twkRaw = pickFreshSubset(TWK_POOL, 30, appState.seenTwkIds);
+      // 1. TWK: 30 soal (online diprioritaskan, bawaan sebagai pelengkap)
+      const twkPool = [...ONLINE_BANK.twk, ...TWK_POOL];
+      const twkRaw = pickFreshSubset(twkPool, 30, appState.seenTwkIds, ONLINE_BANK.twk.length);
       twkRaw.forEach(q => {
         if (!appState.seenTwkIds.includes(q[0])) appState.seenTwkIds.push(q[0]);
       });
-      if (appState.seenTwkIds.length >= TWK_POOL.length - 5) {
+      if (appState.seenTwkIds.length >= twkPool.length - 5) {
         appState.seenTwkIds = twkRaw.slice(-10).map(q => q[0]);
       }
       const twkQuestions = twkRaw.map(q => {
@@ -3009,11 +3077,12 @@
       });
 
       // 2. TIU: 35 soal (11 Verbal + 16 Numerik Prosedural + 8 Figural SVG Prosedural = 35)
-      const verbalRaw = pickFreshSubset(TIU_VERBAL_POOL, 11, appState.seenVerbalIds);
+      const tiuPool = [...ONLINE_BANK.tiu, ...TIU_VERBAL_POOL];
+      const verbalRaw = pickFreshSubset(tiuPool, 11, appState.seenVerbalIds, ONLINE_BANK.tiu.length);
       verbalRaw.forEach(q => {
         if (!appState.seenVerbalIds.includes(q[0])) appState.seenVerbalIds.push(q[0]);
       });
-      if (appState.seenVerbalIds.length >= TIU_VERBAL_POOL.length - 3) {
+      if (appState.seenVerbalIds.length >= tiuPool.length - 3) {
         appState.seenVerbalIds = verbalRaw.slice(-4).map(q => q[0]);
       }
       const tiuVerbal = verbalRaw.map(q => {
@@ -3042,11 +3111,12 @@
       const tiuQuestions = [...tiuVerbal, ...shuffleArray([...tiuNumerik, ...tiuFigural])];
 
       // 3. TKP: 45 soal
-      const tkpRaw = pickFreshSubset(TKP_POOL, 45, appState.seenTkpIds);
+      const tkpPool = [...ONLINE_BANK.tkp, ...TKP_POOL];
+      const tkpRaw = pickFreshSubset(tkpPool, 45, appState.seenTkpIds, ONLINE_BANK.tkp.length);
       tkpRaw.forEach(q => {
         if (!appState.seenTkpIds.includes(q[0])) appState.seenTkpIds.push(q[0]);
       });
-      if (appState.seenTkpIds.length >= TKP_POOL.length - 5) {
+      if (appState.seenTkpIds.length >= tkpPool.length - 5) {
         appState.seenTkpIds = tkpRaw.slice(-12).map(q => q[0]);
       }
       const tkpQuestions = tkpRaw.map(q => {
@@ -3716,7 +3786,9 @@
       }).join('');
     }
 
-    function retakeNewExam() {
+    async function retakeNewExam() {
+      // Muat ulang bank soal online agar ulangan memakai kumpulan terbaru.
+      await loadOnlineBank();
       startNewExam();
     }
 
@@ -3790,6 +3862,7 @@
         if (body) body.classList.add('is-collapsed');
       }
 
+      await loadOnlineBank();
       renderLanding();
       if (appState.view === 'exam' && appState.activeExam && !appState.activeExam.finished) {
         switchView('exam');
