@@ -109,6 +109,8 @@
     }
     header { position: static !important; }
     button, input, select, textarea { font-family: inherit; }
+    /* Atribut hidden harus selalu menang atas deklarasi display pada komponen. */
+    [hidden] { display: none !important; }
 
     :focus-visible {
       outline: 2px solid var(--focus);
