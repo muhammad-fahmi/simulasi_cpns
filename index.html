@@ -467,6 +467,37 @@
     .timer-box.is-urgent .timer-value {
       color: var(--on-error-container);
     }
+    .exam-topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .exam-topbar-actions .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    .violation-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgb(0 0 0 / 0.55);
+      display: grid;
+      place-items: center;
+      padding: var(--space-md);
+    }
+    .violation-card {
+      background: var(--background);
+      border-left: 4px solid var(--warning);
+      box-shadow: var(--shadow-2);
+      padding: var(--space-xl);
+      max-width: 560px;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .violation-card p { margin: 0; }
 
     .exam-workspace {
       display: grid;
@@ -1120,9 +1151,12 @@
           <span class="tag tag--neutral" id="exam-paket-badge">Paket #1</span>
           <span class="mono-label" id="exam-progress-label">Dijawab: 0 / 110</span>
         </div>
-        <div class="timer-box" id="timer-box" aria-live="polite">
-          <span class="mono-label">Sisa Waktu</span>
-          <span class="timer-value" id="timer-display">100:00</span>
+        <div class="exam-topbar-actions">
+          <button type="button" class="btn btn--ghost" id="btn-fullscreen" onclick="toggleExamFullscreen()" title="Jika diblokir browser, gunakan tombol F11">Masuk Fullscreen</button>
+          <div class="timer-box" id="timer-box" aria-live="polite">
+            <span class="mono-label">Sisa Waktu</span>
+            <span class="timer-value" id="timer-display">100:00</span>
+          </div>
         </div>
       </div>
 
@@ -1280,6 +1314,17 @@
       <span>Simulasi CAT SKD CPNS 2026 · Mengacu pada standar 110 soal (30 TWK, 35 TIU, 45 TKP) dan durasi 100 menit.</span>
       <span>Konsep: Portal CAT BKN &amp; KemenPAN-RB · Bank soal online: repo publik lolos-cpns (terkonversi) + bank bawaan.</span>
     </footer>
+  </div>
+
+  <!-- Peringatan saat pengguna terdeteksi meninggalkan halaman ujian -->
+  <div id="violation-overlay" class="violation-overlay" hidden>
+    <div class="violation-card" role="alertdialog" aria-labelledby="violation-title" aria-describedby="violation-detail">
+      <p class="mono-label">PENGAWASAN UJIAN OTOMATIS</p>
+      <h2 class="section-title" id="violation-title">Anda terdeteksi meninggalkan halaman ujian</h2>
+      <p id="violation-detail" style="font-size:0.9375rem;"></p>
+      <p class="kpi-caption">Browser tidak dapat mengunci perpindahan tab. Untuk mencegah pelanggaran lebih lanjut, tetap berada di halaman ini hingga ujian selesai.</p>
+      <button type="button" class="btn btn--primary" onclick="acknowledgeViolation()">Lanjutkan Ujian</button>
+    </div>
   </div>
 
   <api-shim></api-shim>
@@ -3154,6 +3199,8 @@
         currentIdx: 0,
         remainingSec: 100 * 60,
         durationUsed: 0,
+        violations: 0,
+        away: false,
         finished: false
       };
     }
@@ -3192,6 +3239,14 @@
       const paketTag = document.getElementById('header-paket-tag');
       if (paketTag && appState.activeExam) {
         paketTag.textContent = `Paket: ${appState.activeExam.paketCode}`;
+      }
+
+      if (viewName === 'exam') {
+        updateFullscreenButton();
+      } else {
+        exitExamFullscreen();
+        const overlay = document.getElementById('violation-overlay');
+        if (overlay) overlay.hidden = true;
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -3239,6 +3294,7 @@
       switchView('exam');
       renderExamScreen();
       startTimer();
+      requestExamFullscreen(true);
       saveAppStateSafe();
     }
 
@@ -3247,6 +3303,7 @@
       switchView('exam');
       renderExamScreen();
       startTimer();
+      requestExamFullscreen(true);
     }
 
     function formatTime(totalSec) {
@@ -3282,6 +3339,83 @@
         clearInterval(timerInterval);
         timerInterval = null;
       }
+    }
+
+    // =========================================================================
+    // 8b. FULLSCREEN & PENGAWASAN FOKUS UJIAN
+    // =========================================================================
+    function updateFullscreenButton() {
+      const btn = document.getElementById('btn-fullscreen');
+      if (btn) btn.textContent = document.fullscreenElement ? 'Keluar Fullscreen' : 'Masuk Fullscreen';
+    }
+
+    function requestExamFullscreen(silent) {
+      const el = document.documentElement;
+      if (!el || typeof el.requestFullscreen !== 'function' || document.fullscreenElement) return;
+      try {
+        const p = el.requestFullscreen();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => { if (!silent) updateFullscreenButton(); });
+        }
+      } catch (err) {
+        if (!silent) updateFullscreenButton();
+      }
+    }
+
+    function toggleExamFullscreen() {
+      if (document.fullscreenElement) {
+        if (typeof document.exitFullscreen === 'function') {
+          const p = document.exitFullscreen();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } else {
+        requestExamFullscreen(false);
+      }
+    }
+
+    function exitExamFullscreen() {
+      if (document.fullscreenElement && typeof document.exitFullscreen === 'function') {
+        const p = document.exitFullscreen();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    }
+
+    function showViolationOverlay(initial) {
+      const exam = appState.activeExam;
+      const overlay = document.getElementById('violation-overlay');
+      const detail = document.getElementById('violation-detail');
+      if (!overlay || !exam || !overlay.hidden) return;
+      if (detail) {
+        detail.textContent = initial
+          ? `Sesi ujian Anda sebelumnya terdeteksi meninggalkan halaman. Pelanggaran tercatat: ${exam.violations || 0} kali. Timer sedang dijeda.`
+          : `Halaman ujian kehilangan fokus. Pelanggaran tercatat: ${exam.violations || 0} kali. Timer telah dijeda dan akan berjalan lagi setelah Anda menekan tombol di bawah.`;
+      }
+      overlay.hidden = false;
+    }
+
+    function handleExamLeave() {
+      const exam = appState.activeExam;
+      if (!exam || exam.finished || appState.view !== 'exam' || exam.away) return;
+      exam.away = true;
+      exam.violations = (exam.violations || 0) + 1;
+      stopTimer();
+      saveAppStateSafe();
+    }
+
+    function handleExamReturn() {
+      const exam = appState.activeExam;
+      if (!exam || exam.finished || appState.view !== 'exam' || !exam.away) return;
+      showViolationOverlay(false);
+    }
+
+    function acknowledgeViolation() {
+      const exam = appState.activeExam;
+      const overlay = document.getElementById('violation-overlay');
+      if (overlay) overlay.hidden = true;
+      if (!exam || exam.finished) return;
+      exam.away = false;
+      saveAppStateSafe();
+      if (appState.view === 'exam') startTimer();
     }
 
     function updateTimerUi() {
@@ -3622,6 +3756,7 @@
           <div><p class="mono-label">TWK Benar</p><p class="subhead">${res.twkCorrect} / 30 soal</p></div>
           <div><p class="mono-label">TIU Benar</p><p class="subhead">${res.tiuCorrect} / 35 soal</p></div>
           <div><p class="mono-label">TKP Poin Penuh (5)</p><p class="subhead">${res.tkpMaxCount} / 45 soal</p></div>
+          <div><p class="mono-label">Pelanggaran Fokus</p><p class="subhead">${exam.violations || 0} kali meninggalkan halaman</p></div>
         `;
       }
 
@@ -3799,6 +3934,8 @@
     }
 
     async function retakeNewExam() {
+      // Minta fullscreen dari gesture pengguna sebelum ada await.
+      requestExamFullscreen(true);
       // Muat ulang bank soal online agar ulangan memakai kumpulan terbaru.
       await loadOnlineBank();
       startNewExam();
@@ -3820,6 +3957,7 @@
         `Status,${res.passed ? 'Lulus Ambang Batas' : 'Tidak Memenuhi Ambang Batas'}`,
         `Total Skor,${res.total}`,
         `TWK,${res.twk},TIU,${res.tiu},TKP,${res.tkp}`,
+        `Pelanggaran Fokus,${exam.violations || 0} kali`,
         ``,
         `Nomor,Subtes,Kategori,Jawaban Peserta,Kunci Terbaik,Skor Soal`
       ];
@@ -3849,6 +3987,15 @@
     // 10. INITIALIZATION
     // =========================================================================
     (async function initApp() {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) handleExamLeave();
+        else handleExamReturn();
+      });
+      window.addEventListener('blur', handleExamLeave);
+      window.addEventListener('focus', handleExamReturn);
+      document.addEventListener('fullscreenchange', updateFullscreenButton);
+      updateFullscreenButton();
+
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
         try {
           const saved = await window.notebookAppApi.getAppState();
@@ -3879,7 +4026,12 @@
       if (appState.view === 'exam' && appState.activeExam && !appState.activeExam.finished) {
         switchView('exam');
         renderExamScreen();
-        startTimer();
+        if (appState.activeExam.away) {
+          appState.activeExam.away = false;
+          showViolationOverlay(true);
+        } else {
+          startTimer();
+        }
       } else if (appState.view === 'results' && appState.activeExam && appState.activeExam.finished) {
         switchView('results');
         renderResults();
