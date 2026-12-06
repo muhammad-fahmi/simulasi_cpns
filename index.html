@@ -117,6 +117,60 @@
       outline-offset: 2px;
     }
 
+    /* Welcome modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--dur-short), visibility var(--dur-short);
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .welcome-modal {
+      position: relative;
+      background: var(--surface-container);
+      border: var(--rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      width: 90%;
+      max-width: 400px;
+      transform: scale(0.9);
+      transition: transform var(--dur-short);
+    }
+    .modal-overlay.active .welcome-modal {
+      transform: scale(1);
+    }
+    .welcome-modal .close-btn {
+      position: absolute;
+      top: var(--space-xs);
+      right: var(--space-xs);
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      font-size: 1.25rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+    .welcome-modal h2 {
+      margin: var(--space-xs) 0 var(--space-md);
+      font-size: var(--headline-size);
+      font-weight: 600;
+    }
+    .welcome-modal p {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+    }
+
     .app-shell {
       max-width: 1200px;
       margin: 0 auto;
@@ -1330,6 +1384,15 @@
       <span>Simulasi CAT SKD CPNS 2026 · Mengacu pada standar 110 soal (30 TWK, 35 TIU, 45 TKP) dan durasi 100 menit.</span>
       <span>Konsep: Portal CAT BKN &amp; KemenPAN-RB · Bank soal online: repo publik lolos-cpns (terkonversi) + bank bawaan.</span>
     </footer>
+  </div>
+
+  <!-- Welcome modal -->
+  <div id="welcome-overlay" class="modal-overlay">
+    <div class="welcome-modal" role="dialog" aria-labelledby="welcome-title">
+      <button type="button" class="close-btn" id="welcome-close" aria-label="Tutup">&times;</button>
+      <h2 id="welcome-title">Selamat Datang</h2>
+      <p>Selamat datang di Simulasi CPNS 2026 by Random_User</p>
+    </div>
   </div>
 
   <!-- Peringatan saat pengguna terdeteksi meninggalkan halaman ujian -->
@@ -4090,6 +4153,17 @@
       window.addEventListener('focus', handleExamReturn);
       document.addEventListener('fullscreenchange', updateFullscreenButton);
       updateFullscreenButton();
+
+      // Welcome modal
+      (function showWelcome() {
+        const overlay = document.getElementById('welcome-overlay');
+        const closeBtn = document.getElementById('welcome-close');
+        if (!overlay || !closeBtn) return;
+        const close = () => overlay.classList.remove('active');
+        closeBtn.addEventListener('click', close);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+        overlay.classList.add('active');
+      })();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
         try {
