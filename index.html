@@ -552,6 +552,18 @@
       align-items: center;
       justify-content: center;
     }
+    .figural-qmark { font-family: var(--font-label); font-size: 1.25rem; font-weight: 600; }
+    .figural-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 84px);
+      grid-template-rows: repeat(3, 84px);
+      gap: var(--space-sm);
+      justify-content: center;
+    }
+    .figural-analogi { display: flex; align-items: center; justify-content: center; gap: var(--space-md); flex-wrap: wrap; }
+    .figural-pair { display: flex; align-items: center; gap: var(--space-sm); }
+    .figural-arrow { font-size: 1.5rem; font-weight: 600; line-height: 1; }
+    .figural-sep { font-size: 1.5rem; font-weight: 600; line-height: 1; }
 
     .options-list {
       display: grid;
@@ -2980,7 +2992,7 @@
       }
     }
 
-    // Procedural SVG Figural Generator (Serial & Ketidaksamaan & Analogi)
+    // Procedural SVG Figural Generator (Serial, Analogi, Matriks 9 Kotak — FR 2026)
     function makeSvgShape(shape, rotDeg, count, filled, innerDot) {
       const fillCol = filled ? 'var(--on-surface)' : 'none';
       const strokeCol = 'var(--on-surface)';
@@ -3005,10 +3017,42 @@
       return `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><g transform="rotate(${rotDeg} 40 40)">${shapeEl}${centerMark}</g>${dots}</svg>`;
     }
 
+    // Render figural sesuai tipe FR 2026: serial, analogi, matriks 9 kotak.
+    function renderFiguralStage(q) {
+      if (!q.figuralFrames || q.figuralFrames.length === 0) return '';
+      const qMark = `<div class="figural-box figural-qmark">?</div>`;
+      if (q.figuralType === 'matrix') {
+        const cells = q.figuralFrames.map((s, i) => `
+          <div style="grid-row:${Math.floor(i / 3) + 1};grid-column:${(i % 3) + 1};display:flex;align-items:center;justify-content:center;">
+            <div class="figural-box">${s}</div>
+          </div>`).join('');
+        return `<div class="figural-matrix">${cells}<div style="grid-row:3;grid-column:3;display:flex;align-items:center;justify-content:center;"><div class="figural-box figural-qmark">?</div></div></div>`;
+      }
+      if (q.figuralType === 'analogi') {
+        const [a, b, c] = q.figuralFrames;
+        return `
+          <div class="figural-analogi" style="width:100%;">
+            <div class="figural-pair"><div class="figural-box">${a}</div><span class="figural-arrow">→</span><div class="figural-box">${b}</div></div>
+            <span class="figural-sep">:</span>
+            <div class="figural-pair"><div class="figural-box">${c}</div><span class="figural-arrow">→</span>${qMark}</div>
+          </div>`;
+      }
+      return q.figuralFrames.map((svg, i) => `
+        <div style="display:grid; justify-items:center; gap:4px;">
+          <div class="figural-box">${svg}</div>
+          <span class="mono-label">${i + 1}</span>
+        </div>
+      `).join('') + `
+        <div style="display:grid; justify-items:center; gap:4px;">
+          ${qMark}
+          <span class="mono-label">5</span>
+        </div>`;
+    }
+
     function genTiuFigural(idx) {
-      const mode = idx % 2;
+      const mode = idx % 3;
       if (mode === 0) {
-        // Figural Serial: rotasi 45 atau 90 derajat + jumlah titik bertambah + isian selang-seling
+        // Figural Serial: rotasi 45/90 derajat + jumlah titik bertambah + isian selang-seling
         const baseShape = pick(['arrow', 'tri', 'pent']);
         const stepRot = pick([45, 90]);
         const startRot = pick([0, 45, 90]);
@@ -3041,6 +3085,7 @@
           id: `tf_ser_${idx}`,
           subtest: 'TIU',
           subcat: 'TIU · Figural Serial',
+          figuralType: 'serial',
           stem: `Perhatikan perubahan pola pada empat gambar berurutan berikut. Gambar yang paling tepat untuk melanjutkan pola kelima adalah…`,
           figuralFrames: frames.map(f => makeSvgShape(f.shape, f.rot, f.count, f.filled, f.dot)),
           optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot)),
@@ -3048,35 +3093,67 @@
           correctIdx,
           explanation: `Figur utama berotasi searah jarum jam sebesar ${stepRot}° di setiap langkah, warna isian bergantian penuh/kosong, dan jumlah titik biru bertambah +1 menjadi 5.`
         };
-      } else {
-        // Figural Ketidaksamaan: 4 gambar memiliki pola konsisten, 1 berbeda
-        const shape = pick(['arrow', 'tri', 'pent']);
-        const filled = Math.random() > 0.5;
-        const commonCount = randInt(2, 4);
-        const oddCount = commonCount === 2 ? 4 : 2;
-        const rots = [0, 90, 180, 270];
-        const commonItems = rots.map(r => ({ shape, rot: r, count: commonCount, filled, dot: true, isOdd: false }));
-        // Bedakan hanya satu atribut agar gambar yang menyimpang tidak terlalu kasat mata.
-        const oddByCount = Math.random() > 0.5;
-        const oddItem = {
-          shape,
-          rot: pick(rots),
-          count: oddByCount ? oddCount : commonCount,
-          filled: oddByCount ? filled : !filled,
-          dot: true,
-          isOdd: true
-        };
-        const all = shuffleArray([...commonItems, oddItem]);
-        const correctIdx = all.findIndex(x => x.isOdd);
+      } else if (mode === 1) {
+        // Figural Analogi: A → B : C → ? (transformasi rotasi + ganti isian)
+        const shapes = ['arrow', 'tri', 'pent', 'square', 'circle'];
+        const shapeA = pick(shapes);
+        const shapeC = pick(shapes.filter(s => s !== shapeA));
+        const rotStep = pick([45, 90]);
+        const startRot = pick([0, 45, 90]);
+        const count = randInt(1, 3);
+        const a = { shape: shapeA, rot: startRot, count, filled: true, dot: false };
+        const b = { ...a, rot: (a.rot + rotStep) % 360, filled: !a.filled };
+        const c = { ...a, shape: shapeC };
+        const ans = { ...c, rot: (c.rot + rotStep) % 360, filled: !c.filled };
+        const distractors = [
+          { ...ans, rot: (ans.rot + rotStep) % 360 },
+          { ...ans, filled: !ans.filled },
+          { ...ans, count: c.count + 1 },
+          { ...ans, rot: c.rot }
+        ];
+        const all = shuffleArray([ans, ...distractors]);
+        const correctIdx = all.indexOf(ans);
         return {
-          id: `tf_odd_${idx}`,
+          id: `tf_ani_${idx}`,
           subtest: 'TIU',
-          subcat: 'TIU · Figural Ketidaksamaan',
-          stem: `Pilihlah satu gambar (A–E) yang memiliki karakteristik pola paling berbeda dibandingkan keempat gambar lainnya!`,
+          subcat: 'TIU · Figural Analogi',
+          figuralType: 'analogi',
+          stem: `Perhatikan hubungan perubahan antara pasangan gambar A→B. Jika pola yang sama diterapkan pada gambar C, gambar pengganti yang paling tepat adalah…`,
+          figuralFrames: [a, b, c].map(f => makeSvgShape(f.shape, f.rot, f.count, f.filled, f.dot)),
           optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot)),
           options: ['Gambar A', 'Gambar B', 'Gambar C', 'Gambar D', 'Gambar E'],
           correctIdx,
-          explanation: `Keempat gambar lainnya memiliki ${commonCount} titik penanda biru dan kondisi isian seragam. Pilihan benar menyimpang hanya pada ${oddByCount ? `jumlah titik (${oddCount})` : 'kondisi isian (berlawanan)'}, sehingga tampak hampir sama namun berbeda secara signifikan.`
+          explanation: `Pola A→B: figur berputar ${rotStep}° searah jarum jam dan isian berubah penuh↔kosong. Penerapan pola yang sama pada C menghasilkan kunci jawaban.`
+        };
+      } else {
+        // Figural Matriks 9 Kotak: baris = rotasi bertingkat, kolom = jumlah titik, isian bergantian
+        const shape = pick(['arrow', 'tri', 'pent', 'square', 'circle']);
+        const cells = [];
+        for (let r = 0; r < 3; r++) {
+          for (let col = 0; col < 3; col++) {
+            cells.push({ rot: r * 90, count: col + 1, filled: (r + col) % 2 === 0 });
+          }
+        }
+        const ans = makeSvgShape(shape, 180, 3, true, false);
+        const distractors = [
+          makeSvgShape(shape, 90, 3, true, false),
+          makeSvgShape(shape, 180, 2, true, false),
+          makeSvgShape(shape, 180, 3, false, false),
+          makeSvgShape(shape, 270, 2, false, false)
+        ];
+        const all = shuffleArray([ans, ...distractors]);
+        const correctIdx = all.indexOf(ans);
+        return {
+          id: `tf_mat_${idx}`,
+          subtest: 'TIU',
+          subcat: 'TIU · Figural Matriks',
+          figuralType: 'matrix',
+          stem: `Perhatikan pola pada matriks 3×3 berikut. Jika pola tiap baris dan kolom dipertahankan, gambar pada kotak kosong yang paling tepat adalah…`,
+          figuralFrames: cells.slice(0, 8).map(c => makeSvgShape(shape, c.rot, c.count, c.filled, false)),
+          optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot)),
+          options: ['Gambar A', 'Gambar B', 'Gambar C', 'Gambar D', 'Gambar E'],
+          correctIdx,
+          explanation: `Pola matriks: setiap baris berikutnya berputar +90°, setiap kolom menambah 1 titik biru, dan isian bergantian penuh/kosong. Kotak kanan bawah mengikuti rotasi 180° dengan 3 titik.`
         };
       }
     }
@@ -3503,12 +3580,7 @@
       if (figWrap) {
         if (q.figuralFrames && q.figuralFrames.length > 0) {
           figWrap.hidden = false;
-          figWrap.innerHTML = q.figuralFrames.map((svg, i) => `
-            <div style="display:grid; justify-items:center; gap:4px;">
-              <div class="figural-box">${svg}</div>
-              <span class="mono-label">${i + 1}</span>
-            </div>
-          `).join('') + `<div style="display:grid; justify-items:center; gap:4px;"><div class="figural-box" style="font-family:var(--font-label); font-size:1.25rem; font-weight:600;">?</div><span class="mono-label">5</span></div>`;
+          figWrap.innerHTML = renderFiguralStage(q);
         } else {
           figWrap.hidden = true;
           figWrap.innerHTML = '';
@@ -3894,9 +3966,8 @@
         }
 
         const figHtml = q.figuralFrames ? `
-          <div class="figural-stage">
-            ${q.figuralFrames.map((s, i) => `<div class="figural-box">${s}</div>`).join('')}
-            <div class="figural-box" style="font-family:var(--font-label); font-weight:600;">?</div>
+          <div class="figural-stage" style="flex-direction:column; align-items:stretch;">
+            ${renderFiguralStage(q)}
           </div>
         ` : '';
 
