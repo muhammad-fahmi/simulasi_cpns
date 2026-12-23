@@ -13,7 +13,7 @@
     :root {
       color-scheme: light;
 
-      /* Carbon surfaces */
+      /* Carbon Light surfaces */
       --background: #ffffff;
       --surface-container-low: #f4f4f4;
       --surface-container: #f4f4f4;
@@ -27,7 +27,7 @@
       --outline: #8d8d8d;
       --outline-variant: #e0e0e0;
 
-      /* Accents & Semantic */
+      /* Accents & Semantic (WCAG AA+ verified) */
       --primary: #0f62fe;
       --primary-hover: #0353e9;
       --on-primary: #ffffff;
@@ -42,7 +42,7 @@
       --warning-container: #fcf4d6;
       --on-warning-container: #161616;
       --error: #da1e28;
-      --error-vivid: #ff2b37;
+      --error-hover: #ba1b23;
       --error-container: #ffd7d9;
       --on-error-container: #750e13;
       --on-error: #ffffff;
@@ -67,16 +67,16 @@
 
       /* Style effects */
       --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
-      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.14);
       --rule: 1px solid var(--outline-variant);
       --field-rule: 1px solid var(--outline);
       --indicator: 2px solid var(--primary);
 
       /* Type scale (Focused Tool) */
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+      --headline-size: clamp(1.1875rem, 1.08rem + 0.4vw, 1.375rem);
+      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
       --label-size: 0.75rem;
 
       /* Spacing scale */
@@ -86,13 +86,49 @@
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
-      --space-3xl: 6rem;
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
-      --dur-short: 220ms;
+      --dur-short: 200ms;
+    }
+
+    /* IBM Carbon Gray 100 Dark Theme (WCAG AA+ verified) */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #161616;
+      --surface-container-low: #1f1f1f;
+      --surface-container: #262626;
+      --surface-container-high: #393939;
+
+      --on-surface: #f4f4f4;
+      --on-surface-variant: #c6c6c6;
+
+      --outline: #6f6f6f;
+      --outline-variant: #393939;
+
+      --primary: #4589ff;
+      --primary-hover: #78a9ff;
+      --on-primary: #161616;
+      --primary-container: #002d9c;
+      --on-primary-container: #edf5ff;
+      --secondary: #a8a8a8;
+      --tertiary: #42be65;
+      --positive: #24a148;
+      --positive-container: #072b14;
+      --on-positive-container: #defbe6;
+      --warning: #f1c21b;
+      --warning-container: #382b00;
+      --on-warning-container: #fcf4d6;
+      --error: #da1e28;
+      --error-hover: #fa4d56;
+      --error-container: #520408;
+      --on-error-container: #ffd7d9;
+      --on-error: #ffffff;
+      --focus: #78a9ff;
+
+      --shadow-1: 0 2px 8px rgb(0 0 0 / 0.45);
+      --shadow-2: 0 6px 18px rgb(0 0 0 / 0.6);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -105,11 +141,15 @@
       font-family: var(--font-body);
       font-size: var(--body-size);
       line-height: 1.55;
+      caret-color: var(--primary);
       -webkit-font-smoothing: antialiased;
+    }
+    ::selection {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
     }
     header { position: static !important; }
     button, input, select, textarea { font-family: inherit; }
-    /* Atribut hidden harus selalu menang atas deklarasi display pada komponen. */
     [hidden] { display: none !important; }
 
     :focus-visible {
@@ -117,58 +157,48 @@
       outline-offset: 2px;
     }
 
-    /* Welcome modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity var(--dur-short), visibility var(--dur-short);
-    }
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .welcome-modal {
-      position: relative;
-      background: var(--surface-container);
-      border: var(--rule);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      width: 90%;
-      max-width: 400px;
-      transform: scale(0.9);
-      transition: transform var(--dur-short);
-    }
-    .modal-overlay.active .welcome-modal {
-      transform: scale(1);
-    }
-    .welcome-modal .close-btn {
+    /* Screen-reader only */
+    .sr-only {
       position: absolute;
-      top: var(--space-xs);
-      right: var(--space-xs);
-      width: 24px;
-      height: 24px;
-      border: none;
-      background: transparent;
-      font-size: 1.25rem;
-      color: var(--on-surface-variant);
-      cursor: pointer;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
-    .welcome-modal h2 {
-      margin: var(--space-xs) 0 var(--space-md);
-      font-size: var(--headline-size);
-      font-weight: 600;
+
+    /* Layout & spacing utilities */
+    .mt-xs { margin-top: var(--space-xs); }
+    .mt-sm { margin-top: var(--space-sm); }
+    .mt-md { margin-top: var(--space-md); }
+    .mt-lg { margin-top: var(--space-lg); }
+    .mb-xs { margin-bottom: var(--space-xs); }
+    .mb-sm { margin-bottom: var(--space-sm); }
+    .stack-sm { display: grid; gap: var(--space-sm); }
+    .stack-md { display: grid; gap: var(--space-md); }
+    .stack-lg { display: grid; gap: var(--space-lg); }
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
     }
-    .welcome-modal p {
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .unit-sm { font-size: 1rem; }
+    .kisi-list {
       margin: 0;
-      font-size: var(--body-size);
-      color: var(--on-surface-variant);
+      padding-left: 1.25rem;
+      font-size: 0.875rem;
+      display: grid;
+      gap: 6px;
     }
 
     .app-shell {
@@ -233,7 +263,7 @@
     .tag {
       display: inline-flex;
       align-items: center;
-      min-height: 24px;
+      min-height: 26px;
       padding: 0 var(--space-sm);
       border-radius: var(--rounded-full);
       font-size: var(--label-size);
@@ -241,6 +271,11 @@
       background: var(--primary-container);
       color: var(--on-primary-container);
       white-space: nowrap;
+    }
+    .tag--lg {
+      font-size: 0.875rem;
+      min-height: 32px;
+      padding: 0 var(--space-md);
     }
     .tag--neutral {
       background: var(--surface-container-high);
@@ -293,10 +328,15 @@
       border-radius: 0;
       border: 1px solid transparent;
       font-size: var(--body-size);
-      font-weight: 400;
+      font-weight: 500;
       cursor: pointer;
       text-align: left;
       transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
     }
     .btn:disabled {
       opacity: 0.45;
@@ -326,19 +366,37 @@
     .btn--ghost:hover:not(:disabled) {
       background: var(--surface-container-high);
     }
+    .btn--warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+    .btn--warning:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
     .btn--danger {
       background: var(--error);
       color: var(--on-error);
     }
     .btn--danger:hover:not(:disabled) {
-      background: var(--error-vivid);
+      background: var(--error-hover);
     }
     .btn--positive {
       background: var(--positive);
-      color: var(--on-primary);
+      color: #ffffff;
     }
     .btn--positive:hover:not(:disabled) {
-      background: var(--on-positive-container);
+      background: #0e6027;
+    }
+    .theme-toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .theme-toggle-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     /* Views */
@@ -370,6 +428,7 @@
       font-weight: 300;
       font-size: 1.75rem;
       line-height: 1.2;
+      font-variant-numeric: tabular-nums;
       margin: var(--space-xs) 0;
     }
     .kpi-caption {
@@ -378,7 +437,7 @@
       margin: 0;
     }
 
-    /* Formasi selector */
+    /* Formasi selector (Grouped: Umum + Collapsible Khusus) */
     .field-group {
       display: grid;
       gap: var(--space-sm);
@@ -426,11 +485,66 @@
       display: block;
       color: var(--on-surface);
     }
+    .formasi-option.is-selected .formasi-title,
+    .formasi-option.is-selected .formasi-desc {
+      color: var(--on-primary-container);
+    }
     .formasi-desc {
       font-size: 0.8125rem;
       color: var(--on-surface-variant);
       display: block;
       margin-top: 2px;
+    }
+    .formasi-khusus-group {
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+    .formasi-khusus-group summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      min-height: 48px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .formasi-khusus-group summary::-webkit-details-marker { display: none; }
+    .formasi-khusus-group[open] summary {
+      border-bottom: var(--rule);
+    }
+    .formasi-khusus-chevron {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .formasi-khusus-body {
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Toggle switch row (Strict proctoring) */
+    .switch-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
     }
 
     .spec-table {
@@ -459,12 +573,14 @@
     }
     .num-col {
       font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
       text-align: right;
       white-space: nowrap;
     }
 
     .notice-bar {
-      background: var(--surface-container);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
       border-left: 3px solid var(--primary);
       padding: var(--space-md);
       font-size: 0.875rem;
@@ -472,6 +588,7 @@
     .notice-bar--warning {
       border-left-color: var(--warning);
       background: var(--warning-container);
+      color: var(--on-warning-container);
     }
 
     .landing-actions {
@@ -483,20 +600,24 @@
 
     /* EXAM VIEW */
     .exam-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       background: var(--surface-container);
       border-bottom: 2px solid var(--primary);
-      padding: var(--space-md);
+      box-shadow: var(--shadow-1);
+      padding: var(--space-sm) var(--space-md);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: var(--space-md);
+      gap: var(--space-sm) var(--space-md);
     }
     .exam-topbar-info {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-sm) var(--space-md);
+      gap: var(--space-sm);
     }
     .timer-box {
       display: flex;
@@ -511,6 +632,7 @@
       font-family: var(--font-label);
       font-size: 1.375rem;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
       color: var(--on-surface);
     }
@@ -518,7 +640,8 @@
       background: var(--error-container);
       border-color: var(--error);
     }
-    .timer-box.is-urgent .timer-value {
+    .timer-box.is-urgent .timer-value,
+    .timer-box.is-urgent .mono-label {
       color: var(--on-error-container);
     }
     .exam-topbar-actions {
@@ -527,27 +650,24 @@
       align-items: center;
       gap: var(--space-sm);
     }
-    .exam-topbar-actions .btn {
-      min-height: 44px;
-      padding: var(--space-xs) var(--space-md);
-      font-size: 0.8125rem;
-    }
 
     .violation-overlay {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: rgb(0 0 0 / 0.55);
+      background: rgb(0 0 0 / 0.65);
       display: grid;
       place-items: center;
       padding: var(--space-md);
     }
     .violation-card {
       background: var(--background);
+      border: 1px solid var(--outline-variant);
       border-left: 4px solid var(--warning);
       box-shadow: var(--shadow-2);
       padding: var(--space-xl);
       max-width: 560px;
+      width: 100%;
       display: grid;
       gap: var(--space-md);
     }
@@ -581,6 +701,7 @@
       font-size: 0.9375rem;
       font-weight: 600;
       color: var(--on-surface);
+      display: block;
     }
     .question-stem {
       font-size: 1.03125rem;
@@ -595,29 +716,44 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-md);
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .figural-stage--col {
+      flex-direction: column;
+      align-items: stretch;
     }
     .figural-box {
       background: var(--background);
       border: 1px solid var(--outline-variant);
-      width: 84px;
-      height: 84px;
+      width: clamp(60px, 19vw, 84px);
+      height: clamp(60px, 19vw, 84px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+    .figural-box--sm {
+      width: 64px;
+      height: 64px;
+    }
+    .figural-box svg {
+      width: 90%;
+      height: 90%;
+      display: block;
     }
     .figural-qmark { font-family: var(--font-label); font-size: 1.25rem; font-weight: 600; }
     .figural-matrix {
       display: grid;
-      grid-template-columns: repeat(3, 84px);
-      grid-template-rows: repeat(3, 84px);
-      gap: var(--space-sm);
+      grid-template-columns: repeat(3, clamp(60px, 19vw, 84px));
+      grid-template-rows: repeat(3, clamp(60px, 19vw, 84px));
+      gap: var(--space-xs);
       justify-content: center;
+      margin: 0 auto;
     }
-    .figural-analogi { display: flex; align-items: center; justify-content: center; gap: var(--space-md); flex-wrap: wrap; }
-    .figural-pair { display: flex; align-items: center; gap: var(--space-sm); }
-    .figural-arrow { font-size: 1.5rem; font-weight: 600; line-height: 1; }
-    .figural-sep { font-size: 1.5rem; font-weight: 600; line-height: 1; }
+    .figural-analogi { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); flex-wrap: wrap; width: 100%; }
+    .figural-pair { display: flex; align-items: center; gap: var(--space-xs); }
+    .figural-arrow, .figural-sep { font-size: 1.25rem; font-weight: 600; line-height: 1; }
 
     .options-list {
       display: grid;
@@ -631,7 +767,7 @@
       min-height: 48px;
       padding: var(--space-md);
       background: var(--surface-container-low);
-      border: 1px solid transparent;
+      border: 1px solid var(--outline-variant);
       text-align: left;
       cursor: pointer;
       font-size: var(--body-size);
@@ -646,6 +782,7 @@
       background: var(--primary-container);
       border-color: var(--primary);
       border-left: 3px solid var(--primary);
+      color: var(--on-primary-container);
     }
     .option-key {
       font-family: var(--font-label);
@@ -666,8 +803,13 @@
       border-color: var(--primary);
       color: var(--on-primary);
     }
-    .option-text {
-      flex: 1;
+    .option-text { flex: 1; }
+
+    .shortcut-hint {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin: 0;
     }
 
     .exam-controls {
@@ -687,6 +829,7 @@
 
     .confirm-finish-panel {
       background: var(--warning-container);
+      color: var(--on-warning-container);
       border-left: 3px solid var(--warning);
       padding: var(--space-md);
       display: grid;
@@ -730,6 +873,7 @@
 
     .nav-section-tabs {
       display: flex;
+      flex-wrap: wrap;
       border-bottom: var(--rule);
       gap: var(--space-xs);
     }
@@ -737,7 +881,7 @@
       background: transparent;
       border: 0;
       border-bottom: 2px solid transparent;
-      padding: var(--space-sm) var(--space-sm);
+      padding: var(--space-sm);
       font-size: 0.8125rem;
       font-weight: 500;
       color: var(--on-surface-variant);
@@ -760,6 +904,7 @@
     }
     .nav-num-btn {
       font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
       font-size: 0.8125rem;
       min-height: 44px;
       min-width: 44px;
@@ -778,7 +923,7 @@
     .nav-num-btn.is-answered {
       background: var(--positive);
       border-color: var(--positive);
-      color: var(--on-primary);
+      color: #ffffff;
       font-weight: 600;
     }
     .nav-num-btn.is-skipped {
@@ -794,6 +939,15 @@
       color: var(--on-primary-container);
       font-weight: 700;
     }
+    .nav-footer {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
 
     /* RESULTS VIEW */
     .result-wrapper {
@@ -807,12 +961,8 @@
       display: grid;
       gap: var(--space-lg);
     }
-    .result-hero-card.is-pass {
-      border-left-color: var(--positive);
-    }
-    .result-hero-card.is-fail {
-      border-left-color: var(--error);
-    }
+    .result-hero-card.is-pass { border-left-color: var(--positive); }
+    .result-hero-card.is-fail { border-left-color: var(--error); }
     .result-top-row {
       display: flex;
       flex-wrap: wrap;
@@ -824,9 +974,15 @@
       display: grid;
       gap: var(--space-xs);
     }
+    .result-verdict-col {
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
     .result-total-score {
       font-family: var(--font-label);
       font-weight: 300;
+      font-variant-numeric: tabular-nums;
       font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
       line-height: 1.1;
     }
@@ -863,16 +1019,18 @@
     }
     .subtest-card.is-pass { border-top-color: var(--positive); }
     .subtest-card.is-fail { border-top-color: var(--error); }
+    .subtest-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
     .progress-track {
       height: 8px;
       background: var(--surface-container-high);
       position: relative;
       width: 100%;
     }
-    .progress-fill {
-      height: 100%;
-      background: var(--data-1);
-    }
+    .progress-fill { height: 100%; background: var(--data-1); }
     .progress-fill--pass { background: var(--positive); }
     .progress-fill--fail { background: var(--error); }
     .pg-marker {
@@ -883,7 +1041,7 @@
       background: var(--on-surface);
     }
 
-    /* REVIEW LIST */
+    /* REVIEW LIST & PAGINATION */
     .review-controls {
       display: flex;
       flex-wrap: wrap;
@@ -934,10 +1092,7 @@
       border-bottom: var(--rule);
       padding-bottom: var(--space-sm);
     }
-    .review-options {
-      display: grid;
-      gap: var(--space-xs);
-    }
+    .review-options { display: grid; gap: var(--space-xs); }
     .review-opt {
       display: flex;
       flex-wrap: wrap;
@@ -968,14 +1123,14 @@
     }
     .review-opt--wrong {
       background: var(--error-container);
-      border-left: 4px solid var(--error-vivid);
+      border-left: 4px solid var(--error);
       color: var(--on-error-container);
       font-weight: 600;
     }
     .mark-salah {
       display: inline-flex;
       align-items: center;
-      background: var(--error-vivid);
+      background: var(--error);
       color: var(--on-error);
       font-family: var(--font-label);
       font-size: 0.75rem;
@@ -988,7 +1143,7 @@
       display: inline-flex;
       align-items: center;
       background: var(--positive);
-      color: var(--on-primary);
+      color: #ffffff;
       font-family: var(--font-label);
       font-size: 0.75rem;
       font-weight: 600;
@@ -1011,6 +1166,31 @@
       padding: var(--space-md);
       font-size: 0.9375rem;
       line-height: 1.55;
+    }
+    .review-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--rule);
+    }
+
+    /* Non-blocking Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 900;
+      background: var(--on-surface);
+      color: var(--background);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      box-shadow: var(--shadow-2);
+      border-left: 3px solid var(--primary);
+      max-width: min(380px, calc(100vw - 2rem));
     }
 
     /* Footer */
@@ -1051,6 +1231,13 @@
       .layer--spacious {
         padding: var(--space-md);
       }
+      .exam-topbar {
+        padding: var(--space-sm);
+      }
+      .timer-value {
+        font-size: 1.125rem;
+      }
+      .shortcut-hint { display: none; }
       .nav-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
       }
@@ -1073,10 +1260,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+        animation: none !important;
+        transition-property: color, background-color, border-color !important;
+        transition-duration: 0ms !important;
       }
     }
   </style>
@@ -1091,294 +1279,323 @@
       </div>
       <div class="masthead-meta">
         <span class="tag" id="header-paket-tag">Paket Soal: Dinamis 2026</span>
-        <span class="tag tag--neutral" id="header-status-tag">Siap Ujian</span>
+        <span class="tag tag--neutral" id="header-status-tag">Pemilihan Formasi</span>
         <span class="tag tag--neutral" id="header-source-tag">Sumber: Memuat soal online…</span>
+        <button type="button" class="btn btn--ghost theme-toggle-btn" id="btn-theme-toggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Beralih ke tema gelap">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-label">Tema Gelap</span>
+        </button>
       </div>
     </header>
 
-    <!-- VIEW 1: LANDING PAGE -->
-    <main id="view-landing" class="view-section">
-      <div class="kpi-strip">
-        <div class="kpi-tile kpi-tile--primary">
-          <p class="mono-label">Total Butir Soal</p>
-          <p class="kpi-value">110</p>
-          <p class="kpi-caption">30 TWK · 35 TIU · 45 TKP</p>
+    <main id="app-main">
+      <!-- VIEW 1: LANDING PAGE -->
+      <section id="view-landing" class="view-section">
+        <div class="kpi-strip">
+          <div class="kpi-tile kpi-tile--primary">
+            <p class="mono-label">Total Butir Soal</p>
+            <p class="kpi-value">110</p>
+            <p class="kpi-caption">30 TWK · 35 TIU · 45 TKP</p>
+          </div>
+          <div class="kpi-tile">
+            <p class="mono-label">Durasi Ujian</p>
+            <p class="kpi-value" id="kpi-duration-val">100 <span class="unit-sm">mnt</span></p>
+            <p class="kpi-caption" id="kpi-duration-cap">Rata-rata 54,5 detik/soal (130 mnt Disabilitas Netra)</p>
+          </div>
+          <div class="kpi-tile">
+            <p class="mono-label">Skor Maksimal</p>
+            <p class="kpi-value">550</p>
+            <p class="kpi-caption">150 TWK · 175 TIU · 225 TKP</p>
+          </div>
+          <div class="kpi-tile">
+            <p class="mono-label">Kisi-Kisi &amp; Level</p>
+            <p class="kpi-value">HOTS</p>
+            <p class="kpi-caption">KepmenPANRB No. 674/2026</p>
+          </div>
         </div>
-        <div class="kpi-tile">
-          <p class="mono-label">Durasi Ujian</p>
-          <p class="kpi-value" id="kpi-duration-val">100 <span style="font-size:1rem">mnt</span></p>
-          <p class="kpi-caption" id="kpi-duration-cap">Rata-rata 54,5 detik/soal (130 mnt Disabilitas Netra)</p>
-        </div>
-        <div class="kpi-tile">
-          <p class="mono-label">Skor Maksimal</p>
-          <p class="kpi-value">550</p>
-          <p class="kpi-caption">150 TWK · 175 TIU · 225 TKP</p>
-        </div>
-        <div class="kpi-tile">
-          <p class="mono-label">Kisi-Kisi &amp; Level</p>
-          <p class="kpi-value">HOTS</p>
-          <p class="kpi-caption">KepmenPANRB No. 674/2026</p>
-        </div>
-      </div>
 
-      <div class="landing-grid">
-        <section class="layer--spacious">
-          <div class="section-head">
-            <h2 class="section-title">1. Pilih Kategori Formasi CPNS 2026</h2>
-            <span class="mono-label">Wajib sebelum mulai</span>
+        <div class="landing-grid">
+          <section class="layer--spacious stack-md">
+            <div class="section-head">
+              <h2 class="section-title">Pilih Kategori Formasi CPNS 2026</h2>
+              <span class="mono-label">Wajib sebelum mulai</span>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="formasi-group-label">Kategori Formasi Tujuan Anda</span>
+              <div class="formasi-list" role="radiogroup" aria-labelledby="formasi-group-label" id="formasi-list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <label class="switch-row" for="toggle-strict-proctoring">
+              <input type="checkbox" id="toggle-strict-proctoring" onchange="toggleStrictProctoring(this.checked)">
+              <span>
+                <span class="formasi-title">Mode Pengawasan Ketat (Anti-Pindah Tab)</span>
+                <span class="formasi-desc">Jika aktif, timer dijeda dan pelanggaran dicatat saat Anda meninggalkan jendela ujian (maks. 3 kali). Biarkan nonaktif untuk latihan mandiri.</span>
+              </span>
+            </label>
+
+            <div class="notice-bar" id="landing-resume-notice" hidden>
+              <strong>Sesi Ujian Sebelumnya Tersimpan:</strong> Anda memiliki sesi simulasi yang belum selesai (<span id="resume-meta-text"></span>). Anda dapat melanjutkan sesi tersebut atau memulai paket soal baru.
+            </div>
+
+            <div class="notice-bar notice-bar--warning" id="landing-violation-notice" hidden>
+              <strong>Sesi Ujian Dihentikan:</strong> <span id="landing-violation-text"></span>
+            </div>
+
+            <div class="landing-actions">
+              <button type="button" class="btn btn--primary" id="btn-start-exam" onclick="startNewExam()">
+                <span>Mulai Simulasi CAT 2026 (110 Soal Baru)</span>
+              </button>
+              <button type="button" class="btn btn--secondary" id="btn-resume-exam" onclick="resumeSavedExam()" hidden>
+                <span>Lanjutkan Sesi Tersimpan</span>
+              </button>
+            </div>
+          </section>
+
+          <aside class="layer--spacious stack-lg">
+            <div>
+              <div class="section-head">
+                <h2 class="section-title">Struktur &amp; Ambang Batas 2026</h2>
+                <span class="mono-label">KepmenPANRB 674/2026</span>
+              </div>
+              <table class="spec-table">
+                <thead>
+                  <tr>
+                    <th>Subtes</th>
+                    <th class="num-col">Soal</th>
+                    <th class="num-col">PG Umum</th>
+                    <th class="num-col">Maks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>TWK</strong> (Wawasan Kebangsaan)</td>
+                    <td class="num-col">30</td>
+                    <td class="num-col">65</td>
+                    <td class="num-col">150</td>
+                  </tr>
+                  <tr>
+                    <td><strong>TIU</strong> (Intelegensia Umum)</td>
+                    <td class="num-col">35</td>
+                    <td class="num-col">80</td>
+                    <td class="num-col">175</td>
+                  </tr>
+                  <tr>
+                    <td><strong>TKP</strong> (Karakteristik Pribadi)</td>
+                    <td class="num-col">45</td>
+                    <td class="num-col">166</td>
+                    <td class="num-col">225</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Total SKD 2026</strong></td>
+                    <td class="num-col"><strong>110</strong></td>
+                    <td class="num-col"><strong>311*</strong></td>
+                    <td class="num-col"><strong>550</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="kpi-caption mt-sm">
+                *Pada Kebutuhan Umum, ketiga subtes wajib memenuhi ambang batas masing-masing (65 / 80 / 166). Kebutuhan Khusus mengikuti ketentuan nilai kumulatif &amp; TIU sesuai Lampiran II KepmenPANRB No. 674 Tahun 2026.
+              </p>
+            </div>
+
+            <div class="layer">
+              <p class="mono-label mb-xs">Kisi-Kisi &amp; Ketentuan CAT 2026</p>
+              <ul class="kisi-list">
+                <li><strong>TWK (30 soal):</strong> Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia.</li>
+                <li><strong>TIU (35 soal):</strong> Verbal (Silogisme, Penalaran Induktif, Analitis), Numerik (Berhitung, Deret, Perbandingan 2–3 Data, Soal Cerita), dan Figural (Serial, Analogi, Penalaran Matriks).</li>
+                <li><strong>TKP (45 soal):</strong> Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme, dan Anti Radikalisme (skala 1–5, kosong 0).</li>
+                <li><strong>Bobot &amp; Durasi:</strong> TWK/TIU benar +5 (salah/kosong 0). Durasi 100 menit (130 menit khusus Disabilitas Sensorik Netra).</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 2: EXAM WORKSPACE -->
+      <section id="view-exam" class="view-section" hidden>
+        <h2 class="sr-only">Lembar Ujian CAT SKD CPNS 2026</h2>
+        <div id="exam-live-region" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+        <div class="exam-topbar">
+          <div class="exam-topbar-info">
+            <span class="tag" id="exam-formasi-badge">Formasi: Umum</span>
+            <span class="tag tag--neutral" id="exam-paket-badge">Paket #1</span>
+            <span class="tag tag--warning" id="exam-proctor-badge" hidden>Pengawasan Ketat</span>
+            <span class="mono-label" id="exam-progress-label">Dijawab: 0 / 110</span>
+          </div>
+          <div class="exam-topbar-actions">
+            <button type="button" class="btn btn--ghost btn--compact" id="btn-fullscreen" onclick="toggleExamFullscreen()" title="Jika diblokir browser, gunakan tombol F11">Masuk Fullscreen</button>
+            <div class="timer-box" id="timer-box" role="timer" aria-label="Sisa waktu ujian">
+              <span class="mono-label">Sisa Waktu</span>
+              <span class="timer-value" id="timer-display">100:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-workspace mt-lg">
+          <!-- Question Area -->
+          <div class="question-card">
+            <div class="question-meta">
+              <div>
+                <span class="question-number" id="q-number-label">Soal 1 dari 110</span>
+                <span class="mono-label mt-xs" id="q-subcat-label">TWK · Nasionalisme</span>
+              </div>
+              <span class="tag" id="q-subtest-tag">TWK</span>
+            </div>
+
+            <div id="q-body-container" class="stack-md">
+              <p class="question-stem" id="q-stem"></p>
+              <div id="q-figural-wrap" class="figural-stage" hidden></div>
+            </div>
+
+            <div class="options-list" id="q-options-list" role="radiogroup" aria-label="Pilihan Jawaban">
+              <!-- Populated by JS -->
+            </div>
+
+            <p class="shortcut-hint">Pintasan keyboard: A–E atau 1–5 pilih jawaban · ← / → pindah soal · R tandai ragu-ragu</p>
+
+            <!-- Inline finish confirmation (only on Soal 110 when clicked) -->
+            <div id="confirm-finish-panel" class="confirm-finish-panel" hidden>
+              <div>
+                <p class="subhead">Konfirmasi Pengumpulan Jawaban SKD 2026</p>
+                <p class="mt-xs" id="confirm-finish-summary"></p>
+              </div>
+              <div class="row-wrap">
+                <button type="button" class="btn btn--positive" onclick="finalizeExam()">Ya, Akhiri &amp; Lihat Skor Akhir</button>
+                <button type="button" class="btn btn--ghost" onclick="cancelFinishConfirm()">Batal, Periksa Soal Kembali</button>
+              </div>
+            </div>
+
+            <div class="exam-controls">
+              <div class="exam-controls-group">
+                <button type="button" class="btn btn--ghost" id="btn-prev" onclick="goPrevQuestion()">Sebelumnya</button>
+                <button type="button" class="btn btn--secondary" id="btn-flag" onclick="toggleFlagCurrent()">Tandai Ragu-ragu</button>
+              </div>
+              <div class="exam-controls-group">
+                <button type="button" class="btn btn--primary" id="btn-save-next" onclick="saveAndNext()">Simpan &amp; Lanjutkan</button>
+                <button type="button" class="btn btn--danger" id="btn-finish-exam" onclick="requestFinishExam()" hidden>Selesai Ujian</button>
+              </div>
+            </div>
           </div>
 
-          <div class="field-group">
-            <span class="field-label" id="formasi-group-label">Kategori Formasi Tujuan Anda</span>
-            <div class="formasi-list" role="radiogroup" aria-labelledby="formasi-group-label" id="formasi-list">
+          <!-- Navigator Panel -->
+          <aside class="nav-panel" aria-label="Navigasi Nomor Soal">
+            <button type="button" class="btn btn--secondary nav-mobile-toggle" id="btn-toggle-nav" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="nav-body">
+              <span>Navigasi Nomor Soal (1–110)</span>
+              <span class="mono-label" id="nav-toggle-state">Buka</span>
+            </button>
+
+            <div id="nav-body" class="nav-body">
+              <div class="section-head mb-sm">
+                <h2 class="subhead">Peta Nomor Soal</h2>
+                <span class="mono-label" id="nav-answered-count">0/110</span>
+              </div>
+
+              <div class="nav-legend mb-sm">
+                <span class="legend-item"><span class="legend-swatch legend-swatch--answered"></span> Dijawab</span>
+                <span class="legend-item"><span class="legend-swatch legend-swatch--skipped"></span> Ragu-ragu</span>
+                <span class="legend-item"><span class="legend-swatch"></span> Kosong</span>
+                <span class="legend-item"><span class="legend-swatch legend-swatch--current"></span> Aktif</span>
+              </div>
+
+              <div class="nav-section-tabs" role="tablist" aria-label="Filter Subtes Peta Nomor">
+                <button type="button" class="nav-tab is-active" id="navtab-ALL" role="tab" aria-selected="true" onclick="setNavSection('ALL')">Semua</button>
+                <button type="button" class="nav-tab" id="navtab-TWK" role="tab" aria-selected="false" onclick="setNavSection('TWK')">TWK (1–30)</button>
+                <button type="button" class="nav-tab" id="navtab-TIU" role="tab" aria-selected="false" onclick="setNavSection('TIU')">TIU (31–65)</button>
+                <button type="button" class="nav-tab" id="navtab-TKP" role="tab" aria-selected="false" onclick="setNavSection('TKP')">TKP (66–110)</button>
+              </div>
+
+              <div class="nav-grid mt-sm" id="nav-grid">
+                <!-- 110 number buttons -->
+              </div>
+
+              <div class="nav-footer">
+                <span class="kpi-caption">Ingin kembali ke beranda?</span>
+                <button type="button" class="btn btn--ghost btn--compact" onclick="abandonToLanding(this)">Keluar Sesi</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULTS & REVIEW -->
+      <section id="view-results" class="view-section" hidden>
+        <div class="result-wrapper">
+          <!-- Hero Scorecard -->
+          <div class="result-hero-card" id="result-hero-card">
+            <div class="result-top-row">
+              <div class="result-score-block">
+                <p class="mono-label" id="result-formasi-label">HASIL SIMULASI SKD CPNS 2026 · FORMASI UMUM</p>
+                <div class="result-total-score">
+                  <span id="result-total-val">0</span> <span class="result-total-max">/ 550</span>
+                </div>
+                <p class="mt-xs" id="result-verdict-detail"></p>
+              </div>
+              <div class="result-verdict-col">
+                <span class="tag tag--lg" id="result-verdict-badge">MEMUAT...</span>
+                <span class="mono-label" id="result-time-used">Waktu Pengerjaan: 00 menit 00 detik</span>
+              </div>
+            </div>
+
+            <div class="result-meta-grid" id="result-meta-grid">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="result-actions-bar">
+              <button type="button" class="btn btn--primary" onclick="retakeNewExam()">Ulangi Ujian (Generate Soal Baru)</button>
+              <button type="button" class="btn btn--secondary" onclick="exportResultCsv()">Unduh Rapor Hasil (CSV)</button>
+              <button type="button" class="btn btn--ghost" onclick="backToLanding()">Kembali ke Halaman Awal</button>
+            </div>
+          </div>
+
+          <!-- 3 Subtest Breakdown Cards -->
+          <div>
+            <div class="section-head">
+              <h2 class="section-title">Rincian Pencapaian Ambang Batas (Passing Grade) 2026</h2>
+              <span class="mono-label" id="result-pg-rule-note">Aturan Formasi</span>
+            </div>
+            <div class="subtest-grid" id="subtest-cards-grid">
               <!-- Populated by JS -->
             </div>
           </div>
 
-          <div class="notice-bar" style="margin-top: var(--space-lg);" id="landing-resume-notice" hidden>
-            <strong>Sesi Ujian Sebelumnya Tersimpan:</strong> Anda memiliki sesi simulasi yang belum selesai (<span id="resume-meta-text"></span>). Anda dapat melanjutkan sesi tersebut atau memulai paket soal baru.
-          </div>
-
-          <div class="notice-bar notice-bar--warning" style="margin-top: var(--space-lg);" id="landing-violation-notice" hidden>
-            <strong>Sesi Ujian Dihentikan:</strong> <span id="landing-violation-text"></span>
-          </div>
-
-          <div class="landing-actions">
-            <button type="button" class="btn btn--primary" id="btn-start-exam" onclick="startNewExam()">
-              <span>Mulai Simulasi CAT 2026 (110 Soal Baru)</span>
-            </button>
-            <button type="button" class="btn btn--secondary" id="btn-resume-exam" onclick="resumeSavedExam()" hidden>
-              <span>Lanjutkan Sesi Tersimpan</span>
-            </button>
-          </div>
-        </section>
-
-        <aside class="layer--spacious" style="display:grid; gap:var(--space-lg);">
-          <div>
-            <div class="section-head">
-              <h2 class="section-title">Struktur &amp; Ambang Batas 2026</h2>
-              <span class="mono-label">KepmenPANRB 674/2026</span>
-            </div>
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  <th>Subtes</th>
-                  <th class="num-col">Soal</th>
-                  <th class="num-col">PG Umum</th>
-                  <th class="num-col">Maks</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>TWK</strong> (Wawasan Kebangsaan)</td>
-                  <td class="num-col">30</td>
-                  <td class="num-col">65</td>
-                  <td class="num-col">150</td>
-                </tr>
-                <tr>
-                  <td><strong>TIU</strong> (Intelegensia Umum)</td>
-                  <td class="num-col">35</td>
-                  <td class="num-col">80</td>
-                  <td class="num-col">175</td>
-                </tr>
-                <tr>
-                  <td><strong>TKP</strong> (Karakteristik Pribadi)</td>
-                  <td class="num-col">45</td>
-                  <td class="num-col">166</td>
-                  <td class="num-col">225</td>
-                </tr>
-                <tr>
-                  <td><strong>Total SKD 2026</strong></td>
-                  <td class="num-col"><strong>110</strong></td>
-                  <td class="num-col"><strong>311*</strong></td>
-                  <td class="num-col"><strong>550</strong></td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="kpi-caption" style="margin-top: var(--space-sm);">
-              *Pada Kebutuhan Umum, ketiga subtes wajib memenuhi ambang batas masing-masing (65 / 80 / 166). Kebutuhan Khusus mengikuti ketentuan nilai kumulatif &amp; TIU sesuai Lampiran II KepmenPANRB No. 674 Tahun 2026.
-            </p>
-          </div>
-
-          <div class="layer">
-            <p class="mono-label" style="margin-bottom: var(--space-xs);">Kisi-Kisi &amp; Ketentuan CAT 2026</p>
-            <ul style="margin:0; padding-left: 1.25rem; font-size:0.875rem; display:grid; gap:6px;">
-              <li><strong>TWK (30 soal):</strong> Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia.</li>
-              <li><strong>TIU (35 soal):</strong> Verbal (Silogisme, Penalaran Induktif, Analitis), Numerik (Berhitung, Deret, Perbandingan 2–3 Data, Soal Cerita), dan Figural (Serial, Analogi, Penalaran Matriks).</li>
-              <li><strong>TKP (45 soal):</strong> Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme, dan Anti Radikalisme (skala 1–5, kosong 0).</li>
-              <li><strong>Bobot &amp; Durasi:</strong> TWK/TIU benar +5 (salah/kosong 0). Durasi 100 menit (130 menit khusus Disabilitas Sensorik Netra).</li>
-            </ul>
-          </div>
-        </aside>
-      </div>
-    </main>
-
-    <!-- VIEW 2: EXAM WORKSPACE (No formasi dropdown here!) -->
-    <section id="view-exam" class="view-section" hidden>
-      <div class="exam-topbar">
-        <div class="exam-topbar-info">
-          <span class="tag" id="exam-formasi-badge">Formasi: Umum</span>
-          <span class="tag tag--neutral" id="exam-paket-badge">Paket #1</span>
-          <span class="mono-label" id="exam-progress-label">Dijawab: 0 / 110</span>
-        </div>
-        <div class="exam-topbar-actions">
-          <button type="button" class="btn btn--ghost" id="btn-fullscreen" onclick="toggleExamFullscreen()" title="Jika diblokir browser, gunakan tombol F11">Masuk Fullscreen</button>
-          <div class="timer-box" id="timer-box" aria-live="polite">
-            <span class="mono-label">Sisa Waktu</span>
-            <span class="timer-value" id="timer-display">100:00</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="exam-workspace" style="margin-top: var(--space-lg);">
-        <!-- Question Area -->
-        <div class="question-card">
-          <div class="question-meta">
-            <div>
-              <span class="question-number" id="q-number-label">Soal 1 dari 110</span>
-              <span class="mono-label" id="q-subcat-label" style="margin-top: 2px;">TWK · Nasionalisme</span>
-            </div>
-            <span class="tag" id="q-subtest-tag">TWK</span>
-          </div>
-
-          <div id="q-body-container">
-            <p class="question-stem" id="q-stem"></p>
-            <div id="q-figural-wrap" class="figural-stage" hidden></div>
-          </div>
-
-          <div class="options-list" id="q-options-list" role="radiogroup" aria-label="Pilihan Jawaban">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Inline finish confirmation (only on Soal 110 when clicked) -->
-          <div id="confirm-finish-panel" class="confirm-finish-panel" hidden>
-            <div>
-              <p class="subhead">Konfirmasi Pengumpulan Jawaban SKD 2026</p>
-              <p style="margin: var(--space-xs) 0 0; font-size:0.9375rem;" id="confirm-finish-summary"></p>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
-              <button type="button" class="btn btn--positive" onclick="finalizeExam()">Ya, Akhiri &amp; Lihat Skor Akhir</button>
-              <button type="button" class="btn btn--ghost" onclick="cancelFinishConfirm()">Batal, Periksa Soal Kembali</button>
-            </div>
-          </div>
-
-          <div class="exam-controls">
-            <div class="exam-controls-group">
-              <button type="button" class="btn btn--ghost" id="btn-prev" onclick="goPrevQuestion()">Sebelumnya</button>
-              <button type="button" class="btn btn--secondary" id="btn-skip" onclick="skipCurrentQuestion()">Lewati Soal Ini</button>
-            </div>
-            <div class="exam-controls-group">
-              <button type="button" class="btn btn--primary" id="btn-save-next" onclick="saveAndNext()">Simpan &amp; Lanjutkan</button>
-              <!-- STRICT RULE: Selesai Ujian HANYA muncul & aktif di Soal 110 -->
-              <button type="button" class="btn btn--danger" id="btn-finish-exam" onclick="requestFinishExam()" hidden>Selesai Ujian</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Navigator Panel -->
-        <aside class="nav-panel">
-          <button type="button" class="btn btn--secondary nav-mobile-toggle" id="btn-toggle-nav" onclick="toggleMobileNav()">
-            <span>Navigasi Nomor Soal (1–110)</span>
-            <span class="mono-label" id="nav-toggle-state">Buka</span>
-          </button>
-
-          <div id="nav-body" class="nav-body">
-            <div class="section-head" style="margin-bottom: var(--space-sm);">
-              <h3 class="subhead">Peta Nomor Soal</h3>
-              <span class="mono-label" id="nav-answered-count">0/110</span>
-            </div>
-
-            <div class="nav-legend" style="margin-bottom: var(--space-sm);">
-              <span class="legend-item"><span class="legend-swatch legend-swatch--answered"></span> Dijawab</span>
-              <span class="legend-item"><span class="legend-swatch legend-swatch--skipped"></span> Dilewati</span>
-              <span class="legend-item"><span class="legend-swatch"></span> Kosong</span>
-              <span class="legend-item"><span class="legend-swatch legend-swatch--current"></span> Aktif</span>
-            </div>
-
-            <div class="nav-section-tabs" role="tablist">
-              <button type="button" class="nav-tab is-active" id="navtab-ALL" onclick="setNavSection('ALL')">Semua</button>
-              <button type="button" class="nav-tab" id="navtab-TWK" onclick="setNavSection('TWK')">TWK (1–30)</button>
-              <button type="button" class="nav-tab" id="navtab-TIU" onclick="setNavSection('TIU')">TIU (31–65)</button>
-              <button type="button" class="nav-tab" id="navtab-TKP" onclick="setNavSection('TKP')">TKP (66–110)</button>
-            </div>
-
-            <div class="nav-grid" id="nav-grid" style="margin-top: var(--space-sm);">
-              <!-- 110 number buttons -->
-            </div>
-
-            <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule); display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
-              <span class="kpi-caption">Ingin kembali ke beranda?</span>
-              <button type="button" class="btn btn--ghost" style="min-height:44px; padding:var(--space-xs) var(--space-md); font-size:0.8125rem;" onclick="abandonToLanding(this)">Keluar Sesi</button>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- VIEW 3: RESULTS & REVIEW -->
-    <section id="view-results" class="view-section" hidden>
-      <div class="result-wrapper">
-        <!-- Hero Scorecard -->
-        <div class="result-hero-card" id="result-hero-card">
-          <div class="result-top-row">
-            <div class="result-score-block">
-              <p class="mono-label" id="result-formasi-label">HASIL SIMULASI SKD CPNS 2026 · FORMASI UMUM</p>
-              <div class="result-total-score">
-                <span id="result-total-val">0</span> <span class="result-total-max">/ 550</span>
+          <!-- Detailed Review -->
+          <div class="stack-md">
+            <div class="review-controls">
+              <div>
+                <h2 class="section-title">Evaluasi &amp; Pembahasan Lengkap (110 Soal)</h2>
+                <p class="kpi-caption mt-xs">Jawaban keliru ditandai merah bersanding dengan jawaban benar berwarna hijau dan pembahasan ringkas.</p>
               </div>
-              <p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;" id="result-verdict-detail"></p>
+              <div class="filter-pills" id="review-filter-pills" role="group" aria-label="Filter Pembahasan Soal">
+                <button type="button" class="filter-btn is-active" data-filter="ALL" aria-pressed="true" onclick="setReviewFilter('ALL')">Semua (110)</button>
+                <button type="button" class="filter-btn" data-filter="TWK" aria-pressed="false" onclick="setReviewFilter('TWK')">TWK (30)</button>
+                <button type="button" class="filter-btn" data-filter="TIU" aria-pressed="false" onclick="setReviewFilter('TIU')">TIU (35)</button>
+                <button type="button" class="filter-btn" data-filter="TKP" aria-pressed="false" onclick="setReviewFilter('TKP')">TKP (45)</button>
+                <button type="button" class="filter-btn" data-filter="WRONG" aria-pressed="false" onclick="setReviewFilter('WRONG')">Salah / Belum Maksimal</button>
+                <button type="button" class="filter-btn" data-filter="EMPTY" aria-pressed="false" onclick="setReviewFilter('EMPTY')">Kosong</button>
+              </div>
             </div>
-            <div style="display:grid; gap:var(--space-sm); justify-items:start;">
-              <span class="tag" id="result-verdict-badge" style="font-size:0.875rem; min-height:32px; padding:0 var(--space-md);">MEMUAT...</span>
-              <span class="mono-label" id="result-time-used">Waktu Pengerjaan: 00 menit 00 detik</span>
+
+            <div class="review-list" id="review-list">
+              <!-- Populated by JS -->
             </div>
-          </div>
 
-          <div class="result-meta-grid" id="result-meta-grid">
-            <!-- Populated by JS -->
-          </div>
-
-          <div class="result-actions-bar">
-            <button type="button" class="btn btn--primary" onclick="retakeNewExam()">Ulangi Ujian (Generate Soal Baru)</button>
-            <button type="button" class="btn btn--secondary" onclick="exportResultCsv()">Unduh Rapor Hasil (CSV)</button>
-            <button type="button" class="btn btn--ghost" onclick="backToLanding()">Kembali ke Halaman Awal</button>
+            <div class="review-pagination" id="review-pagination" hidden>
+              <span class="mono-label" id="review-page-info">Menampilkan 20 dari 110 soal</span>
+              <div class="row-wrap">
+                <button type="button" class="btn btn--secondary btn--compact" id="btn-review-more" onclick="loadMoreReview()">Tampilkan 20 Soal Berikutnya</button>
+                <button type="button" class="btn btn--ghost btn--compact" id="btn-review-all" onclick="showAllReview()">Tampilkan Semua</button>
+              </div>
+            </div>
           </div>
         </div>
-
-        <!-- 3 Subtest Breakdown Cards -->
-        <div>
-          <div class="section-head">
-            <h2 class="section-title">Rincian Pencapaian Ambang Batas (Passing Grade) 2026</h2>
-            <span class="mono-label" id="result-pg-rule-note">Aturan Formasi</span>
-          </div>
-          <div class="subtest-grid" id="subtest-cards-grid">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <!-- Detailed Review -->
-        <div style="display:grid; gap:var(--space-md);">
-          <div class="review-controls">
-            <div>
-              <h2 class="section-title">Evaluasi &amp; Pembahasan Lengkap (110 Soal)</h2>
-              <p class="kpi-caption" style="margin-top:4px;">Jawaban keliru ditandai merah menyala bersanding dengan jawaban benar berwarna hijau dan pembahasan ringkas.</p>
-            </div>
-            <div class="filter-pills" id="review-filter-pills">
-              <button type="button" class="filter-btn is-active" onclick="setReviewFilter('ALL')">Semua (110)</button>
-              <button type="button" class="filter-btn" onclick="setReviewFilter('TWK')">TWK (30)</button>
-              <button type="button" class="filter-btn" onclick="setReviewFilter('TIU')">TIU (35)</button>
-              <button type="button" class="filter-btn" onclick="setReviewFilter('TKP')">TKP (45)</button>
-              <button type="button" class="filter-btn" onclick="setReviewFilter('WRONG')">Salah / Belum Maksimal</button>
-              <button type="button" class="filter-btn" onclick="setReviewFilter('EMPTY')">Kosong</button>
-            </div>
-          </div>
-
-          <div class="review-list" id="review-list">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer class="app-footer">
       <span>Simulasi CAT SKD CPNS 2026 · Mengacu pada KepmenPANRB No. 674 Tahun 2026 (110 soal: 30 TWK, 35 TIU, 45 TKP · durasi 100/130 menit).</span>
@@ -1386,27 +1603,19 @@
     </footer>
   </div>
 
-  <!-- Welcome modal -->
-  <div id="welcome-overlay" class="modal-overlay">
-    <div class="welcome-modal" role="dialog" aria-labelledby="welcome-title">
-      <button type="button" class="close-btn" id="welcome-close" aria-label="Tutup">&times;</button>
-      <h2 id="welcome-title">Selamat Datang</h2>
-      <p>Selamat datang di Simulasi CPNS 2026 by Random_User</p>
-    </div>
-  </div>
-
-  <!-- Peringatan saat pengguna terdeteksi meninggalkan halaman ujian -->
+  <!-- Peringatan saat pengguna terdeteksi meninggalkan halaman ujian (Mode Pengawasan Ketat) -->
   <div id="violation-overlay" class="violation-overlay" hidden>
-    <div class="violation-card" role="alertdialog" aria-labelledby="violation-title" aria-describedby="violation-detail">
+    <div class="violation-card" role="alertdialog" aria-modal="true" aria-labelledby="violation-title" aria-describedby="violation-detail">
       <p class="mono-label">PENGAWASAN UJIAN OTOMATIS</p>
       <h2 class="section-title" id="violation-title">Anda terdeteksi meninggalkan halaman ujian</h2>
-      <p id="violation-detail" style="font-size:0.9375rem;"></p>
+      <p id="violation-detail"></p>
       <p class="kpi-caption">Browser tidak dapat mengunci perpindahan tab. Untuk mencegah pelanggaran lebih lanjut, tetap berada di halaman ini hingga ujian selesai.</p>
-      <button type="button" class="btn btn--primary" onclick="acknowledgeViolation()">Lanjutkan Ujian</button>
+      <button type="button" class="btn btn--primary" id="btn-ack-violation" onclick="acknowledgeViolation()">Lanjutkan Ujian</button>
     </div>
   </div>
 
-  <api-shim></api-shim>
+  <!-- Non-blocking toast notification -->
+  <div id="app-toast" class="toast-banner" role="status" aria-live="polite" hidden></div>
   <script>
     // =========================================================================
     // 1. KONFIGURASI FORMASI & PASSING GRADE CPNS 2026 (KepmenPANRB No. 674 Tahun 2026)
@@ -3556,20 +3765,27 @@
     // =========================================================================
     // 6. STATE MANAGEMENT & EXAM PACKET GENERATOR (BARU SETIAP RESET)
     // =========================================================================
+    const STORAGE_KEY = 'simulasi_cpns_2026_state_v2';
+    const THEME_KEY = 'simulasi_cpns_2026_theme';
+    const REVIEW_PAGE_SIZE = 20;
+
     let appState = {
       view: 'landing', // 'landing' | 'exam' | 'results'
       selectedFormasi: 'umum',
+      strictProctoring: false,
       examRound: 0,
       seenTwkIds: [],
       seenTkpIds: [],
       seenVerbalIds: [],
-      activeExam: null, // { paketCode, formasiId, questions, answers, skipped, currentIdx, remainingSec, startTs, durationUsed }
+      activeExam: null,
       reviewFilter: 'ALL'
     };
 
     let timerInterval = null;
+    let toastTimer = null;
     let navSectionFilter = 'ALL';
     let mobileNavOpen = false;
+    let reviewVisibleCount = REVIEW_PAGE_SIZE;
 
     function pickFreshSubset(pool, count, seenIds, onlineCount) {
       // Bagian awal pool adalah soal online; utamakan yang belum pernah dipakai.
@@ -3712,6 +3928,11 @@
     // 7. PERSISTENCE HELPERS (notebookAppApi)
     // =========================================================================
     async function saveAppStateSafe() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Abaikan jika quota storage penuh atau diblokir
+      }
       if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
         try {
           await window.notebookAppApi.setAppState(appState);
@@ -3719,6 +3940,110 @@
           // Abaikan error penyimpanan agar UI tetap lancar
         }
       }
+    }
+
+    async function loadPersistedState() {
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const apiSaved = await window.notebookAppApi.getAppState();
+          if (apiSaved && typeof apiSaved === 'object') saved = apiSaved;
+        } catch (err) {
+          // Lanjut ke fallback localStorage
+        }
+      }
+      if (!saved) {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') saved = parsed;
+          }
+        } catch (err) {
+          // Gunakan state default jika JSON rusak
+        }
+      }
+      if (saved) {
+        appState = {
+          view: saved.view || 'landing',
+          selectedFormasi: saved.selectedFormasi || 'umum',
+          strictProctoring: Boolean(saved.strictProctoring),
+          examRound: saved.examRound || 0,
+          seenTwkIds: Array.isArray(saved.seenTwkIds) ? saved.seenTwkIds : [],
+          seenTkpIds: Array.isArray(saved.seenTkpIds) ? saved.seenTkpIds : [],
+          seenVerbalIds: Array.isArray(saved.seenVerbalIds) ? saved.seenVerbalIds : [],
+          activeExam: saved.activeExam || null,
+          reviewFilter: saved.reviewFilter || 'ALL'
+        };
+      }
+    }
+
+    // =========================================================================
+    // 7b. THEME (CARBON LIGHT / DARK) & FEEDBACK HELPERS
+    // =========================================================================
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      const btn = document.getElementById('btn-theme-toggle');
+      const lbl = document.getElementById('theme-toggle-label');
+      const icon = document.getElementById('theme-icon');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(isDark));
+        btn.setAttribute('aria-label', isDark ? 'Beralih ke tema terang' : 'Beralih ke tema gelap');
+      }
+      if (lbl) lbl.textContent = isDark ? 'Tema Terang' : 'Tema Gelap';
+      if (icon) {
+        icon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+    }
+
+    function initTheme() {
+      let savedTheme = null;
+      try {
+        savedTheme = window.localStorage.getItem(THEME_KEY);
+      } catch (err) {
+        savedTheme = null;
+      }
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(prefersDark ? 'dark' : 'light');
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        window.localStorage.setItem(THEME_KEY, next);
+      } catch (err) {
+        // Abaikan jika storage diblokir
+      }
+      showToast(next === 'dark' ? 'Tema gelap Carbon aktif.' : 'Tema terang Carbon aktif.');
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('app-toast');
+      if (!el) return;
+      el.textContent = message;
+      el.hidden = false;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.hidden = true;
+      }, 3200);
+    }
+
+    function announceExam(message) {
+      const region = document.getElementById('exam-live-region');
+      if (!region) return;
+      region.textContent = '';
+      setTimeout(() => {
+        region.textContent = message;
+      }, 30);
     }
 
     // =========================================================================
@@ -3754,31 +4079,52 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
+    function renderFormasiCard(f) {
+      const selected = appState.selectedFormasi === f.id;
+      return `
+        <label class="formasi-option ${selected ? 'is-selected' : ''}">
+          <input type="radio" name="formasi" value="${f.id}" ${selected ? 'checked' : ''} onchange="selectFormasi('${f.id}')">
+          <span>
+            <span class="formasi-title">${f.nama}</span>
+            <span class="formasi-desc">${f.desc}</span>
+          </span>
+        </label>
+      `;
+    }
+
     function renderLanding() {
       const container = document.getElementById('formasi-list');
       if (!container) return;
       if (!FORMASI_CONFIG.some(f => f.id === appState.selectedFormasi)) {
         appState.selectedFormasi = 'umum';
       }
-      container.innerHTML = FORMASI_CONFIG.map(f => {
-        const selected = appState.selectedFormasi === f.id;
-        return `
-          <label class="formasi-option ${selected ? 'is-selected' : ''}">
-            <input type="radio" name="formasi" value="${f.id}" ${selected ? 'checked' : ''} onchange="selectFormasi('${f.id}')">
-            <span>
-              <span class="formasi-title">${f.nama}</span>
-              <span class="formasi-desc">${f.desc}</span>
-            </span>
-          </label>
-        `;
-      }).join('');
 
+      const umumItem = FORMASI_CONFIG[0];
+      const khususItems = FORMASI_CONFIG.slice(1);
+      const isKhususSelected = appState.selectedFormasi !== 'umum';
       const curF = FORMASI_CONFIG.find(f => f.id === appState.selectedFormasi) || FORMASI_CONFIG[0];
+
+      container.innerHTML = `
+        ${renderFormasiCard(umumItem)}
+        <details class="formasi-khusus-group" ${isKhususSelected ? 'open' : ''}>
+          <summary>
+            <span>Kebutuhan Khusus (${khususItems.length} Kategori${isKhususSelected ? ` · Terpilih: ${curF.nama}` : ''})</span>
+            <span class="formasi-khusus-chevron">Buka / Tutup</span>
+          </summary>
+          <div class="formasi-khusus-body">
+            ${khususItems.map(renderFormasiCard).join('')}
+          </div>
+        </details>
+      `;
+
+      const strictToggle = document.getElementById('toggle-strict-proctoring');
+      if (strictToggle) strictToggle.checked = Boolean(appState.strictProctoring);
+
       const durValEl = document.getElementById('kpi-duration-val');
       const durCapEl = document.getElementById('kpi-duration-cap');
       if (durValEl) {
         const mins = curF.durationMin || 100;
-        durValEl.innerHTML = `${mins} <span style="font-size:1rem">mnt</span>`;
+        durValEl.innerHTML = `${mins} <span class="unit-sm">mnt</span>`;
       }
       if (durCapEl) {
         durCapEl.textContent = (curF.durationMin === 130)
@@ -3813,15 +4159,21 @@
       saveAppStateSafe();
     }
 
+    function toggleStrictProctoring(checked) {
+      appState.strictProctoring = Boolean(checked);
+      saveAppStateSafe();
+    }
+
     function startNewExam() {
       stopTimer();
       appState.activeExam = generateNewExamPacket();
       appState.reviewFilter = 'ALL';
+      reviewVisibleCount = REVIEW_PAGE_SIZE;
       navSectionFilter = 'ALL';
       switchView('exam');
       renderExamScreen();
       startTimer();
-      requestExamFullscreen(true);
+      if (appState.strictProctoring) requestExamFullscreen(true);
       saveAppStateSafe();
     }
 
@@ -3830,7 +4182,7 @@
       switchView('exam');
       renderExamScreen();
       startTimer();
-      requestExamFullscreen(true);
+      if (appState.strictProctoring) requestExamFullscreen(true);
     }
 
     function formatTime(totalSec) {
@@ -3851,11 +4203,19 @@
         appState.activeExam.remainingSec -= 1;
         appState.activeExam.durationUsed += 1;
         updateTimerUi();
-        if (appState.activeExam.remainingSec % 10 === 0) {
+
+        const rem = appState.activeExam.remainingSec;
+        if (rem === 1800) announceExam('Perhatian: Sisa waktu ujian 30 menit.');
+        else if (rem === 900) announceExam('Perhatian: Sisa waktu ujian 15 menit.');
+        else if (rem === 300) announceExam('Perhatian: Sisa waktu ujian tinggal 5 menit.');
+        else if (rem === 60) announceExam('Perhatian: Sisa waktu ujian tinggal 1 menit.');
+
+        if (rem % 10 === 0) {
           saveAppStateSafe();
         }
-        if (appState.activeExam.remainingSec <= 0) {
+        if (rem <= 0) {
           stopTimer();
+          announceExam('Waktu ujian habis. Menghitung skor akhir.');
           finalizeExam();
         }
       }, 1000);
@@ -3918,16 +4278,18 @@
           : `Halaman ujian kehilangan fokus. Pelanggaran tercatat: ${exam.violations || 0} dari 3 kali yang diizinkan. Timer telah dijeda dan akan berjalan lagi setelah Anda menekan tombol di bawah. Pelanggaran berikutnya akan menghentikan ujian dan mengembalikan Anda ke halaman awal.`;
       }
       overlay.hidden = false;
+      const ackBtn = document.getElementById('btn-ack-violation');
+      if (ackBtn) ackBtn.focus();
     }
 
     function handleExamLeave() {
+      if (!appState.strictProctoring) return;
       const exam = appState.activeExam;
       if (!exam || exam.finished || appState.view !== 'exam' || exam.away) return;
       exam.away = true;
       exam.violations = (exam.violations || 0) + 1;
       stopTimer();
 
-      // Lebih dari 3 pelanggaran: ujian digugurkan dan kembali ke halaman awal.
       if (exam.violations > 3) {
         exam.finished = true;
         exam.terminated = true;
@@ -3941,6 +4303,7 @@
     }
 
     function handleExamReturn() {
+      if (!appState.strictProctoring) return;
       const exam = appState.activeExam;
       if (!exam || exam.finished || appState.view !== 'exam' || !exam.away) return;
       showViolationOverlay(false);
@@ -3975,8 +4338,10 @@
 
       const badgeFormasi = document.getElementById('exam-formasi-badge');
       const badgePaket = document.getElementById('exam-paket-badge');
+      const badgeProctor = document.getElementById('exam-proctor-badge');
       if (badgeFormasi) badgeFormasi.textContent = `Formasi: ${fObj.nama}`;
       if (badgePaket) badgePaket.textContent = `Paket ${exam.paketCode}`;
+      if (badgeProctor) badgeProctor.hidden = !appState.strictProctoring;
 
       renderCurrentQuestion();
       renderNavigator();
@@ -4028,10 +4393,11 @@
         const chosen = exam.answers[idx];
         optsEl.innerHTML = q.options.map((optText, oIdx) => {
           const isSel = chosen === oIdx;
-          const svgHtml = q.optionsSvg ? `<div class="figural-box" style="flex-shrink:0;">${q.optionsSvg[oIdx]}</div>` : '';
+          const svgHtml = q.optionsSvg ? `<div class="figural-box">${q.optionsSvg[oIdx]}</div>` : '';
           const textHtml = q.optionsSvg ? '' : `<span class="option-text">${optText}</span>`;
+          const ariaLabelAttr = q.optionsSvg ? ` aria-label="Gambar pilihan ${letters[oIdx]}"` : '';
           return `
-            <button type="button" class="option-btn ${isSel ? 'is-selected' : ''}" onclick="selectAnswer(${oIdx})" role="radio" aria-checked="${isSel}" aria-label="${q.optionsSvg ? `Gambar pilihan ${letters[oIdx]}` : ''}">
+            <button type="button" class="option-btn ${isSel ? 'is-selected' : ''}" onclick="selectAnswer(${oIdx})" role="radio" aria-checked="${isSel}"${ariaLabelAttr}>
               <span class="option-key">${letters[oIdx]}</span>
               ${svgHtml}
               ${textHtml}
@@ -4040,15 +4406,19 @@
         }).join('');
       }
 
-      // STRICT REQUIREMENT #5: Selesai Ujian HANYA muncul & aktif di Soal 110 (idx === 109)
       const isLast = (idx === 109);
+      const isFlagged = Boolean(exam.skipped[idx]);
       const btnPrev = document.getElementById('btn-prev');
-      const btnSkip = document.getElementById('btn-skip');
+      const btnFlag = document.getElementById('btn-flag');
       const btnSaveNext = document.getElementById('btn-save-next');
       const btnFinish = document.getElementById('btn-finish-exam');
 
       if (btnPrev) btnPrev.disabled = (idx === 0);
-      if (btnSkip) btnSkip.hidden = isLast;
+      if (btnFlag) {
+        btnFlag.textContent = isFlagged ? 'Batalkan Ragu-ragu' : 'Tandai Ragu-ragu';
+        btnFlag.className = isFlagged ? 'btn btn--warning' : 'btn btn--secondary';
+        btnFlag.setAttribute('aria-pressed', String(isFlagged));
+      }
       if (btnSaveNext) btnSaveNext.hidden = isLast;
       if (btnFinish) {
         btnFinish.hidden = !isLast;
@@ -4060,11 +4430,21 @@
       const exam = appState.activeExam;
       if (!exam) return;
       exam.answers[exam.currentIdx] = optIdx;
-      exam.skipped[exam.currentIdx] = false;
       renderCurrentQuestion();
       renderNavigator();
       updateExamProgressLabels();
       saveAppStateSafe();
+    }
+
+    function toggleFlagCurrent() {
+      const exam = appState.activeExam;
+      if (!exam) return;
+      const idx = exam.currentIdx;
+      exam.skipped[idx] = !exam.skipped[idx];
+      renderCurrentQuestion();
+      renderNavigator();
+      saveAppStateSafe();
+      announceExam(exam.skipped[idx] ? `Soal ${idx + 1} ditandai ragu-ragu.` : `Tanda ragu-ragu pada soal ${idx + 1} dibatalkan.`);
     }
 
     function goPrevQuestion() {
@@ -4078,21 +4458,6 @@
     function saveAndNext() {
       const exam = appState.activeExam;
       if (!exam || exam.currentIdx >= 109) return;
-      if (exam.answers[exam.currentIdx] === null) {
-        exam.skipped[exam.currentIdx] = true;
-      }
-      exam.currentIdx += 1;
-      renderCurrentQuestion();
-      renderNavigator();
-      saveAppStateSafe();
-    }
-
-    function skipCurrentQuestion() {
-      const exam = appState.activeExam;
-      if (!exam || exam.currentIdx >= 109) return;
-      if (exam.answers[exam.currentIdx] === null) {
-        exam.skipped[exam.currentIdx] = true;
-      }
       exam.currentIdx += 1;
       renderCurrentQuestion();
       renderNavigator();
@@ -4111,7 +4476,11 @@
       navSectionFilter = sec;
       ['ALL', 'TWK', 'TIU', 'TKP'].forEach(s => {
         const el = document.getElementById(`navtab-${s}`);
-        if (el) el.classList.toggle('is-active', s === sec);
+        if (el) {
+          const active = (s === sec);
+          el.classList.toggle('is-active', active);
+          el.setAttribute('aria-selected', String(active));
+        }
       });
       renderNavigator();
     }
@@ -4129,13 +4498,21 @@
       let html = '';
       for (let i = start; i < end; i++) {
         const answered = exam.answers[i] !== null;
-        const skipped = !answered && exam.skipped[i];
+        const flagged = Boolean(exam.skipped[i]);
         const current = i === exam.currentIdx;
         const cls = ['nav-num-btn'];
-        if (answered) cls.push('is-answered');
-        else if (skipped) cls.push('is-skipped');
+        let statusText = 'belum dijawab';
+        if (flagged) {
+          cls.push('is-skipped');
+          statusText = answered ? 'dijawab, ragu-ragu' : 'ragu-ragu';
+        } else if (answered) {
+          cls.push('is-answered');
+          statusText = 'dijawab';
+        }
         if (current) cls.push('is-current');
-        html += `<button type="button" class="${cls.join(' ')}" onclick="jumpToQuestion(${i})" aria-label="Soal ${i + 1}">${i + 1}</button>`;
+        const ariaCurrent = current ? ' aria-current="step"' : '';
+        const ariaLabel = `Soal ${i + 1}, ${statusText}${current ? ', sedang aktif' : ''}`;
+        html += `<button type="button" class="${cls.join(' ')}" onclick="jumpToQuestion(${i})" aria-label="${ariaLabel}"${ariaCurrent}>${i + 1}</button>`;
       }
       grid.innerHTML = html;
     }
@@ -4144,8 +4521,10 @@
       mobileNavOpen = !mobileNavOpen;
       const body = document.getElementById('nav-body');
       const lbl = document.getElementById('nav-toggle-state');
+      const btn = document.getElementById('btn-toggle-nav');
       if (body) body.classList.toggle('is-collapsed', !mobileNavOpen);
       if (lbl) lbl.textContent = mobileNavOpen ? 'Tutup' : 'Buka';
+      if (btn) btn.setAttribute('aria-expanded', String(mobileNavOpen));
     }
 
     function abandonToLanding(btn) {
@@ -4172,9 +4551,10 @@
       const panel = document.getElementById('confirm-finish-panel');
       const summary = document.getElementById('confirm-finish-summary');
       const answered = exam.answers.filter(a => a !== null).length;
+      const flagged = exam.skipped.filter(Boolean).length;
       const empty = 110 - answered;
       if (summary) {
-        summary.textContent = `Anda telah menjawab ${answered} dari 110 soal (${empty} soal belum dijawab). Apakah Anda yakin ingin mengakhiri simulasi dan menghitung skor akhir?`;
+        summary.textContent = `Anda telah menjawab ${answered} dari 110 soal (${empty} soal kosong${flagged > 0 ? `, ${flagged} soal ditandai ragu-ragu` : ''}). Apakah Anda yakin ingin mengakhiri simulasi dan menghitung skor akhir?`;
       }
       if (panel) panel.hidden = false;
     }
@@ -4189,6 +4569,7 @@
       if (!exam) return;
       stopTimer();
       exam.finished = true;
+      reviewVisibleCount = REVIEW_PAGE_SIZE;
       saveAppStateSafe();
       switchView('results');
       renderResults();
@@ -4266,7 +4647,7 @@
       if (formLbl) formLbl.textContent = `HASIL SIMULASI SKD CPNS 2026 · ${res.fObj.nama.toUpperCase()} · ${exam.paketCode}`;
       if (totalVal) totalVal.textContent = res.total;
       if (verdictBadge) {
-        verdictBadge.className = `tag ${res.passed ? 'tag--positive' : 'tag--error'}`;
+        verdictBadge.className = `tag tag--lg ${res.passed ? 'tag--positive' : 'tag--error'}`;
         verdictBadge.textContent = (res.fObj.mode === 'peringkat_terendah')
           ? 'TERCATAT — ACUAN NILAI TERENDAH KATEGORI'
           : (res.passed ? 'MEMENUHI AMBANG BATAS (LULUS PG)' : 'BELUM MEMENUHI AMBANG BATAS');
@@ -4337,18 +4718,18 @@
           const pgPct = Math.min(100, Math.round((c.pg / c.max) * 100));
           return `
             <div class="subtest-card ${c.pass ? 'is-pass' : 'is-fail'}">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <div class="row-between">
                 <div>
                   <p class="mono-label">${c.code}</p>
                   <h3 class="subhead">${c.title}</h3>
                 </div>
                 <span class="tag ${c.pass ? 'tag--positive' : 'tag--error'}">${c.pass ? 'Lulus' : 'Di Bawah PG'}</span>
               </div>
-              <div style="display:flex; align-items:baseline; gap:var(--space-sm);">
-                <span class="kpi-value" style="margin:0;">${c.score}</span>
+              <div class="subtest-score-row">
+                <span class="kpi-value">${c.score}</span>
                 <span class="kpi-caption">/ ${c.max} (${c.pgText})</span>
               </div>
-              <div class="progress-track" aria-label="Progres ${c.code}">
+              <div class="progress-track" role="progressbar" aria-label="Progres ${c.code}" aria-valuenow="${c.score}" aria-valuemin="0" aria-valuemax="${c.max}">
                 <div class="progress-fill ${c.pass ? 'progress-fill--pass' : 'progress-fill--fail'}" style="width:${pct}%"></div>
                 <div class="pg-marker" style="left:${pgPct}%" title="${c.pgText}"></div>
               </div>
@@ -4358,22 +4739,65 @@
         }).join('');
       }
 
+      updateReviewFilterBadges();
       renderReviewList();
+    }
+
+    function updateReviewFilterBadges() {
+      const exam = appState.activeExam;
+      if (!exam) return;
+      let wrongCount = 0;
+      let emptyCount = 0;
+      exam.questions.forEach((q, idx) => {
+        const ans = exam.answers[idx];
+        if (ans === null) emptyCount++;
+        if (q.subtest === 'TKP') {
+          if (ans === null || q.points[ans] < 5) wrongCount++;
+        } else if (ans !== q.correctIdx) {
+          wrongCount++;
+        }
+      });
+
+      const labels = {
+        ALL: `Semua (${exam.questions.length})`,
+        TWK: 'TWK (30)',
+        TIU: 'TIU (35)',
+        TKP: 'TKP (45)',
+        WRONG: `Salah / Belum Maksimal (${wrongCount})`,
+        EMPTY: `Kosong (${emptyCount})`
+      };
+      const filter = appState.reviewFilter || 'ALL';
+      document.querySelectorAll('#review-filter-pills .filter-btn').forEach(btn => {
+        const key = btn.dataset.filter;
+        if (labels[key]) btn.textContent = labels[key];
+        const active = (key === filter);
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
     }
 
     function setReviewFilter(filter) {
       appState.reviewFilter = filter;
-      const pills = document.querySelectorAll('#review-filter-pills .filter-btn');
-      const mapOrder = ['ALL', 'TWK', 'TIU', 'TKP', 'WRONG', 'EMPTY'];
-      pills.forEach((btn, i) => {
-        btn.classList.toggle('is-active', mapOrder[i] === filter);
-      });
+      reviewVisibleCount = REVIEW_PAGE_SIZE;
+      updateReviewFilterBadges();
+      renderReviewList();
+    }
+
+    function loadMoreReview() {
+      reviewVisibleCount += REVIEW_PAGE_SIZE;
+      renderReviewList();
+    }
+
+    function showAllReview() {
+      reviewVisibleCount = 110;
       renderReviewList();
     }
 
     function renderReviewList() {
       const exam = appState.activeExam;
       const list = document.getElementById('review-list');
+      const pagBox = document.getElementById('review-pagination');
+      const pagInfo = document.getElementById('review-page-info');
       if (!exam || !list) return;
 
       const letters = ['A', 'B', 'C', 'D', 'E'];
@@ -4392,11 +4816,14 @@
       });
 
       if (items.length === 0) {
-        list.innerHTML = `<div class="layer"><p style="margin:0;">Tidak ada soal dalam kategori filter ini.</p></div>`;
+        list.innerHTML = `<div class="layer"><p class="kpi-caption">Tidak ada soal dalam kategori filter ini.</p></div>`;
+        if (pagBox) pagBox.hidden = true;
         return;
       }
 
-      list.innerHTML = items.map(({ q, idx, ans }) => {
+      const visibleItems = items.slice(0, reviewVisibleCount);
+
+      list.innerHTML = visibleItems.map(({ q, idx, ans }) => {
         let statusHtml = '';
         if (q.subtest === 'TKP') {
           const pts = ans !== null ? q.points[ans] : 0;
@@ -4410,7 +4837,7 @@
         }
 
         const figHtml = q.figuralFrames ? `
-          <div class="figural-stage" style="flex-direction:column; align-items:stretch;">
+          <div class="figural-stage figural-stage--col">
             ${renderFiguralStage(q)}
           </div>
         ` : '';
@@ -4439,7 +4866,7 @@
             else if (isBest) badges += `<span class="mark-benar">Jawaban Benar</span>`;
           }
 
-          const svgOpt = q.optionsSvg ? `<div class="figural-box" style="width:64px; height:64px;">${q.optionsSvg[oIdx]}</div>` : '';
+          const svgOpt = q.optionsSvg ? `<div class="figural-box figural-box--sm">${q.optionsSvg[oIdx]}</div>` : '';
           return `
             <div class="${cls}">
               <div class="review-opt-main">
@@ -4447,7 +4874,7 @@
                 ${svgOpt}
                 ${q.optionsSvg ? '' : `<span>${optText}</span>`}
               </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">${badges}</div>
+              <div class="row-wrap">${badges}</div>
             </div>
           `;
         }).join('');
@@ -4455,9 +4882,9 @@
         return `
           <article class="review-item">
             <div class="review-item-head">
-              <div>
+              <div class="row-wrap">
                 <span class="question-number">Soal Nomor ${idx + 1}</span>
-                <span class="mono-label" style="margin-left:8px;">${q.subcat}</span>
+                <span class="mono-label">${q.subcat}</span>
               </div>
               <div>${statusHtml}</div>
             </div>
@@ -4470,12 +4897,18 @@
           </article>
         `;
       }).join('');
+
+      if (pagBox) {
+        const hasMore = items.length > visibleItems.length;
+        pagBox.hidden = !hasMore;
+        if (pagInfo) {
+          pagInfo.textContent = `Menampilkan ${visibleItems.length} dari ${items.length} soal`;
+        }
+      }
     }
 
     async function retakeNewExam() {
-      // Minta fullscreen dari gesture pengguna sebelum ada await.
-      requestExamFullscreen(true);
-      // Muat ulang bank soal online agar ulangan memakai kumpulan terbaru.
+      if (appState.strictProctoring) requestExamFullscreen(true);
       await loadOnlineBank();
       startNewExam();
     }
@@ -4492,7 +4925,7 @@
       const letters = ['A', 'B', 'C', 'D', 'E'];
       const lines = [
         `Paket,${exam.paketCode}`,
-        `Formasi,${res.fObj.nama}`,
+        `Formasi,"${res.fObj.nama}"`,
         `Status,${res.passed ? 'Lulus Ambang Batas' : 'Tidak Memenuhi Ambang Batas'}`,
         `Total Skor,${res.total}`,
         `TWK,${res.twk},TIU,${res.tiu},TKP,${res.tkp}`,
@@ -4512,20 +4945,75 @@
       });
 
       const csv = lines.join('\n');
+      const filename = `hasil_skd_cpns_2026_${exam.paketCode}.csv`;
+
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
         window.notebookAppApi.triggerFileDownload({
           content: csv,
           contentType: 'text/csv',
           encoding: 'UTF-8',
-          filename: `hasil_skd_cpns_2026_${exam.paketCode}.csv`
+          filename
         });
+        showToast(`Rapor ${filename} berhasil diunduh.`);
+        return;
+      }
+
+      try {
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Rapor ${filename} berhasil diunduh.`);
+      } catch (err) {
+        showToast('Gagal mengunduh CSV di browser ini.');
       }
     }
 
     // =========================================================================
-    // 10. INITIALIZATION
+    // 10. KEYBOARD SHORTCUTS & INITIALIZATION
     // =========================================================================
+    function handleGlobalKeydown(e) {
+      const overlay = document.getElementById('violation-overlay');
+      if (overlay && !overlay.hidden) {
+        if (e.key === 'Escape' || e.key === 'Enter') {
+          e.preventDefault();
+          acknowledgeViolation();
+        }
+        return;
+      }
+
+      if (appState.view !== 'exam' || !appState.activeExam || appState.activeExam.finished) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      const key = e.key.toLowerCase();
+      const letterMap = { a: 0, b: 1, c: 2, d: 3, e: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 };
+      if (Object.prototype.hasOwnProperty.call(letterMap, key)) {
+        e.preventDefault();
+        selectAnswer(letterMap[key]);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        if (appState.activeExam.currentIdx < 109) saveAndNext();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goPrevQuestion();
+      } else if (key === 'r') {
+        e.preventDefault();
+        toggleFlagCurrent();
+      }
+    }
+
     (async function initApp() {
+      initTheme();
+
+      document.addEventListener('keydown', handleGlobalKeydown);
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) handleExamLeave();
         else handleExamReturn();
@@ -4535,40 +5023,14 @@
       document.addEventListener('fullscreenchange', updateFullscreenButton);
       updateFullscreenButton();
 
-      // Welcome modal
-      (function showWelcome() {
-        const overlay = document.getElementById('welcome-overlay');
-        const closeBtn = document.getElementById('welcome-close');
-        if (!overlay || !closeBtn) return;
-        const close = () => overlay.classList.remove('active');
-        closeBtn.addEventListener('click', close);
-        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
-        overlay.classList.add('active');
-      })();
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === 'object') {
-            appState = {
-              view: saved.view || 'landing',
-              selectedFormasi: saved.selectedFormasi || 'umum',
-              examRound: saved.examRound || 0,
-              seenTwkIds: Array.isArray(saved.seenTwkIds) ? saved.seenTwkIds : [],
-              seenTkpIds: Array.isArray(saved.seenTkpIds) ? saved.seenTkpIds : [],
-              seenVerbalIds: Array.isArray(saved.seenVerbalIds) ? saved.seenVerbalIds : [],
-              activeExam: saved.activeExam || null,
-              reviewFilter: saved.reviewFilter || 'ALL'
-            };
-          }
-        } catch (err) {
-          // Gunakan state default jika gagal memuat
-        }
-      }
+      await loadPersistedState();
 
       if (window.innerWidth <= 900) {
+        mobileNavOpen = false;
         const body = document.getElementById('nav-body');
+        const btn = document.getElementById('btn-toggle-nav');
         if (body) body.classList.add('is-collapsed');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
       }
 
       await loadOnlineBank();
@@ -4576,7 +5038,7 @@
       if (appState.view === 'exam' && appState.activeExam && !appState.activeExam.finished) {
         switchView('exam');
         renderExamScreen();
-        if (appState.activeExam.away) {
+        if (appState.strictProctoring && appState.activeExam.away) {
           appState.activeExam.away = false;
           showViolationOverlay(true);
         } else {
