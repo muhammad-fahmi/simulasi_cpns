@@ -495,7 +495,7 @@ async function main() {
       const options = parseOptions(block).map(stripOptionPrefix);
       const correctAnswer = Number((block.match(/\bcorrectAnswer\s*=\s*(\d+)/) || [])[1]);
       const explanation = clean(field(block, 'explanation'));
-      const subcat = label(field(block, 'subCategory'));
+      let subcat = label(field(block, 'subCategory'));
       const stem = clean(field(block, 'questionText'));
       const difficulty = field(block, 'difficulty');
 
@@ -511,6 +511,20 @@ async function main() {
       if (difficulty === 'easy') {
         stats.skipped += 1;
         continue;
+      }
+      // KepmenPANRB No. 674 Tahun 2026: Sinonim, Antonim, dan Analogi Verbal tidak lagi diujikan pada TIU.
+      if (category === 'TIU' && /sinonim|antonim|analogi/i.test(subcat)) {
+        stats.skipped += 1;
+        continue;
+      }
+      if (category === 'TWK') {
+        if (/pancasila|uud|nkri|bhin+eka|pilar negara|tata negara/i.test(subcat)) {
+          subcat = 'Empat Konsensus Kebangsaan';
+        } else if (/bela\s*negara/i.test(subcat)) {
+          subcat = 'Bela Negara';
+        } else if (/bahasa/i.test(subcat)) {
+          subcat = 'Bahasa Indonesia';
+        }
       }
 
       const correct = options[correctAnswer];

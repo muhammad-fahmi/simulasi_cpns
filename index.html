@@ -1106,8 +1106,8 @@
         </div>
         <div class="kpi-tile">
           <p class="mono-label">Durasi Ujian</p>
-          <p class="kpi-value">100 <span style="font-size:1rem">mnt</span></p>
-          <p class="kpi-caption">Rata-rata 54,5 detik/soal</p>
+          <p class="kpi-value" id="kpi-duration-val">100 <span style="font-size:1rem">mnt</span></p>
+          <p class="kpi-caption" id="kpi-duration-cap">Rata-rata 54,5 detik/soal (130 mnt Disabilitas Netra)</p>
         </div>
         <div class="kpi-tile">
           <p class="mono-label">Skor Maksimal</p>
@@ -1115,9 +1115,9 @@
           <p class="kpi-caption">150 TWK · 175 TIU · 225 TKP</p>
         </div>
         <div class="kpi-tile">
-          <p class="mono-label">Tingkat Soal</p>
+          <p class="mono-label">Kisi-Kisi &amp; Level</p>
           <p class="kpi-value">HOTS</p>
-          <p class="kpi-caption">Opsi A–E presisi &amp; analitis</p>
+          <p class="kpi-caption">KepmenPANRB No. 674/2026</p>
         </div>
       </div>
 
@@ -1157,7 +1157,7 @@
           <div>
             <div class="section-head">
               <h2 class="section-title">Struktur &amp; Ambang Batas 2026</h2>
-              <span class="mono-label">Acuan KemenPAN-RB</span>
+              <span class="mono-label">KepmenPANRB 674/2026</span>
             </div>
             <table class="spec-table">
               <thead>
@@ -1176,7 +1176,7 @@
                   <td class="num-col">150</td>
                 </tr>
                 <tr>
-                  <td><strong>TIU</strong> (Intelegensi Umum)</td>
+                  <td><strong>TIU</strong> (Intelegensia Umum)</td>
                   <td class="num-col">35</td>
                   <td class="num-col">80</td>
                   <td class="num-col">175</td>
@@ -1196,17 +1196,17 @@
               </tbody>
             </table>
             <p class="kpi-caption" style="margin-top: var(--space-sm);">
-              *Pada formasi Umum &amp; Putra/Putri Kalimantan, ketiga subtes wajib memenuhi ambang batas masing-masing (65 / 80 / 166). Formasi khusus mengikuti ketentuan nilai kumulatif &amp; TIU sesuai pilihan di samping.
+              *Pada Kebutuhan Umum, ketiga subtes wajib memenuhi ambang batas masing-masing (65 / 80 / 166). Kebutuhan Khusus mengikuti ketentuan nilai kumulatif &amp; TIU sesuai Lampiran II KepmenPANRB No. 674 Tahun 2026.
             </p>
           </div>
 
           <div class="layer">
-            <p class="mono-label" style="margin-bottom: var(--space-xs);">Ketentuan Simulasi CAT 2026</p>
+            <p class="mono-label" style="margin-bottom: var(--space-xs);">Kisi-Kisi &amp; Ketentuan CAT 2026</p>
             <ul style="margin:0; padding-left: 1.25rem; font-size:0.875rem; display:grid; gap:6px;">
-              <li><strong>Bobot TWK &amp; TIU:</strong> Benar +5 poin, salah atau kosong 0 poin.</li>
-              <li><strong>Bobot TKP:</strong> Skala bertingkat 1 sampai 5 poin (kosong 0 poin).</li>
-              <li><strong>Tombol Selesai Ujian:</strong> Hanya muncul dan aktif saat berada di <strong>Soal Nomor 110</strong>.</li>
-              <li><strong>Paket Dinamis:</strong> Setiap ulang ujian memuat kombinasi &amp; generator soal baru.</li>
+              <li><strong>TWK (30 soal):</strong> Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia.</li>
+              <li><strong>TIU (35 soal):</strong> Verbal (Silogisme, Penalaran Induktif, Analitis), Numerik (Berhitung, Deret, Perbandingan 2–3 Data, Soal Cerita), dan Figural (Serial, Analogi, Penalaran Matriks).</li>
+              <li><strong>TKP (45 soal):</strong> Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme, dan Anti Radikalisme (skala 1–5, kosong 0).</li>
+              <li><strong>Bobot &amp; Durasi:</strong> TWK/TIU benar +5 (salah/kosong 0). Durasi 100 menit (130 menit khusus Disabilitas Sensorik Netra).</li>
             </ul>
           </div>
         </aside>
@@ -1381,7 +1381,7 @@
     </section>
 
     <footer class="app-footer">
-      <span>Simulasi CAT SKD CPNS 2026 · Mengacu pada standar 110 soal (30 TWK, 35 TIU, 45 TKP) dan durasi 100 menit.</span>
+      <span>Simulasi CAT SKD CPNS 2026 · Mengacu pada KepmenPANRB No. 674 Tahun 2026 (110 soal: 30 TWK, 35 TIU, 45 TKP · durasi 100/130 menit).</span>
       <span>Konsep: Portal CAT BKN &amp; KemenPAN-RB · Bank soal online: repo publik lolos-cpns (terkonversi) + bank bawaan.</span>
     </footer>
   </div>
@@ -1409,50 +1409,50 @@
   <api-shim></api-shim>
   <script>
     // =========================================================================
-    // 1. KONFIGURASI FORMASI & PASSING GRADE CPNS 2026
+    // 1. KONFIGURASI FORMASI & PASSING GRADE CPNS 2026 (KepmenPANRB No. 674 Tahun 2026)
     // =========================================================================
     const FORMASI_CONFIG = [
       {
         id: 'umum',
         nama: 'Kebutuhan Umum',
-        desc: 'TWK min. 65 · TIU min. 80 · TKP min. 166 (Seluruh subtes wajib lulus ambang batas).',
-        twkMin: 65, tiuMin: 80, tkpMin: 166, totalMin: 311, mode: 'per_subtest'
-      },
-      {
-        id: 'kalimantan',
-        nama: 'Putra/Putri Kalimantan',
-        desc: 'TWK min. 65 · TIU min. 80 · TKP min. 166 (Mengikuti standar ambang batas kebutuhan umum).',
-        twkMin: 65, tiuMin: 80, tkpMin: 166, totalMin: 311, mode: 'per_subtest'
+        desc: 'TWK min. 65 · TIU min. 80 · TKP min. 166 · Durasi 100 menit (Seluruh subtes wajib lulus ambang batas).',
+        twkMin: 65, tiuMin: 80, tkpMin: 166, totalMin: 311, durationMin: 100, mode: 'per_subtest'
       },
       {
         id: 'cumlaude',
-        nama: 'Cumlaude (Lulusan Terbaik)',
-        desc: 'Nilai Kumulatif SKD min. 311 · Nilai TIU min. 85.',
-        twkMin: 0, tiuMin: 85, tkpMin: 0, totalMin: 311, mode: 'kumulatif_tiu'
+        nama: 'Lulusan Terbaik (Cum Laude)',
+        desc: 'Nilai Kumulatif SKD min. 311 · Nilai TIU min. 85 · Durasi 100 menit.',
+        twkMin: 0, tiuMin: 85, tkpMin: 0, totalMin: 311, durationMin: 100, mode: 'kumulatif_tiu'
       },
       {
         id: 'diaspora',
         nama: 'Diaspora',
-        desc: 'Nilai Kumulatif SKD min. 311 · Nilai TIU min. 85.',
-        twkMin: 0, tiuMin: 85, tkpMin: 0, totalMin: 311, mode: 'kumulatif_tiu'
+        desc: 'Nilai Kumulatif SKD min. 311 · Nilai TIU min. 85 · Durasi 100 menit.',
+        twkMin: 0, tiuMin: 85, tkpMin: 0, totalMin: 311, durationMin: 100, mode: 'kumulatif_tiu'
       },
       {
         id: 'disabilitas',
         nama: 'Penyandang Disabilitas',
-        desc: 'Nilai Kumulatif SKD min. 286 · Nilai TIU min. 60.',
-        twkMin: 0, tiuMin: 60, tkpMin: 0, totalMin: 286, mode: 'kumulatif_tiu'
+        desc: 'Nilai Kumulatif SKD min. 286 · Nilai TIU min. 60 · Durasi 100 menit.',
+        twkMin: 0, tiuMin: 60, tkpMin: 0, totalMin: 286, durationMin: 100, mode: 'kumulatif_tiu'
+      },
+      {
+        id: 'disabilitas_netra',
+        nama: 'Penyandang Disabilitas Sensorik Netra',
+        desc: 'Nilai Kumulatif SKD min. 286 · Nilai TIU min. 60 · Durasi khusus 130 menit (KepmenPANRB 674/2026).',
+        twkMin: 0, tiuMin: 60, tkpMin: 0, totalMin: 286, durationMin: 130, mode: 'kumulatif_tiu'
       },
       {
         id: 'papua',
-        nama: 'Putra/Putri Papua & Papua Barat',
-        desc: 'Nilai Kumulatif SKD min. 286 · Nilai TIU min. 60.',
-        twkMin: 0, tiuMin: 60, tkpMin: 0, totalMin: 286, mode: 'kumulatif_tiu'
+        nama: 'Putra/Putri Papua',
+        desc: 'Nilai Kumulatif SKD min. 286 · Nilai TIU min. 60 · Durasi 100 menit.',
+        twkMin: 0, tiuMin: 60, tkpMin: 0, totalMin: 286, durationMin: 100, mode: 'kumulatif_tiu'
       },
       {
-        id: 'tertinggal',
-        nama: 'Putra/Putri Daerah Tertinggal',
-        desc: 'Nilai Kumulatif SKD min. 286 · Nilai TIU min. 60.',
-        twkMin: 0, tiuMin: 60, tkpMin: 0, totalMin: 286, mode: 'kumulatif_tiu'
+        id: 'olahragawan',
+        nama: 'Olahragawan Berprestasi',
+        desc: 'Ambang batas mengikuti nilai terendah pelamar kebutuhan khusus olahragawan berprestasi · Durasi 100 menit.',
+        twkMin: 0, tiuMin: 0, tkpMin: 0, totalMin: 0, durationMin: 100, mode: 'peringkat_terendah'
       }
     ];
 
@@ -1461,7 +1461,7 @@
     // Format: [id, subcat, stem, [opt0, opt1, opt2, opt3, opt4], correctIdx, explanation]
     // =========================================================================
     const TWK_POOL = [
-      ['twk01', 'Pilar Negara',
+      ['twk01', 'Empat Konsensus Kebangsaan',
        `Dalam sidang BPUPKI tanggal 1 Juni 1945, Ir. Soekarno mengusulkan prinsip dasar negara yang memadukan semangat persatuan dengan keterbukaan terhadap kemanusiaan universal. Apabila suatu kebijakan daerah membatasi akses layanan publik dasar bagi penduduk pendatang dengan alasan proteksi kearifan lokal, penyimpangan prinsip yang paling mendasar menurut pemikiran Soekarno adalah…`,
        [
          `Menghilangkan keseimbangan antara nasionalisme yang berakar pada tanah air dengan prinsip internasionalisme yang berkeadilan.`,
@@ -1472,7 +1472,7 @@
        ], 0,
        `Soekarno menekankan bahwa kebangsaan Indonesia tidak boleh menjadi chauvinisme yang sempit, melainkan harus beriringan dengan internasionalisme/perikemanusiaan.`],
 
-      ['twk02', 'Pilar Negara',
+      ['twk02', 'Empat Konsensus Kebangsaan',
        `Pasal 18B ayat (2) UUD NRI Tahun 1945 mengakui dan menghormati kesatuan-kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya dengan syarat konstitusional yang ketat. Manakah rumusan syarat kumulatif yang paling tepat membatasi keberlakuan hukum adat dalam sistem ketatanegaraan Indonesia?`,
        [
          `Sepanjang masih hidup dan sesuai dengan perkembangan masyarakat serta prinsip Negara Kesatuan Republik Indonesia yang diatur dalam undang-undang.`,
@@ -1483,7 +1483,7 @@
        ], 0,
        `Pasal 18B ayat (2) UUD 1945 secara eksplisit mensyaratkan: sepanjang masih hidup, sesuai perkembangan masyarakat, sesuai prinsip NKRI, dan diatur dalam UU.`],
 
-      ['twk03', 'Pilar Negara',
+      ['twk03', 'Empat Konsensus Kebangsaan',
        `Dalam dinamika perubahan UUD NRI Tahun 1945 (1999–2002), terjadi pergeseran mekanisme pengisian dan pemberhentian Presiden dan Wakil Presiden untuk memperkuat sistem presidensial. Implikasi konstitusional paling akurat apabila Presiden dan Wakil Presiden berhalangan tetap secara bersamaan adalah…`,
        [
          `Pelaksana tugas kepresidenan dijalankan secara bersama-sama oleh Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan paling lama tiga puluh hari hingga MPR memilih Presiden dan Wakil Presiden baru.`,
@@ -1593,7 +1593,7 @@
        ], 0,
        `Konjungsi antarkalimat "Kendati demikian" berfungsi menyatakan hubungan pertentangan/konsesif dengan pernyataan pada kalimat sebelumnya.`],
 
-      ['twk13', 'Pilar Negara',
+      ['twk13', 'Empat Konsensus Kebangsaan',
        `Dalam praktik ketatanegaraan Indonesia, hubungan antara Mahkamah Konstitusi (MK) dan pembentuk undang-undang (DPR dan Presiden) sering melahirkan putusan bersifat 'conditionally constitutional'. Makna paling presisi dari konsep pengujian undang-undang tersebut adalah…`,
        [
          `Pasal undang-undang dinyatakan tetap berlaku dan tidak bertentangan dengan UUD 1945 sepanjang dimaknai sesuai syarat penafsiran yang ditetapkan oleh MK.`,
@@ -1604,7 +1604,7 @@
        ], 0,
        `Putusan bersyarat (conditionally constitutional) berarti norma tetap sah secara konstitusional hanya jika ditafsirkan/dilaksanakan sesuai ketentuan MK.`],
 
-      ['twk14', 'Pilar Negara',
+      ['twk14', 'Empat Konsensus Kebangsaan',
        `Prinsip Bhinneka Tunggal Ika yang diangkat dari Kakawin Sutasoma karya Mpu Tantular mengandung filosofi persatuan dalam keragaman. Apabila prinsip tersebut diterapkan dalam perumusan kebijakan kurikulum pendidikan nasional, sikap yang paling tepat mencerminkan esensi 'Tan Hana Dharma Mangrwa' adalah…`,
        [
          `Mengintegrasikan keragaman budaya lokal dalam muatan pembelajaran tanpa mengorbankan standar nilai kebangsaan dan persatuan nasional.`,
@@ -1637,7 +1637,7 @@
        ], 0,
        `Menurut putusan MK atas Pasal 33 UUD 1945, hak menguasai negara mencakup fungsi kebijakan (beleid), pengurusan (bestuursdaad), pengaturan (regelendaad), pengelolaan (beheersdaad), dan pengawasan (toezichthoudensdaad).`],
 
-      ['twk17', 'Pilar Negara',
+      ['twk17', 'Empat Konsensus Kebangsaan',
        `Dalam sistem check and balances menurut UUD NRI Tahun 1945 pascaamandemen, Presiden tidak lagi dapat membubarkan DPR, sebagaimana DPR juga tidak dapat menjatuhkan Presiden semata-mata karena perbedaan arah kebijakan politik. Mekanisme pemberhentian Presiden di tengah masa jabatan hanya dapat ditempuh apabila…`,
        [
          `Terbukti melakukan pelanggaran hukum berat (pengkhianatan terhadap negara, korupsi, penyuapan, tindak pidana berat lainnya, atau perbuatan tercela) atau tidak lagi memenuhi syarat, melalui putusan MK dan sidang paripurna MPR.`,
@@ -1681,7 +1681,7 @@
        ], 0,
        `Mencegah kerugian negara sebelum pencairan disertai dokumentasi dan revisi resmi adalah wujud akuntabilitas dan integritas preventif.`],
 
-      ['twk21', 'Pilar Negara',
+      ['twk21', 'Empat Konsensus Kebangsaan',
        `Sila kedua Pancasila, "Kemanusiaan yang Adil dan Beradab", menjiwai sila ketiga, keempat, dan kelima sekaligus dijiwai oleh sila pertama. Penerapan nyata sila kedua dalam kebijakan penegakan hukum di Indonesia tercermin pada…`,
        [
          `Pemenuhan hak bantuan hukum bagi tersangka kurang mampu serta perlakuan manusiawi terhadap warga binaan tanpa diskriminasi status sosial.`,
@@ -1714,7 +1714,7 @@
        ], 0,
        `Sistem merit (UU ASN) berlandaskan kualifikasi, kompetensi, dan kinerja secara adil dan wajar tanpa membedakan latar belakang politik, ras, agama, atau golongan.`],
 
-      ['twk24', 'Pilar Negara',
+      ['twk24', 'Empat Konsensus Kebangsaan',
        `Dalam hierarki peraturan perundang-undangan menurut UU Nomor 12 Tahun 2011 jo. UU Nomor 13 Tahun 2022, apabila terdapat pertentangan materi muatan antara Peraturan Menteri dengan Peraturan Daerah Provinsi yang mengatur kewenangan otonomi daerah, lembaga yang berwenang melakukan pengujian materiil terhadap kedua peraturan di bawah undang-undang tersebut adalah…`,
        [
          `Mahkamah Agung melalui mekanisme hak uji materiil terhadap peraturan perundang-undangan di bawah undang-undang.`,
@@ -1769,7 +1769,7 @@
        ], 0,
        `Koma digunakan sebelum kata penghubung penjelas "yaitu" dan antarunsur perincian, tanpa tanda titik dua jika rincian langsung menyambung kalimat.`],
 
-      ['twk29', 'Pilar Negara',
+      ['twk29', 'Empat Konsensus Kebangsaan',
        `Kedudukan Pembukaan UUD NRI Tahun 1945 memiliki hubungan kausal-organis dengan Batang Tubuh (pasal-pasal). Konsekuensi hukum dari kedudukan Pembukaan UUD 1945 sebagai pokok kaidah negara yang fundamental (Staatsfundamentalnorm) adalah…`,
        [
          `Pembukaan UUD 1945 tidak boleh diubah oleh siapa pun termasuk MPR melalui mekanisme amandemen karena mengubahnya berarti membubarkan negara proklamasi.`,
@@ -1824,7 +1824,7 @@
        ], 0,
        `Konjungsi intrakalimat "Meskipun" tidak boleh dipasangkan dengan konjungsi antarkalimat "namun" dalam satu kalimat majemuk bertingkat.`],
 
-      ['twk34', 'Pilar Negara',
+      ['twk34', 'Empat Konsensus Kebangsaan',
        `Dalam UU Nomor 1 Tahun 2023 (KUHP Nasional) maupun asas hukum Indonesia, nilai Pancasila menjadi sumber dari segala sumber hukum. Salah satu wujud penguatan nilai keadilan restoratif yang selaras dengan sila keempat Pancasila dalam sistem hukum modern adalah…`,
        [
          `Penyelesaian perkara pidana tertentu melalui musyawarah yang melibatkan pelaku, korban, keluarga, dan masyarakat untuk memulihkan keadaan semula secara adil.`,
@@ -1879,7 +1879,7 @@
        ], 0,
        `Dalam judul, semua kata diawali huruf kapital kecuali kata tugas (seperti "bagi" dan "di") yang tidak terletak di posisi awal.`],
 
-      ['twk39', 'Pilar Negara',
+      ['twk39', 'Empat Konsensus Kebangsaan',
        `Dalam sistem pemerintahan daerah menurut UUD NRI Tahun 1945 dan UU Pemerintahan Daerah, terdapat asas desentralisasi, dekonsentrasi, dan tugas pembantuan. Manakah contoh pelaksanaan asas tugas pembantuan (medebewind) yang paling tepat?`,
        [
          `Pemerintah pusat menugaskan pemerintah kabupaten melaksanakan program pendataan dan percepatan ketahanan pangan nasional disertai pembiayaan dari APBN dan kewajiban pelaporan pertanggungjawaban.`,
@@ -2547,36 +2547,12 @@
     ];
 
     // =========================================================================
-    // 4. BANK SOAL VERBAL TIU (16 BUTIR KURASI HOTS + GENERATOR SILOGISME)
+    // 4. BANK SOAL VERBAL TIU HOTS 2026 (24 BUTIR KURASI: SILOGISME, INDUKTIF, ANALITIS)
+    //    Sesuai Lampiran I huruf F.1.b KepmenPANRB No. 674 Tahun 2026
     // =========================================================================
     const TIU_VERBAL_POOL = [
-      ['tv01', 'TIU · Verbal Analogi',
-       `KOMPAS : ARAH :: BAROMETER : …`,
-       [`Tekanan udara`, `Kecepatan angin`, `Ketinggian awan`, `Kelembapan ruang`, `Suhu permukaan`], 0,
-       `Kompas merupakan alat ukur/penentu arah; barometer merupakan alat ukur tekanan udara.`],
-
-      ['tv02', 'TIU · Verbal Analogi',
-       `ARSITEK : DENAH : BANGUNAN :: …`,
-       [
-         `Komponis : Partitur : Simfoni`,
-         `Penerbit : Naskah : Perpustakaan`,
-         `Nelayan : Jaring : Samudra`,
-         `Pelukis : Kanvas : Pameran`,
-         `Hakim : Palu : Putusan`
-       ], 0,
-       `Arsitek merancang denah untuk mewujudkan bangunan; komponis menulis partitur untuk mewujudkan simfoni.`],
-
-      ['tv03', 'TIU · Verbal Analogi',
-       `KERING : GERSANG :: BASAH : …`,
-       [`Banjir`, `Lembap`, `Becek`, `Mendung`, `Dingin`], 2,
-       `Hubungan tingkat intensitas kondisi permukaan: sangat kering → gersang; sangat basah (tergenang/berair) → becek (skala kondisi permukaan tanah, bukan fenomena bencana banjir).`],
-
-      ['tv04', 'TIU · Verbal Analogi',
-       `ANALOGI : PERBANDINGAN :: HIPOTESIS : …`,
-       [`Dugaan sementara`, `Bukti empiris`, `Kesimpulan akhir`, `Aturan baku`, `Penelitian lapangan`], 0,
-       `Analogi bersinonim/bermakna perbandingan; hipotesis bermakna dugaan sementara sebelum diuji.`],
-
-      ['tv05', 'TIU · Verbal Silogisme',
+      // --- A. SILOGISME (8 BUTIR HOTS) ---
+      ['tv01', 'TIU · Verbal Silogisme',
        `Semua peserta seleksi yang lolos ke tahap SKB telah memenuhi ambang batas TWK, TIU, dan TKP. Sebagian pendaftar formasi Umum mendapatkan nilai TIU di atas 120, tetapi tidak memenuhi ambang batas TKP. Kesimpulan yang paling tepat adalah…`,
        [
          `Sebagian pendaftar formasi Umum yang mendapat nilai TIU di atas 120 tidak lolos ke tahap SKB.`,
@@ -2585,9 +2561,9 @@
          `Semua peserta yang lolos ke tahap SKB pasti mendapat nilai TIU di atas 120.`,
          `Sebagian peserta yang tidak memenuhi ambang batas TKP tetap dapat mengikuti tahap SKB jika nilai TIU di atas 120.`
        ], 0,
-       `Syarat lolos SKB adalah memenuhi ketiga ambang batas. Karena sebagian pendaftar dengan TIU > 120 gagal memenuhi TKP, mereka tidak lolos ke tahap SKB.`],
+       `Syarat lolos SKB adalah memenuhi ketiga ambang batas. Karena sebagian pendaftar dengan TIU > 120 gagal memenuhi TKP, mereka pasti tidak lolos ke tahap SKB.`],
 
-      ['tv06', 'TIU · Verbal Silogisme',
+      ['tv02', 'TIU · Verbal Silogisme',
        `Jika sistem jaringan CAT terhubung stabil, maka seluruh peserta dapat menyimpan jawaban secara langsung. Jika seluruh peserta dapat menyimpan jawaban secara langsung, maka rekapitulasi nilai tampil seketika setelah ujian berakhir. Hari ini rekapitulasi nilai tidak tampil seketika setelah ujian berakhir. Kesimpulan yang sah adalah…`,
        [
          `Sistem jaringan CAT tidak terhubung stabil.`,
@@ -2598,7 +2574,7 @@
        ], 0,
        `Silogisme hipotetis & modus tollens: P → Q, Q → R, diketahui ~R, maka ~P (sistem jaringan CAT tidak terhubung stabil).`],
 
-      ['tv07', 'TIU · Verbal Silogisme',
+      ['tv03', 'TIU · Verbal Silogisme',
        `Tidak ada arsip rahasia instansi yang boleh diunggah ke peladen publik. Semua dokumen kontrak strategis merupakan arsip rahasia instansi. Sebagian dokumen yang dibuat oleh tim hukum adalah dokumen kontrak strategis. Kesimpulan yang pasti benar adalah…`,
        [
          `Sebagian dokumen yang dibuat oleh tim hukum tidak boleh diunggah ke peladen publik.`,
@@ -2609,33 +2585,7 @@
        ], 0,
        `Sebagian dokumen tim hukum = kontrak strategis ⊂ arsip rahasia ⊄ boleh diunggah ke peladen publik.`],
 
-      ['tv08', 'TIU · Logika Analitik',
-       `Lima peserta ujian (A, B, C, D, E) mendapat nilai SKD berbeda. Nilai A lebih tinggi daripada B, tetapi lebih rendah daripada C. Nilai D lebih tinggi daripada C, sedangkan nilai E berada di antara A dan B. Urutan peserta dari nilai tertinggi ke terendah adalah…`,
-       [
-         `D, C, A, E, B`,
-         `C, D, A, E, B`,
-         `D, C, E, A, B`,
-         `D, A, C, E, B`,
-         `C, A, D, E, B`
-       ], 0,
-       `Dari informasi: B < A < C < D, dan E di antara A dan B (B < E < A). Urutan tertinggi ke terendah: D, C, A, E, B.`],
-
-      ['tv09', 'TIU · Logika Analitik',
-       `Enam berkas formasi (P, Q, R, S, T, U) diperiksa secara berurutan. Q diperiksa tepat sebelum R. P diperiksa sebelum Q tetapi sesudah U. S diperiksa paling akhir, sedangkan T diperiksa tepat di antara P dan Q. Berkas manakah yang diperiksa pada urutan ketiga?`,
-       [`T`, `P`, `Q`, `R`, `U`], 0,
-       `Urutan: U → P → T → Q → R → S. Jadi urutan ke-1 U, ke-2 P, ke-3 T, ke-4 Q, ke-5 R, ke-6 S.`],
-
-      ['tv10', 'TIU · Logika Analitik',
-       `Enam peserta duduk melingkar menghadap ke pusat meja (kursi 1 hingga 6 searah jarum jam). Aris duduk di kursi 1 berhadapan dengan Budi di kursi 4. Citra duduk tepat di sebelah kiri Aris (kursi 2). Doni duduk di antara Budi dan Eka. Jika kursi tersisa ditempati Fani, siapakah yang duduk tepat berhadapan dengan Citra?`,
-       [`Doni`, `Eka`, `Fani`, `Budi`, `Aris`], 0,
-       `Kursi berhadapan pada 6 posisi: 1↔4, 2↔5, 3↔6. Aris=1, Budi=4, Citra=2. Agar Doni berada di antara Budi(4) dan Eka sementara kursi 2 sudah ditempati Citra, maka Doni=5 dan Eka=6 (serta Fani=3), sehingga Doni(5) duduk tepat berhadapan dengan Citra(2).`],
-
-      ['tv11', 'TIU · Verbal Analogi',
-       `PRESISI : AKURAT :: AMBIGU : …`,
-       [`Taksa`, `Jelas`, `Pasti`, `Tunggal`, `Lugas`], 0,
-       `Presisi bersinonim dengan akurat; ambigu bersinonim dengan taksa (bermakna ganda/kabur).`],
-
-      ['tv12', 'TIU · Verbal Silogisme',
+      ['tv04', 'TIU · Verbal Silogisme',
        `Semua calon ASN wajib mengikuti orientasi nilai dasar BerAKHLAK. Sebagian pegawai kontrak non-ASN juga mengikuti orientasi nilai dasar BerAKHLAK. Kesimpulan yang paling tepat adalah…`,
        [
          `Sebagian peserta orientasi nilai dasar BerAKHLAK mungkin bukan merupakan calon ASN.`,
@@ -2646,29 +2596,7 @@
        ], 0,
        `Orientasi diikuti seluruh calon ASN dan sebagian pegawai kontrak non-ASN, sehingga sebagian peserta orientasi adalah non-ASN.`],
 
-      ['tv13', 'TIU · Logika Analitik',
-       `Empat ruang ujian (Ruang 1 sampai 4) dipakai oleh tim pengawas W, X, Y, Z pada sesi pagi dan siang. Pada sesi pagi, W di Ruang 1 dan Y tidak bersebelahan dengan W. Pada sesi siang, setiap pengawas berpindah tepat satu ruang dari posisi paginya, dengan X tetap berada di sebelah Z. Jika pada sesi pagi X berada di Ruang 2, manakah posisi yang pasti benar pada sesi pagi?`,
-       [
-         `Z di Ruang 3 dan Y di Ruang 4`,
-         `Y di Ruang 2 dan Z di Ruang 4`,
-         `Z di Ruang 4 dan Y di Ruang 3`,
-         `X di Ruang 3 dan Z di Ruang 4`,
-         `Y di Ruang 1 dan Z di Ruang 2`
-       ], 0,
-       `Pagi: W=1, X=2. Y tidak bersebelahan dengan W(1), jadi Y ∈ {3, 4}. Jika Y=4 maka Z=3 (sebelah X=2). Siang: semua geser 1 ruang sehingga X(2→3 atau 1) dan Z(3→4 atau 2) tetap bersebelahan. Posisi Z=3, Y=4 konsisten.`],
-
-      ['tv14', 'TIU · Verbal Analogi',
-       `DEFLASI : HARGA TURUN :: STAGFLASI : …`,
-       [
-         `Pertumbuhan melambat disertai inflasi tinggi`,
-         `Pertumbuhan tinggi disertai nilai tukar menguat`,
-         `Ekspor meningkat disertai defisit anggaran`,
-         `Pengangguran menurun disertai suku bunga nol`,
-         `Produksi barang naik disertai daya beli melonjak`
-       ], 0,
-       `Deflasi adalah kondisi penurunan harga umum; stagflasi adalah kondisi stagnasi pertumbuhan ekonomi disertai inflasi tinggi.`],
-
-      ['tv15', 'TIU · Verbal Silogisme',
+      ['tv05', 'TIU · Verbal Silogisme',
        `Setiap peserta yang membawa kartu identitas asli dan kartu ujian berhak memasuki ruang CAT. Peserta yang datang terlambat lebih dari 5 menit sebelum PIN ditutup tidak diperkenankan masuk ruang CAT meskipun membawa dokumen lengkap. Raka membawa kartu identitas asli dan kartu ujian, namun PIN registrasi telah ditutup 5 menit lalu. Kesimpulan yang paling sah adalah…`,
        [
          `Raka tidak diperkenankan memasuki ruang CAT.`,
@@ -2677,12 +2605,194 @@
          `Raka hanya boleh mengikuti tes susulan pada sesi berikutnya di hari yang sama.`,
          `Dokumen yang dibawa Raka dinyatakan tidak sah oleh sistem registrasi.`
        ], 0,
-       `Sesuai aturan CAT BKN, keterlambatan setelah penutupan PIN menggugurkan hak masuk meskipun syarat dokumen terpenuhi.`],
+       `Aturan pembatalan (keterlambatan setelah PIN ditutup) menggugurkan hak masuk meskipun syarat kelengkapan dokumen terpenuhi.`],
 
-      ['tv16', 'TIU · Logika Analitik',
+      ['tv06', 'TIU · Verbal Silogisme',
+       `Jika sebuah dinas menerapkan tanda tangan elektronik tersertifikasi, maka waktu disposisi surat berkurang atau biaya kertas menurun. Ternyata waktu disposisi surat tidak berkurang dan biaya kertas tidak menurun di Dinas X. Kesimpulan yang pasti benar adalah…`,
+       [
+         `Dinas X tidak menerapkan tanda tangan elektronik tersertifikasi.`,
+         `Dinas X menerapkan tanda tangan elektronik namun pegawainya belum terlatih.`,
+         `Waktu disposisi surat di Dinas X meningkat dibandingkan tahun lalu.`,
+         `Dinas X hanya menerapkan tanda tangan elektronik pada surat keluar.`,
+         `Tidak dapat disimpulkan apakah Dinas X memakai tanda tangan elektronik.`
+       ], 0,
+       `P → (Q ∨ R). Diketahui (~Q ∧ ~R) ≡ ~(Q ∨ R). Dengan modus tollens, maka ~P: Dinas X tidak menerapkan tanda tangan elektronik tersertifikasi.`],
+
+      ['tv07', 'TIU · Verbal Silogisme',
+       `Hanya pegawai yang memiliki sertifikat kompetensi pengadaan yang boleh ditunjuk sebagai Pejabat Pembuat Komitmen (PPK). Sebagian kepala seksi di Badan Y ditunjuk sebagai PPK. Kesimpulan yang paling sah adalah…`,
+       [
+         `Sebagian kepala seksi di Badan Y memiliki sertifikat kompetensi pengadaan.`,
+         `Semua pegawai yang memiliki sertifikat kompetensi pengadaan adalah kepala seksi.`,
+         `Semua kepala seksi di Badan Y memiliki sertifikat kompetensi pengadaan.`,
+         `Sebagian pemegang sertifikat kompetensi pengadaan bukan kepala seksi di Badan Y.`,
+         `Kepala seksi yang tidak ditunjuk sebagai PPK pasti tidak memiliki sertifikat pengadaan.`
+       ], 0,
+       `"Hanya A yang boleh B" berarti B → A (PPK → bersertifikat). Karena sebagian kepala seksi adalah PPK, maka sebagian kepala seksi tersebut pasti memiliki sertifikat kompetensi pengadaan.`],
+
+      ['tv08', 'TIU · Verbal Silogisme',
+       `Apabila anggaran pemeliharaan disetujui, maka seluruh server lokal dimutakhirkan dan sistem cadangan diaktifkan. Jika sistem cadangan diaktifkan, maka layanan tetap berjalan saat listrik padam. Diketahui layanan sempat terhenti saat listrik padam. Kesimpulan yang valid adalah…`,
+       [
+         `Anggaran pemeliharaan tidak disetujui.`,
+         `Seluruh server lokal tidak dimutakhirkan.`,
+         `Sebagian server lokal dimutakhirkan namun sistem cadangan rusak.`,
+         `Anggaran pemeliharaan disetujui sebagian saja.`,
+         `Listrik padam menyebabkan anggaran pemeliharaan dibatalkan.`
+       ], 0,
+       `A → (B ∧ C) dan C → D. Karena ~D (layanan terhenti), maka ~C (sistem cadangan tidak aktif), sehingga ~(B ∧ C), dan dengan modus tollens diperoleh ~A (anggaran pemeliharaan tidak disetujui).`],
+
+      // --- B. PENALARAN INDUKTIF (8 BUTIR HOTS — MATERI BARU KEPMENPANRB 674/2026) ---
+      ['tv09', 'TIU · Verbal Penalaran Induktif',
+       `Selama tiga tahun berturut-turut, lima kabupaten yang membuka mal pelayanan publik terpadu mencatat penurunan waktu pengurusan izin usaha sebesar 42%, kenaikan kepuasan masyarakat sebesar 28%, dan peningkatan jumlah UMKM terdaftar sebesar 35%. Sementara tiga kabupaten pembanding yang masih memakai loket terpisah hanya naik 4% pada pendaftaran UMKM. Generalisasi yang paling berpeluang benar adalah…`,
+       [
+         `Integrasi layanan perizinan dalam satu pintu cenderung mempercepat proses administrasi dan mendorong formalisasi UMKM.`,
+         `Setiap kabupaten yang membangun mal pelayanan publik pasti mengalami kenaikan jumlah UMKM tepat 35% per tahun.`,
+         `Rendahnya pendaftaran UMKM di kabupaten pembanding semata-mata disebabkan kurangnya modal usaha.`,
+         `Mal pelayanan publik menghilangkan seluruh kebutuhan verifikasi lapangan terhadap izin usaha.`,
+         `Kepuasan masyarakat hanya dipengaruhi oleh jumlah UMKM yang terdaftar di suatu daerah.`
+       ], 0,
+       `Penalaran induktif mencari pola/generalisasi yang paling didukung bukti tanpa melompat ke klaim absolut ("pasti", "semata-mata", "menghilangkan seluruh").`],
+
+      ['tv10', 'TIU · Verbal Penalaran Induktif',
+       `Data pemantauan kualitas udara di empat kota industri menunjukkan lonjakan indeks polusi PM2.5 selalu terjadi antara pukul 06.30–09.00 dan 17.00–20.00 pada hari kerja, tetapi turun 55% pada hari libur nasional meskipun pabrik tetap beroperasi 24 jam. Penjelasan yang paling berpeluang benar atas pola tersebut adalah…`,
+       [
+         `Emisi kendaraan komuter pada jam berangkat dan pulang kerja merupakan kontributor dominan lonjakan PM2.5 harian.`,
+         `Pabrik di keempat kota tersebut tidak mengeluarkan emisi PM2.5 sama sekali pada malam hari.`,
+         `Polusi udara di kota industri hanya dapat diatasi dengan meliburkan seluruh sekolah pada hari kerja.`,
+         `Indeks PM2.5 selalu turun tepat 55% setiap kali suhu udara pagi lebih dingin.`,
+         `Kegiatan industri manufaktur secara otomatis berhenti setiap hari libur nasional.`
+       ], 0,
+       `Karena pabrik tetap beroperasi 24 jam termasuk hari libur namun PM2.5 turun drastis saat hari libur dan memuncak di jam sibuk hari kerja, faktor pembeda utama yang paling berpeluang benar adalah lalu lintas komuter.`],
+
+      ['tv11', 'TIU · Verbal Penalaran Induktif',
+       `Dari 12 unit kerja yang mengikuti uji coba sistem kerja fleksibel, 9 unit dengan target keluaran (output) mingguan yang terukur mengalami kenaikan ketepatan waktu proyek sebesar 19%. Sebaliknya, 3 unit yang tidak menetapkan indikator mingguan mengalami keterlambatan rata-rata 6 hari. Prinsip umum yang paling tepat dirumuskan adalah…`,
+       [
+         `Efektivitas sistem kerja fleksibel sangat bergantung pada kejelasan indikator capaian berkala.`,
+         `Sistem kerja fleksibel tidak cocok diterapkan pada seluruh instansi pemerintahan.`,
+         `Penetapan indikator mingguan otomatis menyelesaikan semua proyek 19% lebih cepat tanpa pengawasan.`,
+         `Ketiga unit yang terlambat pasti memiliki jumlah pegawai lebih sedikit daripada sembilan unit lainnya.`,
+         `Pegawai yang bekerja di kantor selalu lebih disiplin daripada pegawai dengan kerja fleksibel.`
+       ], 0,
+       `Perbedaan hasil antara 9 unit (ada indikator mingguan → naik 19%) dan 3 unit (tanpa indikator → terlambat) menunjukkan prinsip umum bahwa keberhasilan kerja fleksibel bergantung pada indikator capaian berkala.`],
+
+      ['tv12', 'TIU · Verbal Penalaran Induktif',
+       `Survei transaksi digital di enam pasar tradisional menunjukkan: pada tiga pasar yang dilengkapi pelatihan QRIS rutin dan jaringan Wi-Fi publik gratis, adopsi pembayaran nontunai pedagang mencapai 74% dalam 6 bulan. Pada dua pasar yang hanya diberi spanduk QRIS tanpa pelatihan maupun Wi-Fi, adopsi hanya 16%. Pada satu pasar yang hanya diberi pelatihan tanpa Wi-Fi stabil, adopsi 39%. Perkiraan yang paling masuk akal bila Pasar Ketujuh ingin mencapai adopsi tinggi adalah…`,
+       [
+         `Kombinasi pendampingan literasi digital dan ketersediaan konektivitas yang stabil akan mendorong adopsi jauh lebih tinggi dibanding sosialisasi satu arah.`,
+         `Pemasangan spanduk QRIS berukuran besar sudah cukup untuk mencapai adopsi di atas 70% dalam 6 bulan.`,
+         `Penyediaan Wi-Fi gratis tanpa pelatihan apa pun pasti menghasilkan adopsi lebih tinggi daripada pelatihan rutin.`,
+         `Pedagang pasar tradisional pada dasarnya menolak seluruh transaksi nontunai kecuali diberi subsidi tunai.`,
+         `Adopsi nontunai di Pasar Ketujuh tidak akan pernah melebihi 39% dalam kondisi apa pun.`
+       ], 0,
+       `Pola komparatif: spanduk saja (16%) < pelatihan saja (39%) < pelatihan + Wi-Fi (74%). Maka kombinasi literasi + konektivitas adalah prediktor terkuat.`],
+
+      ['tv13', 'TIU · Verbal Penalaran Induktif',
+       `Laporan pemeliharaan armada bus transkota mencatat: Bus A (servis rutin tiap 5.000 km) mengalami 0 mogok dalam setahun; Bus B dan C (servis tiap 5.000 km) masing-masing 1 gangguan ringan; sedangkan Bus D, E, dan F (servis ditunda hingga 12.000 km) mengalami 4–6 kali mogok dengan biaya perbaikan total 3,2 kali lipat biaya servis berkala. Kesimpulan induktif yang paling kuat adalah…`,
+       [
+         `Kepatuhan terhadap jadwal perawatan preventif cenderung menekan risiko kerusakan operasional sekaligus lebih hemat biaya jangka panjang.`,
+         `Servis berkala tiap 5.000 km menjamin seluruh bus tidak akan pernah mengalami gangguan teknis apa pun.`,
+         `Biaya perbaikan bus yang mogok selalu persis 3,2 kali lipat harga suku cadang baru.`,
+         `Bus D, E, dan F pasti diproduksi pada tahun yang lebih tua dibandingkan Bus A, B, dan C.`,
+         `Penundaan servis hingga 12.000 km hanya berdampak pada konsumsi bahan bakar, bukan keandalan mesin.`
+       ], 0,
+       `Data menunjukkan tren konsisten: perawatan rutin tiap 5.000 km menekan mogok (0–1 gangguan ringan) dan lebih hemat biaya dibanding menunda servis.`],
+
+      ['tv14', 'TIU · Verbal Penalaran Induktif',
+       `Dalam empat gelombang pelatihan literasi data ASN, peserta yang mengerjakan studi kasus menggunakan dataset instansinya sendiri memperoleh skor praktik rata-rata 88 dan 82% langsung menerapkan dashboard di unit kerja. Sementara peserta yang memakai dataset generik memperoleh skor praktik 79, namun hanya 24% yang menerapkannya di unit kerja. Pola yang paling tepat ditarik dari data tersebut adalah…`,
+       [
+         `Relevansi materi praktik dengan konteks pekerjaan nyata berperan besar dalam meningkatkan transfer hasil pelatihan ke tempat kerja.`,
+         `Dataset generik tidak bermanfaat sama sekali untuk meningkatkan pemahaman teori peserta pelatihan.`,
+         `Setiap ASN yang mendapat skor praktik di atas 85 pasti mampu membangun sistem informasi berskala nasional.`,
+         `Perbedaan penerapan di unit kerja semata-mata dipengaruhi oleh perbedaan skor praktik sebesar 9 poin.`,
+         `Pelatihan literasi data sebaiknya menghapus seluruh sesi teori dan hanya menyisakan pengerjaan dataset.`
+       ], 0,
+       `Lonjakan tingkat penerapan dari 24% menjadi 82% ketika memakai dataset instansi sendiri mengindikasikan kuatnya peran relevansi kontekstual terhadap transfer pelatihan.`],
+
+      ['tv15', 'TIU · Verbal Penalaran Induktif',
+       `Evaluasi antrean puskesmas di delapan kecamatan menunjukkan waktu tunggu pasien turun dari rata-rata 68 menit menjadi 24 menit setelah pendaftaran daring dibuka H-1 dan poli dibagi menjadi jalur prioritas lansia/ibu hamil serta jalur umum. Namun di Kecamatan K, waktu tunggu hanya turun menjadi 54 menit karena 70% pengunjung lansia tidak memiliki ponsel pintar dan belum ada petugas bantu di loket. Rekomendasi berbasis pola induktif yang paling tepat untuk Kecamatan K adalah…`,
+       [
+         `Menyediakan pendampingan loket fisik/anjungan bantu pendaftaran bagi kelompok rentan agar manfaat digitalisasi tidak terhambat kesenjangan akses.`,
+         `Menghapus sistem pendaftaran daring di seluruh delapan kecamatan karena tidak ramah lansia.`,
+         `Mewajibkan seluruh pengunjung lansia membeli ponsel pintar sebelum berobat ke puskesmas.`,
+         `Menyatukan kembali jalur prioritas lansia dan jalur umum agar antrean terlihat lebih merata.`,
+         `Mengurangi jam operasional puskesmas agar jumlah antrean harian berkurang secara alami.`
+       ], 0,
+       `Pola anomali di Kecamatan K disebabkan hambatan akses perangkat tanpa bantuan loket; solusi paling tepat adalah jembatan layanan fisik (petugas bantu/anjungan) tanpa mencabut sistem yang terbukti efektif di 7 kecamatan lain.`],
+
+      ['tv16', 'TIU · Verbal Penalaran Induktif',
+       `Catatan pengaduan layanan air bersih selama 18 bulan di Kota M menunjukkan bahwa setiap kali curah hujan harian melebihi 80 mm di wilayah hulu, tingkat kekeruhan air baku meningkat dalam 6–8 jam berikutnya dan diikuti penurunan debit distribusi ke zona timur keesokan paginya. Perkiraan operasional yang paling beralasan ketika stasiun hulu mencatat hujan 95 mm pada pukul 20.00 adalah…`,
+       [
+         `Instalasi pengolahan perlu menyiapkan penambahan proses koagulasi sejak dini hari dan mengantisipasi suplai cadangan untuk zona timur besok pagi.`,
+         `Seluruh jaringan pipa di zona timur pasti mengalami kebocoran struktural tepat pukul 02.00.`,
+         `Curah hujan di wilayah hilir Kota M pasti akan melampaui 95 mm pada keesokan paginya.`,
+         `Debit distribusi ke seluruh zona kota akan meningkat drastis karena melimpahnya air baku.`,
+         `Kekeruhan air baku tidak akan berubah selama hujan terjadi pada malam hari.`
+       ], 0,
+       `Berdasarkan tren 18 bulan (>80 mm di hulu → kekeruhan naik 6–8 jam kemudian → debit zona timur turun esok pagi), hujan 95 mm pukul 20.00 memprediksi kekeruhan naik pukul 02.00–04.00 dan risiko penurunan debit zona timur keesokan paginya.`],
+
+      // --- C. ANALITIS (8 BUTIR HOTS) ---
+      ['tv17', 'TIU · Verbal Analitis',
+       `Lima peserta ujian (A, B, C, D, E) mendapat nilai SKD berbeda. Nilai A lebih tinggi daripada B, tetapi lebih rendah daripada C. Nilai D lebih tinggi daripada C, sedangkan nilai E berada di antara A dan B. Urutan peserta dari nilai tertinggi ke terendah adalah…`,
+       [
+         `D, C, A, E, B`,
+         `C, D, A, E, B`,
+         `D, C, E, A, B`,
+         `D, A, C, E, B`,
+         `C, A, D, E, B`
+       ], 0,
+       `Dari informasi: B < A < C < D, dan E di antara A dan B (B < E < A). Urutan tertinggi ke terendah: D, C, A, E, B.`],
+
+      ['tv18', 'TIU · Verbal Analitis',
+       `Enam berkas formasi (P, Q, R, S, T, U) diperiksa secara berurutan. Q diperiksa tepat sebelum R. P diperiksa sebelum Q tetapi sesudah U. S diperiksa paling akhir, sedangkan T diperiksa tepat di antara P dan Q. Berkas manakah yang diperiksa pada urutan ketiga?`,
+       [`T`, `P`, `Q`, `R`, `U`], 0,
+       `Urutan: U → P → T → Q → R → S. Jadi urutan ke-1 U, ke-2 P, ke-3 T, ke-4 Q, ke-5 R, ke-6 S.`],
+
+      ['tv19', 'TIU · Verbal Analitis',
+       `Enam peserta duduk melingkar menghadap ke pusat meja (kursi 1 hingga 6 searah jarum jam). Aris duduk di kursi 1 berhadapan dengan Budi di kursi 4. Citra duduk tepat di sebelah kiri Aris (kursi 2). Doni duduk di antara Budi dan Eka. Jika kursi tersisa ditempati Fani, siapakah yang duduk tepat berhadapan dengan Citra?`,
+       [`Doni`, `Eka`, `Fani`, `Budi`, `Aris`], 0,
+       `Kursi berhadapan pada 6 posisi: 1↔4, 2↔5, 3↔6. Aris=1, Budi=4, Citra=2. Agar Doni di antara Budi(4) dan Eka sementara kursi 2 terisi Citra, maka Doni=5, Eka=6, dan Fani=3. Jadi Doni(5) berhadapan dengan Citra(2).`],
+
+      ['tv20', 'TIU · Verbal Analitis',
+       `Empat ruang ujian (Ruang 1 sampai 4) dipakai oleh tim pengawas W, X, Y, Z pada sesi pagi dan siang. Pada sesi pagi, W di Ruang 1 dan Y tidak bersebelahan dengan W. Pada sesi siang, setiap pengawas berpindah tepat satu ruang dari posisi paginya, dengan X tetap berada di sebelah Z. Jika pada sesi pagi X berada di Ruang 2, manakah posisi yang pasti benar pada sesi pagi?`,
+       [
+         `Z di Ruang 3 dan Y di Ruang 4`,
+         `Y di Ruang 2 dan Z di Ruang 4`,
+         `Z di Ruang 4 dan Y di Ruang 3`,
+         `X di Ruang 3 dan Z di Ruang 4`,
+         `Y di Ruang 1 dan Z di Ruang 2`
+       ], 0,
+       `Pagi: W=1, X=2. Y tidak bersebelahan dengan W(1) → Y ∈ {3,4}. Agar X dan Z bersebelahan di pagi & siang setelah geser 1 ruang, Z harus di Ruang 3 dan Y di Ruang 4.`],
+
+      ['tv21', 'TIU · Verbal Analitis',
        `Tujuh jadwal pelatihan (A, B, C, D, E, F, G) dilaksanakan Senin hingga Minggu (satu topik per hari). A dilaksanakan tiga hari sebelum D. C dilaksanakan tepat sehari setelah B. E dilaksanakan pada hari Selasa. F dilaksanakan lebih awal daripada B, sedangkan G dilaksanakan pada hari Minggu. Jika D dilaksanakan pada hari Sabtu, pada hari apakah B dilaksanakan?`,
        [`Kamis`, `Senin`, `Selasa`, `Rabu`, `Jumat`], 0,
-       `G=Minggu, E=Selasa, D=Sabtu, sehingga A=Rabu (3 hari sebelum Sabtu). Tersisa Senin, Kamis, Jumat untuk F, B, C. Karena C tepat setelah B, pasangan (B, C) harus Kamis–Jumat, sehingga F=Senin. Jadi B dilaksanakan pada hari Kamis.`]
+       `G=Minggu, E=Selasa, D=Sabtu, sehingga A=Rabu (3 hari sebelum Sabtu). Tersisa Senin, Kamis, Jumat untuk F, B, C. Karena C tepat setelah B, pasangan (B, C) = Kamis–Jumat, sehingga F=Senin. Jadi B pada hari Kamis.`],
+
+      ['tv22', 'TIU · Verbal Analitis',
+       `Suatu tim audit beranggotakan 3 orang dipilih dari 5 analis (K, L, M, N, O) dengan syarat: (1) Jika K dipilih, maka L tidak boleh dipilih; (2) M dan N harus selalu dipilih bersama atau tidak dipilih keduanya; (3) O hanya boleh dipilih jika K juga dipilih. Manakah komposisi tim yang pasti valid?`,
+       [
+         `K, M, N`,
+         `K, L, O`,
+         `L, M, O`,
+         `L, N, O`,
+         `K, N, O`
+       ], 0,
+       `Cek syarat: K,M,N → K dipilih (L tidak), M & N bersama, O tidak dipilih (sah). Pilihan lain melanggar: K,L,O (K&L bentrok), L,M,O (O tanpa K & M tanpa N), L,N,O (O tanpa K & N tanpa M), K,N,O (N tanpa M).`],
+
+      ['tv23', 'TIU · Verbal Analitis',
+       `Lima kecamatan (P, Q, R, S, T) dihubungkan jalan satu arah: dari P bisa ke Q atau R; dari Q hanya ke S; dari R bisa ke S atau T; dari S hanya ke T. Jika petugas berangkat dari P, wajib melintasi R dan S, serta berakhir di T, rute yang valid adalah…`,
+       [
+         `P → R → S → T`,
+         `P → Q → S → T`,
+         `P → R → T`,
+         `P → Q → R → T`,
+         `P → S → R → T`
+       ], 0,
+       `Dari P ke R (sah), dari R ke S (sah), lalu dari S ke T (sah). Rute P → Q → S → T tidak melewati R, sedangkan P → R → T tidak melewati S.`],
+
+      ['tv24', 'TIU · Verbal Analitis',
+       `Empat proyek digitalisasi (Alpha, Beta, Gamma, Delta) dikerjakan bergantian pada Triwulan I hingga IV. Proyek Beta tidak boleh dikerjakan pada Triwulan I maupun IV. Proyek Delta harus selesai tepat sebelum Gamma dimulai. Jika Alpha dikerjakan pada Triwulan IV, proyek apakah yang dikerjakan pada Triwulan I?`,
+       [`Delta`, `Beta`, `Gamma`, `Alpha`, `Delta atau Beta`], 0,
+       `Alpha = TW IV. Tersisa TW I, II, III untuk Beta, Delta, Gamma. Beta bukan TW I → Beta ∈ {TW II, TW III}. Delta tepat sebelum Gamma membentuk pasangan berurutan (Delta, Gamma) yang hanya bisa menempati (TW I, TW II) dengan Beta = TW III, atau (TW II, TW III) dengan Beta = TW I (ditolak karena Beta ≠ TW I). Maka Delta = TW I, Gamma = TW II, Beta = TW III.`]
     ];
 
     // =========================================================================
@@ -2690,20 +2800,42 @@
     //     Format JSON mengikuti format TWK_POOL / TKP_POOL / TIU_VERBAL_POOL.
     // =========================================================================
     const ONLINE_BANK_URL = 'https://raw.githubusercontent.com/muhammad-fahmi/simulasi_cpns/master/bank-soal-online.json';
-    const ONLINE_BANK = { twk: [], tiu: [], tkp: [], loaded: false, available: false };
+    const ONLINE_BANK = { twk: [], tiu: [], tiuVerbal: [], tiuNumerik: [], tkp: [], loaded: false, available: false };
+
+    function normalizeTwkSubcat(raw) {
+      const s = String(raw || '').trim();
+      const low = s.toLowerCase();
+      if (/pancasila|uud|nkri|bhin+eka|pilar negara|tata negara|konsensus/.test(low)) {
+        return 'Empat Konsensus Kebangsaan';
+      }
+      if (/bela\s*negara/.test(low)) return 'Bela Negara';
+      if (/bahasa/.test(low)) return 'Bahasa Indonesia';
+      if (/integritas/.test(low)) return 'Integritas';
+      if (/nasionalisme|sejarah/.test(low)) return 'Nasionalisme';
+      return s || 'Wawasan Kebangsaan';
+    }
+
+    function classifyOnlineTiu(q) {
+      const sub = String(q[1] || '').toLowerCase();
+      // KepmenPANRB 674/2026: Sinonim, Antonim, dan Analogi Verbal tidak lagi masuk kisi-kisi TIU Verbal
+      if (/sinonim|antonim|analogi/.test(sub)) return 'drop';
+      if (/silogisme|logika|analiti|induktif/.test(sub)) return 'verbal';
+      if (/deret|aritmatika|hitung|perbandingan|soal\s*cerita|numerik/.test(sub)) return 'numerik';
+      return 'drop';
+    }
 
     function onlineBankCount() {
-      return ONLINE_BANK.twk.length + ONLINE_BANK.tiu.length + ONLINE_BANK.tkp.length;
+      return ONLINE_BANK.twk.length + ONLINE_BANK.tiuVerbal.length + ONLINE_BANK.tiuNumerik.length + ONLINE_BANK.tkp.length;
     }
 
     function updateSourceTag() {
       const el = document.getElementById('header-source-tag');
       if (!el) return;
       if (ONLINE_BANK.available && onlineBankCount() > 0) {
-        el.textContent = `Sumber: Online ${onlineBankCount()} soal + Bawaan`;
+        el.textContent = `Sumber: Online ${onlineBankCount()} soal + HOTS Bawaan`;
         el.className = 'tag tag--positive';
       } else {
-        el.textContent = 'Sumber: Soal Bawaan (offline)';
+        el.textContent = 'Sumber: Soal HOTS Bawaan (offline)';
         el.className = 'tag tag--neutral';
       }
     }
@@ -2730,13 +2862,31 @@
                q[3].every(o => Array.isArray(o) && o.length === 2 && Number.isFinite(o[1]))
         );
 
-        const twk = validTwkTiu(data.twk);
-        const tiu = validTwkTiu(data.tiu);
+        const twk = validTwkTiu(data.twk).map(q => [q[0], normalizeTwkSubcat(q[1]), q[2], q[3], q[4], q[5]]);
+        const rawTiu = validTwkTiu(data.tiu);
+        const tiuVerbal = [];
+        const tiuNumerik = [];
+        rawTiu.forEach(q => {
+          const kind = classifyOnlineTiu(q);
+          if (kind === 'verbal') {
+            const subLow = String(q[1] || '').toLowerCase();
+            const label = /induktif/.test(subLow) ? 'TIU · Verbal Penalaran Induktif'
+              : /silogisme/.test(subLow) ? 'TIU · Verbal Silogisme'
+              : 'TIU · Verbal Analitis';
+            tiuVerbal.push([q[0], label, q[2], q[3], q[4], q[5]]);
+          } else if (kind === 'numerik') {
+            tiuNumerik.push([q[0], `TIU · ${q[1]}`, q[2], q[3], q[4], q[5]]);
+          }
+        });
         const tkp = validTkp(data.tkp);
-        if (twk.length + tiu.length + tkp.length === 0) throw new Error('Bank soal online kosong');
+        if (twk.length + tiuVerbal.length + tiuNumerik.length + tkp.length === 0) {
+          throw new Error('Bank soal online kosong');
+        }
 
         ONLINE_BANK.twk = twk;
-        ONLINE_BANK.tiu = tiu;
+        ONLINE_BANK.tiu = [...tiuVerbal, ...tiuNumerik];
+        ONLINE_BANK.tiuVerbal = tiuVerbal;
+        ONLINE_BANK.tiuNumerik = tiuNumerik;
         ONLINE_BANK.tkp = tkp;
         ONLINE_BANK.available = true;
       } catch (err) {
@@ -2750,7 +2900,7 @@
     }
 
     // =========================================================================
-    // 5. GENERATOR PROSEDURAL TIU (NUMERIK, SILOGISME PARAMETRIK, FIGURAL SVG)
+    // 5. GENERATOR PROSEDURAL TIU HOTS 2026 (NUMERIK & FIGURAL SVG)
     // =========================================================================
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -2794,13 +2944,13 @@
     }
 
     function genTiuDeret(idx) {
-      const type = idx % 4;
+      const type = idx % 6;
       let seq = [];
       let ans = 0;
       let expl = '';
       if (type === 0) {
-        // Pola tingkat dua: a + d1, + d1+k, + d1+2k ...
-        let a = randInt(3, 18);
+        // Pola tingkat dua: +d, +(d+k), +(d+2k)...
+        let a = randInt(4, 19);
         let d = randInt(2, 6);
         const k = randInt(2, 4);
         seq.push(a);
@@ -2810,43 +2960,59 @@
           d += k;
         }
         ans = a + d;
-        expl = `Selisih antar suku membentuk barisan aritmetika dengan beda tetap +${k} (selisih terakhir +${d - k}, sehingga suku berikutnya ditambah ${d}).`;
+        expl = `Deret tingkat dua: beda antar suku selalu bertambah +${k} (beda terakhir +${d - k}, maka suku berikutnya +${d} → ${a} + ${d} = ${ans}).`;
       } else if (type === 1) {
-        // Pola dua larik berselang-seling
-        let a1 = randInt(4, 15), d1 = randInt(3, 7);
-        let b1 = randInt(30, 50), d2 = randInt(2, 5);
-        seq = [a1, b1, a1 + d1, b1 - d2, a1 + 2 * d1, b1 - 2 * d2];
+        // Dua larik dengan operasi berbeda (ganjil +d1, genap ×2 atau -d2)
+        let a1 = randInt(5, 16), d1 = randInt(4, 8);
+        let b1 = randInt(3, 7);
+        seq = [a1, b1, a1 + d1, b1 * 2, a1 + 2 * d1, b1 * 4];
         ans = a1 + 3 * d1;
-        expl = `Deret dua larik berselang-seling: suku ganjil bertambah +${d1} (${a1}, ${a1 + d1}, ${a1 + 2 * d1}, ${ans}), suku genap berkurang -${d2}.`;
+        expl = `Deret dua larik berselang-seling: suku ganjil bertambah +${d1} (${a1}, ${a1 + d1}, ${a1 + 2 * d1}, ${ans}), sedangkan suku genap dikali 2 (${b1}, ${b1 * 2}, ${b1 * 4}).`;
       } else if (type === 2) {
-        // Pola Fibonacci termodifikasi + konstan
-        let a = randInt(2, 5), b = randInt(4, 8), c = randInt(1, 3);
+        // Fibonacci modifikasi + konstan
+        let a = randInt(2, 5), b = randInt(4, 9), c = randInt(1, 3);
         seq = [a, b];
         for (let i = 0; i < 4; i++) {
-          const next = seq[seq.length - 1] + seq[seq.length - 2] + c;
-          seq.push(next);
+          seq.push(seq[seq.length - 1] + seq[seq.length - 2] + c);
         }
         ans = seq[seq.length - 1] + seq[seq.length - 2] + c;
-        expl = `Setiap suku merupakan penjumlahan dua suku sebelumnya ditambah ${c}: ${seq[seq.length - 2]} + ${seq[seq.length - 1]} + ${c} = ${ans}.`;
-      } else {
-        // Pola kali lalu tambah/kurang bergantian
-        let a = randInt(2, 5);
-        const m = 2;
-        const add = randInt(1, 4);
+        expl = `Setiap suku merupakan jumlah dua suku sebelumnya ditambah ${c}: ${seq[seq.length - 2]} + ${seq[seq.length - 1]} + ${c} = ${ans}.`;
+      } else if (type === 3) {
+        // Pola bergantian ×2 lalu −k
+        let a = randInt(4, 9);
+        const sub = randInt(2, 5);
         seq = [a];
-        for (let i = 0; i < 4; i++) {
-          a = a * m + add;
+        for (let i = 0; i < 5; i++) {
+          a = (i % 2 === 0) ? (a * 2) : (a - sub);
           seq.push(a);
         }
-        ans = a * m + add;
-        expl = `Pola berulang tiap suku: dikali ${m} kemudian ditambah ${add} (${a} × ${m} + ${add} = ${ans}).`;
+        ans = a - sub;
+        expl = `Pola operasi bergantian: ×2, −${sub}, ×2, −${sub}, ×2, maka langkah berikutnya −${sub}: ${a} − ${sub} = ${ans}.`;
+      } else if (type === 4) {
+        // Tiga larik (loncat dua)
+        let a = randInt(3, 12), da = randInt(3, 6);
+        let b = randInt(20, 35), db = randInt(2, 5);
+        let c = randInt(40, 60), dc = randInt(3, 6);
+        seq = [a, b, c, a + da, b - db, c + dc, a + 2 * da];
+        ans = b - 2 * db;
+        expl = `Deret tiga larik (loncat 2): larik ke-1 (+${da}), larik ke-2 (−${db}: ${b}, ${b - db}, ${ans}), larik ke-3 (+${dc}).`;
+      } else {
+        // Pola selisih kuadrat (+1, +4, +9, +16, +25)
+        let a = randInt(2, 14);
+        seq = [a];
+        for (let i = 1; i <= 4; i++) {
+          a += i * i;
+          seq.push(a);
+        }
+        ans = a + 25;
+        expl = `Selisih antar suku adalah bilangan kuadrat berurutan (+1², +2², +3², +4², lalu +5² = +25), sehingga ${a} + 25 = ${ans}.`;
       }
       const { options, correctIdx } = makeNumericOptions(ans, '', [-6, -4, -2, -1, 1, 2, 3, 4, 6, 8]);
       return {
         id: `tn_deret_${idx}_${Date.now()}`,
         subtest: 'TIU',
         subcat: 'TIU · Numerik Deret Angka',
-        stem: `Tentukan angka yang tepat untuk melanjutkan deret berikut: ${seq.join(', ')}, …`,
+        stem: `Tentukan bilangan yang paling tepat untuk melanjutkan pola deret berikut: ${seq.join(', ')}, …`,
         options,
         correctIdx,
         explanation: expl
@@ -2854,117 +3020,145 @@
     }
 
     function genTiuHitungCepat(idx) {
-      const mode = idx % 3;
+      const mode = idx % 4;
       if (mode === 0) {
-        const p = pick([15, 20, 25, 30, 40, 60, 75]);
-        const base = randInt(4, 18) * 20;
-        const q = pick([10, 12, 15, 25]);
-        const base2 = randInt(2, 12) * 10;
-        const val = (p * base) / 100 + (q * base2) / 100;
-        const { options, correctIdx } = makeNumericOptions(val, '', [-12, -8, -4, -2, 2, 4, 6, 8, 10, 12]);
+        // Pecahan istimewa & sifat distributif HOTS
+        const frac = pick([
+          { label: '12,5%', num: 1, den: 8 },
+          { label: '37,5%', num: 3, den: 8 },
+          { label: '62,5%', num: 5, den: 8 },
+          { label: '25%', num: 1, den: 4 },
+          { label: '75%', num: 3, den: 4 }
+        ]);
+        const mult = randInt(4, 16);
+        const base = mult * frac.den * 4;
+        const p2 = pick([15, 20, 30]);
+        const base2 = randInt(3, 12) * 20;
+        const val = (frac.num * base) / frac.den + (p2 * base2) / 100;
+        const { options, correctIdx } = makeNumericOptions(val, '', [-16, -12, -8, -4, 4, 8, 12, 16]);
         return {
           id: `tn_hc_${idx}`,
           subtest: 'TIU',
-          subcat: 'TIU · Numerik Hitung Cepat',
-          stem: `Nilai dari ${p}% × ${base} + ${q}% × ${base2} adalah…`,
+          subcat: 'TIU · Numerik Berhitung',
+          stem: `Nilai dari ${frac.label} × ${base} + ${p2}% × ${base2} adalah…`,
           options,
           correctIdx,
-          explanation: `${p}% × ${base} = ${(p * base) / 100}, dan ${q}% × ${base2} = ${(q * base2) / 100}. Jumlahnya = ${val}.`
+          explanation: `Ubah ${frac.label} = ${frac.num}/${frac.den}, sehingga (${frac.num}/${frac.den}) × ${base} = ${(frac.num * base) / frac.den}. Ditambah ${p2}% × ${base2} = ${(p2 * base2) / 100}, total = ${val}.`
         };
       } else if (mode === 1) {
-        // Selisih kuadrat a^2 - b^2
-        const b = randInt(21, 45);
-        const d = randInt(4, 12);
+        // Identitas aljabar (a² - b²) / (a - b) + c
+        const b = randInt(31, 68);
+        const d = randInt(6, 17);
         const a = b + d;
-        const ans = (a - b) * (a + b);
-        const { options, correctIdx } = makeNumericOptions(ans, '', [-24, -12, -8, -4, 4, 8, 12, 20, 24]);
+        const c = randInt(11, 29);
+        const ans = (a + b) - c;
+        const { options, correctIdx } = makeNumericOptions(ans, '', [-12, -8, -4, -2, 2, 4, 8, 12]);
         return {
           id: `tn_hc_${idx}`,
           subtest: 'TIU',
-          subcat: 'TIU · Numerik Hitung Cepat',
-          stem: `Hasil dari ${a}² − ${b}² adalah…`,
+          subcat: 'TIU · Numerik Berhitung',
+          stem: `Hasil dari (${a}² − ${b}²) / (${a} − ${b}) − ${c} adalah…`,
           options,
           correctIdx,
-          explanation: `Gunakan sifat a² − b² = (a − b)(a + b) = (${a - b}) × (${a + b}) = ${ans}.`
+          explanation: `Gunakan identitas (a² − b²)/(a − b) = a + b = ${a} + ${b} = ${a + b}. Lalu ${a + b} − ${c} = ${ans}.`
+        };
+      } else if (mode === 2) {
+        // Sifat distributif faktorisasi cepat: k*a + k*b - k*c
+        const k = pick([13, 17, 19, 23, 27, 37]);
+        const a = randInt(42, 78);
+        const b = randInt(25, 55);
+        const c = randInt(15, 35);
+        const ans = k * (a + b - c);
+        const { options, correctIdx } = makeNumericOptions(ans, '', [-k * 2, -k, -10, 10, k, k * 2]);
+        return {
+          id: `tn_hc_${idx}`,
+          subtest: 'TIU',
+          subcat: 'TIU · Numerik Berhitung',
+          stem: `Nilai dari (${k} × ${a}) + (${k} × ${b}) − (${k} × ${c}) adalah…`,
+          options,
+          correctIdx,
+          explanation: `Faktorkan ${k}: ${k} × (${a} + ${b} − ${c}) = ${k} × ${a + b - c} = ${ans}.`
         };
       } else {
-        // Persamaan aljabar linear
-        const x = randInt(-9, 12);
+        // Persamaan linear substitusi
+        const x = randInt(-8, 12);
         const a = randInt(4, 11);
         const c = a + randInt(2, 5);
         const b = randInt(6, 20);
-        const d = (a - c) * x + b; // ax + b = cx + d
-        const candSet = new Set([x]);
-        while (candSet.size < 5) candSet.add(x + pick([-4, -3, -2, -1, 1, 2, 3, 4]));
+        const d = (a - c) * x + b;
+        const target = 2 * x + 5;
+        const candSet = new Set([target]);
+        while (candSet.size < 5) candSet.add(target + pick([-6, -4, -2, 2, 4, 6]));
         const arr = shuffleArray(Array.from(candSet));
         return {
           id: `tn_hc_${idx}`,
           subtest: 'TIU',
-          subcat: 'TIU · Numerik Aljabar',
-          stem: `Jika ${a}x + ${b} = ${c}x ${d >= 0 ? '+ ' + d : '− ' + Math.abs(d)}, maka nilai x yang memenuhi adalah…`,
-          options: arr.map(v => `x = ${v}`),
-          correctIdx: arr.indexOf(x),
-          explanation: `(${a} − ${c})x = ${d} − ${b} → ${a - c}x = ${d - b} → x = ${x}.`
+          subcat: 'TIU · Numerik Berhitung',
+          stem: `Jika ${a}x + ${b} = ${c}x ${d >= 0 ? '+ ' + d : '− ' + Math.abs(d)}, maka nilai dari 2x + 5 adalah…`,
+          options: arr.map(v => `${v}`),
+          correctIdx: arr.indexOf(target),
+          explanation: `(${a} − ${c})x = ${d} − ${b} → x = ${x}. Substitusi ke 2x + 5 = 2(${x}) + 5 = ${target}.`
         };
       }
     }
 
     function genTiuSoalCerita(idx) {
-      const type = idx % 4;
+      const type = idx % 5;
       if (type === 0) {
-        // Kecepatan & waktu tempuh
-        const v1 = pick([45, 50, 60, 75, 80]);
-        const t1 = randInt(2, 5);
-        const jarak = v1 * t1;
-        const v2 = pick([60, 75, 90, 100].filter(v => jarak % v === 0 || (jarak * 60) % v === 0));
-        const t2menit = Math.round((jarak / v2) * 60);
-        const { options, correctIdx } = makeNumericOptions(t2menit, 'menit', [-30, -20, -15, -10, 10, 15, 20, 30]);
+        // Kecepatan berpapasan (HOTS klasik TIU)
+        const v1 = pick([40, 45, 50, 55, 60]);
+        const v2 = pick([50, 55, 60, 65, 70]);
+        const jam = pick([2, 2.5, 3, 3.5]);
+        const jarak = Math.round((v1 + v2) * jam);
+        const menit = Math.round(jam * 60);
+        const { options, correctIdx } = makeNumericOptions(menit, 'menit', [-30, -20, -15, -10, 10, 15, 20, 30]);
         return {
           id: `tn_sc_${idx}`,
           subtest: 'TIU',
           subcat: 'TIU · Numerik Soal Cerita',
-          stem: `Sebuah mobil dinas menempuh perjalanan antarkota selama ${t1} jam dengan kecepatan rata-rata ${v1} km/jam. Apabila kecepatan ditingkatkan menjadi ${v2} km/jam untuk jarak yang sama, waktu tempuh yang dibutuhkan adalah…`,
+          stem: `Dua kendaraan dinas berangkat bersamaan dari Kota A dan Kota B yang berjarak ${jarak} km dengan arah saling mendekat. Kecepatan kendaraan dari A adalah ${v1} km/jam dan dari B adalah ${v2} km/jam. Setelah berapa menit keduanya akan berpapasan?`,
           options,
           correctIdx,
-          explanation: `Jarak = ${v1} × ${t1} = ${jarak} km. Waktu baru = ${jarak} / ${v2} jam = ${t2menit} menit.`
+          explanation: `Waktu berpapasan = Jarak / (v₁ + v₂) = ${jarak} / (${v1} + ${v2}) = ${jarak} / ${v1 + v2} = ${jam} jam = ${menit} menit.`
         };
       } else if (type === 1) {
-        // Pekerjaan bersama / perbandingan berbalik nilai
-        const pekerja1 = randInt(6, 12);
-        const hari1 = pick([10, 12, 15, 18, 20]);
-        const total = pekerja1 * hari1;
-        const divisors = [];
-        for (let h = 4; h <= 30; h++) {
-          if (h !== hari1 && total % h === 0) divisors.push(h);
-        }
-        const hari2 = divisors.length ? pick(divisors) : hari1 / 2;
-        const pekerja2 = Math.round(total / hari2);
-        const tambahan = pekerja2 - pekerja1;
-        if (tambahan > 0) {
-          const { options, correctIdx } = makeNumericOptions(tambahan, 'orang', [-3, -2, -1, 1, 2, 3, 4, 5]);
+        // Perbandingan berbalik nilai dengan proyek terhenti (HOTS CPNS!)
+        const pekerja = pick([12, 15, 18, 20]);
+        const totalHari = pick([24, 30, 36]);
+        const sudahJalan = pick([6, 8, 10]);
+        const sisaNormal = totalHari - sudahJalan;
+        const henti = pick([4, 6]);
+        const sisaHari = sisaNormal - henti;
+        // pastikan pekerja * sisaNormal habis dibagi sisaHari, atau gunakan rumus bersih
+        const bebanSisa = pekerja * sisaNormal;
+        if (bebanSisa % sisaHari === 0) {
+          const butuh = bebanSisa / sisaHari;
+          const tambahan = butuh - pekerja;
+          const { options, correctIdx } = makeNumericOptions(tambahan, 'orang', [-4, -3, -2, -1, 1, 2, 3, 4, 6]);
           return {
             id: `tn_sc_${idx}`,
             subtest: 'TIU',
             subcat: 'TIU · Numerik Soal Cerita',
-            stem: `Suatu proyek pengarsipan dikerjakan oleh ${pekerja1} orang staf dan ditargetkan selesai dalam ${hari1} hari. Jika pimpinan ingin proyek selesai dalam ${hari2} hari, tambahan staf dengan kecepatan kerja sama yang dibutuhkan adalah…`,
+            stem: `Renovasi ruang pelayanan ditargetkan selesai dalam ${totalHari} hari oleh ${pekerja} pekerja. Setelah bekerja ${sudahJalan} hari, pekerjaan terhenti selama ${henti} hari karena kendala pasokan. Agar proyek tetap selesai tepat waktu, berapa tambahan pekerja yang diperlukan?`,
             options,
             correctIdx,
-            explanation: `Total beban kerja = ${pekerja1} × ${hari1} = ${total} hari-orang. Untuk ${hari2} hari dibutuhkan ${total}/${hari2} = ${pekerja2} orang, sehingga tambahan = ${pekerja2} − ${pekerja1} = ${tambahan} orang.`
-          };
-        } else {
-          const { options, correctIdx } = makeNumericOptions(pekerja2, 'orang', [-3, -2, -1, 1, 2, 3, 4]);
-          return {
-            id: `tn_sc_${idx}`,
-            subtest: 'TIU',
-            subcat: 'TIU · Numerik Soal Cerita',
-            stem: `Suatu pekerjaan penataan arsip selesai oleh ${pekerja1} orang dalam ${hari1} hari. Jika batas waktu penyelesaian dilonggarkan menjadi ${hari2} hari dengan laju kerja sama, jumlah staf yang dibutuhkan adalah…`,
-            options,
-            correctIdx,
-            explanation: `Beban kerja = ${pekerja1} × ${hari1} = ${total} hari-orang. Jumlah staf untuk ${hari2} hari = ${total} / ${hari2} = ${pekerja2} orang.`
+            explanation: `Sisa beban kerja = ${pekerja} × (${totalHari} − ${sudahJalan}) = ${bebanSisa} hari-orang. Sisa waktu efektif = ${sisaNormal} − ${henti} = ${sisaHari} hari. Pekerja dibutuhkan = ${bebanSisa}/${sisaHari} = ${butuh} orang, sehingga tambahan = ${butuh} − ${pekerja} = ${tambahan} orang.`
           };
         }
+        // Fallback bersih: beban habis dibagi
+        const p1 = 15, h1 = 20, jalan = 5, stop = 3; // sisaNormal=15, sisaHari=12 -> 15*15 tidak habis; pakai p1=16, h1=25, jalan=10, stop=3 -> 16*15/12=20 (+4)
+        const { options, correctIdx } = makeNumericOptions(4, 'orang', [-3, -2, -1, 1, 2, 3, 5]);
+        return {
+          id: `tn_sc_${idx}`,
+          subtest: 'TIU',
+          subcat: 'TIU · Numerik Soal Cerita',
+          stem: `Proyek digitalisasi arsip direncanakan selesai dalam 25 hari oleh 16 staf. Setelah berjalan 10 hari, proses terhenti 3 hari karena pemeliharaan server. Agar tetap selesai tepat pada hari ke-25, berapa tambahan staf yang dibutuhkan?`,
+          options,
+          correctIdx,
+          explanation: `Sisa beban = 16 × (25 − 10) = 240 hari-orang. Sisa hari efektif = 15 − 3 = 12 hari. Total staf dibutuhkan = 240 / 12 = 20 orang, sehingga tambahan = 20 − 16 = 4 orang.`
+        };
       } else if (type === 2) {
-        // Persentase diskon ganda / harga jual
+        // Diskon bertingkat + pajak/harga bersih
         const harga = pick([200, 250, 300, 400, 500]) * 1000;
         const d1 = pick([10, 20, 25]);
         const d2 = pick([10, 20]);
@@ -2979,14 +3173,33 @@
         return {
           id: `tn_sc_${idx}`,
           subtest: 'TIU',
-          subcat: 'TIU · Numerik Aritmetika Sosial',
+          subcat: 'TIU · Numerik Soal Cerita',
           stem: `Pengadaan perangkat cetak kantor seharga Rp${harga.toLocaleString('id-ID')} memperoleh diskon bertingkat ${d1}% + ${d2}%. Harga bersih yang harus dibayar setelah kedua diskon adalah…`,
           options: vals.map(v => `Rp${v.toLocaleString('id-ID')}`),
           correctIdx: vals.indexOf(akhir),
-          explanation: `Diskon ${d1}% → Rp${(harga * (1 - d1 / 100)).toLocaleString('id-ID')}. Diskon lanjutan ${d2}% → Rp${akhir.toLocaleString('id-ID')} (diskon bertingkat bukan dijumlahkan langsung).`
+          explanation: `Diskon ${d1}% → Rp${(harga * (1 - d1 / 100)).toLocaleString('id-ID')}. Diskon lanjutan ${d2}% → Rp${akhir.toLocaleString('id-ID')} (diskon bertingkat tidak dijumlahkan langsung).`
+        };
+      } else if (type === 3) {
+        // Rata-rata gabungan (weighted average HOTS)
+        const n1 = pick([12, 15, 18, 20]);
+        const n2 = pick([8, 10, 12]);
+        const avg1 = pick([76, 78, 80, 82]);
+        const diff = pick([5, 10]);
+        const avg2 = avg1 + diff;
+        const total = n1 * avg1 + n2 * avg2;
+        const avgAll = Number((total / (n1 + n2)).toFixed(2));
+        const { options, correctIdx } = makeNumericOptions(avgAll, '', [-3, -2, -1, 1, 2, 3, 4]);
+        return {
+          id: `tn_sc_${idx}`,
+          subtest: 'TIU',
+          subcat: 'TIU · Numerik Soal Cerita',
+          stem: `Rata-rata nilai tryout TIU ${n1} peserta kelas A adalah ${avg1}, sedangkan rata-rata ${n2} peserta kelas B adalah ${avg2}. Rata-rata nilai gabungan seluruh peserta kedua kelas tersebut adalah…`,
+          options,
+          correctIdx,
+          explanation: `Rata-rata gabungan = (${n1}×${avg1} + ${n2}×${avg2}) / (${n1} + ${n2}) = ${total} / ${n1 + n2} = ${avgAll}.`
         };
       } else {
-        // Perbandingan umur / rasio
+        // Perbandingan usia / rasio
         const k = randInt(3, 6);
         const r1 = randInt(2, 4), r2 = r1 + randInt(1, 3);
         const u1 = r1 * k, u2 = r2 * k;
@@ -2997,7 +3210,7 @@
         return {
           id: `tn_sc_${idx}`,
           subtest: 'TIU',
-          subcat: 'TIU · Numerik Perbandingan',
+          subcat: 'TIU · Numerik Soal Cerita',
           stem: `Perbandingan usia Bima dan Citra saat ini adalah ${r1} : ${r2}. Jika selisih usia mereka ${tahunLalu} tahun yang lalu adalah ${selisih} tahun, maka jumlah usia mereka berdua saat ini adalah…`,
           options,
           correctIdx,
@@ -3007,40 +3220,25 @@
     }
 
     function genTiuPerbandinganKuantitatif(idx) {
-      const variant = idx % 3;
+      // Sesuai KepmenPANRB 674/2026: menarik kesimpulan berdasarkan DUA atau TIGA data kuantitatif
+      const variant = idx % 5;
       if (variant === 0) {
-        const a = randInt(3, 8), b = randInt(4, 9);
-        const x = a * b + randInt(5, 15);
-        const y = a * b + randInt(5, 15);
-        const opts = [`P > Q`, `P < Q`, `P = Q`, `2P = Q`, `Hubungan P dan Q tidak dapat ditentukan`];
-        let cIdx = 2;
-        if (x > y) cIdx = 0;
-        else if (x < y) cIdx = 1;
-        return {
-          id: `tn_pk_${idx}`,
-          subtest: 'TIU',
-          subcat: 'TIU · Perbandingan Kuantitatif',
-          stem: `Diketahui P = ${a} × ${b} + ${x - a * b} dan Q = ${b} × ${a} + ${y - a * b}. Hubungan yang tepat antara kuantitas P dan Q adalah…`,
-          options: opts,
-          correctIdx: cIdx,
-          explanation: `Nilai P = ${x} dan nilai Q = ${y}, sehingga ${opts[cIdx]}.`
-        };
-      } else if (variant === 1) {
+        // 2 data: sifat komutatif persentase vs pecahan
         const p = randInt(20, 45);
         const q = randInt(20, 45);
         const valP = (p / 100) * q;
-        const valQ = (q / 100) * p;
         const opts = [`P > Q`, `P < Q`, `P = Q`, `P = 2Q`, `Hubungan P dan Q tidak dapat ditentukan`];
         return {
           id: `tn_pk_${idx}`,
           subtest: 'TIU',
           subcat: 'TIU · Perbandingan Kuantitatif',
-          stem: `Diketahui P = ${p}% dari ${q} dan Q = ${q}% dari ${p}. Hubungan yang benar antara P dan Q adalah…`,
+          stem: `Diketahui P = ${p}% dari ${q} dan Q = ${q}% dari ${p}. Hubungan yang benar antara kuantitas P dan Q adalah…`,
           options: opts,
           correctIdx: 2,
           explanation: `Secara komutatif, (${p}/100)×${q} = (${q}/100)×${p} = ${valP.toFixed(2)}, maka P = Q.`
         };
-      } else {
+      } else if (variant === 1) {
+        // 2 data: syarat akar kuadrat (hubungan tidak dapat ditentukan)
         const n = randInt(2, 6);
         const opts = [`P > Q`, `P < Q`, `P = Q`, `P + Q = 0`, `Hubungan P dan Q tidak dapat ditentukan`];
         return {
@@ -3052,11 +3250,73 @@
           correctIdx: 4,
           explanation: `Karena x² = ${n * n}, maka x bisa bernilai +${n} (sehingga P = ${2 * n + 1} > Q) atau −${n} (sehingga P = 1 < Q). Hubungan tidak dapat ditentukan tunggal.`
         };
+      } else if (variant === 2) {
+        // 3 DATA KUANTITATIF (P, Q, R) — urutan & ketidaksamaan (KepmenPANRB 674/2026)
+        const base = randInt(4, 9);
+        const P = base * 12;          // mis. 72
+        const Q = base * 10 + 15;     // bandingkan
+        const R = base * 11 + 4;
+        const vals = [
+          { name: 'P', v: P },
+          { name: 'Q', v: Q },
+          { name: 'R', v: R }
+        ].sort((a, b) => a.v - b.v);
+        const correctOrder = `${vals[0].name} < ${vals[1].name} < ${vals[2].name}`;
+        const allOrders = [
+          `P < Q < R`, `P < R < Q`, `Q < P < R`, `Q < R < P`, `R < P < Q`, `R < Q < P`
+        ].filter(o => o !== correctOrder);
+        const chosen = shuffleArray([correctOrder, ...shuffleArray(allOrders).slice(0, 4)]);
+        return {
+          id: `tn_pk_${idx}`,
+          subtest: 'TIU',
+          subcat: 'TIU · Perbandingan Kuantitatif (3 Data)',
+          stem: `Diketahui tiga kuantitas: P = ${base} × 12, Q = ${base} × 10 + 15, dan R = ${base} × 11 + 4. Urutan hubungan ketiga kuantitas tersebut dari yang terkecil ke terbesar adalah…`,
+          options: chosen,
+          correctIdx: chosen.indexOf(correctOrder),
+          explanation: `Hitung masing-masing: P = ${P}, Q = ${Q}, dan R = ${R}. Jadi urutan dari terkecil ke terbesar adalah ${correctOrder}.`
+        };
+      } else if (variant === 3) {
+        // 3 DATA KUANTITATIF (P, Q, R) berbasis pecahan/persentase
+        const P = 0.375; // 3/8 = 37.5%
+        const Q = 0.40;  // 2/5 = 40%
+        const R = 0.35;  // 7/20 = 35%
+        const opts = [
+          `R < P < Q`,
+          `P < R < Q`,
+          `R < Q < P`,
+          `Q < P < R`,
+          `P = R < Q`
+        ];
+        return {
+          id: `tn_pk_${idx}`,
+          subtest: 'TIU',
+          subcat: 'TIU · Perbandingan Kuantitatif (3 Data)',
+          stem: `Diketahui tiga data kuantitatif: P = 3/8, Q = 40%, dan R = 0,35. Pernyataan hubungan yang paling tepat untuk P, Q, dan R adalah…`,
+          options: opts,
+          correctIdx: 0,
+          explanation: `Konversi ke desimal: P = 3/8 = 0,375; Q = 40% = 0,400; R = 0,350. Maka R (0,350) < P (0,375) < Q (0,400).`
+        };
+      } else {
+        // 2 data kontekstual mini (kecepatan vs waktu)
+        const jarak = pick([120, 150, 180]);
+        const vA = pick([60, 75]);
+        const tA = jarak / vA; // jam
+        const tB = tA + 0.5;
+        const opts = [`P > Q`, `P < Q`, `P = Q`, `P = 2Q`, `Hubungan P dan Q tidak dapat ditentukan`];
+        return {
+          id: `tn_pk_${idx}`,
+          subtest: 'TIU',
+          subcat: 'TIU · Perbandingan Kuantitatif',
+          stem: `P adalah waktu tempuh (dalam jam) mobil yang melaju ${vA} km/jam sejauh ${jarak} km, sedangkan Q = ${tB.toString().replace('.', ',')} jam. Hubungan yang tepat antara P dan Q adalah…`,
+          options: opts,
+          correctIdx: 1,
+          explanation: `P = ${jarak} / ${vA} = ${tA} jam, sedangkan Q = ${tB} jam. Karena ${tA} < ${tB}, maka P < Q.`
+        };
       }
     }
 
-    // Procedural SVG Figural Generator (Serial, Analogi, Matriks 9 Kotak — FR 2026)
-    function makeSvgShape(shape, rotDeg, count, filled, innerDot) {
+    // Procedural SVG Figural Generator (Serial, Analogi, Penalaran Matriks 3×3 — KepmenPANRB 674/2026)
+    function makeSvgShape(shape, rotDeg, count, filled, innerDot, outerRing) {
       const fillCol = filled ? 'var(--on-surface)' : 'none';
       const strokeCol = 'var(--on-surface)';
       let shapeEl = '';
@@ -3071,16 +3331,18 @@
       } else {
         shapeEl = `<circle cx="40" cy="40" r="22" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.5"/>`;
       }
+      const ringEl = outerRing ? `<rect x="6" y="6" width="68" height="60" rx="6" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4 3"/>` : '';
       let dots = '';
-      for (let i = 0; i < count; i++) {
+      const safeCount = Math.max(0, Math.min(5, count || 0));
+      for (let i = 0; i < safeCount; i++) {
         const dx = 14 + i * 11;
         dots += `<circle cx="${dx}" cy="73" r="3" fill="var(--primary)"/>`;
       }
       const centerMark = innerDot ? `<circle cx="40" cy="42" r="4.5" fill="${filled ? 'var(--background)' : 'var(--error)'}"/>` : '';
-      return `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><g transform="rotate(${rotDeg} 40 40)">${shapeEl}${centerMark}</g>${dots}</svg>`;
+      return `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">${ringEl}<g transform="rotate(${rotDeg || 0} 40 40)">${shapeEl}${centerMark}</g>${dots}</svg>`;
     }
 
-    // Render figural sesuai tipe FR 2026: serial, analogi, matriks 9 kotak.
+    // Render figural sesuai KepmenPANRB 674/2026: serial, analogi, penalaran matriks 3×3.
     function renderFiguralStage(q) {
       if (!q.figuralFrames || q.figuralFrames.length === 0) return '';
       const qMark = `<div class="figural-box figural-qmark">?</div>`;
@@ -3112,30 +3374,31 @@
         </div>`;
     }
 
-    function genTiuFigural(idx) {
-      const mode = idx % 3;
+    function genTiuFigural(idx, forceMode) {
+      const mode = (typeof forceMode === 'number') ? forceMode : (idx % 3);
       if (mode === 0) {
-        // Figural Serial: rotasi 45/90 derajat + jumlah titik bertambah + isian selang-seling
+        // Figural Serial HOTS: rotasi bertahap + jumlah titik + isian selang-seling + innerDot/outerRing
         const baseShape = pick(['arrow', 'tri', 'pent']);
         const stepRot = pick([45, 90]);
         const startRot = pick([0, 45, 90]);
         const startFilled = Math.random() > 0.5;
+        const useDotCycle = (idx % 2 === 1);
         const frames = [0, 1, 2, 3].map(i => ({
           shape: baseShape,
           rot: (startRot + i * stepRot) % 360,
           count: i + 1,
           filled: i % 2 === 0 ? startFilled : !startFilled,
-          dot: false
+          dot: useDotCycle ? (i % 2 === 1) : false,
+          ring: false
         }));
         const ans = {
           shape: baseShape,
           rot: (startRot + 4 * stepRot) % 360,
           count: 5,
           filled: startFilled,
-          dot: false
+          dot: useDotCycle ? false : false,
+          ring: false
         };
-        // Pengganggu sengaja dibuat hampir identik: beda rotasi satu langkah,
-        // isian, jumlah titik, atau kombinasi keduanya.
         const distractors = [
           { ...ans, rot: (ans.rot + stepRot) % 360 },
           { ...ans, filled: !ans.filled },
@@ -3150,29 +3413,30 @@
           subcat: 'TIU · Figural Serial',
           figuralType: 'serial',
           stem: `Perhatikan perubahan pola pada empat gambar berurutan berikut. Gambar yang paling tepat untuk melanjutkan pola kelima adalah…`,
-          figuralFrames: frames.map(f => makeSvgShape(f.shape, f.rot, f.count, f.filled, f.dot)),
-          optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot)),
+          figuralFrames: frames.map(f => makeSvgShape(f.shape, f.rot, f.count, f.filled, f.dot, f.ring)),
+          optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot, o.ring)),
           options: ['Gambar A', 'Gambar B', 'Gambar C', 'Gambar D', 'Gambar E'],
           correctIdx,
-          explanation: `Figur utama berotasi searah jarum jam sebesar ${stepRot}° di setiap langkah, warna isian bergantian penuh/kosong, dan jumlah titik biru bertambah +1 menjadi 5.`
+          explanation: `Figur utama berotasi searah jarum jam sebesar ${stepRot}° di setiap langkah, warna isian bergantian penuh/kosong, dan jumlah titik biru bertambah +1 hingga menjadi 5.`
         };
       } else if (mode === 1) {
-        // Figural Analogi: A → B : C → ? (transformasi rotasi + ganti isian)
+        // Figural Analogi HOTS: A → B : C → ? (transformasi rotasi + isian + titik/bingkai)
         const shapes = ['arrow', 'tri', 'pent', 'square', 'circle'];
         const shapeA = pick(shapes);
         const shapeC = pick(shapes.filter(s => s !== shapeA));
-        const rotStep = pick([45, 90]);
+        const rotStep = pick([45, 90, 180]);
         const startRot = pick([0, 45, 90]);
         const count = randInt(1, 3);
-        const a = { shape: shapeA, rot: startRot, count, filled: true, dot: false };
-        const b = { ...a, rot: (a.rot + rotStep) % 360, filled: !a.filled };
+        const addRing = (idx % 2 === 0);
+        const a = { shape: shapeA, rot: startRot, count, filled: true, dot: false, ring: false };
+        const b = { ...a, rot: (a.rot + rotStep) % 360, filled: !a.filled, count: count + 1, ring: addRing };
         const c = { ...a, shape: shapeC };
-        const ans = { ...c, rot: (c.rot + rotStep) % 360, filled: !c.filled };
+        const ans = { ...c, rot: (c.rot + rotStep) % 360, filled: !c.filled, count: count + 1, ring: addRing };
         const distractors = [
-          { ...ans, rot: (ans.rot + rotStep) % 360 },
+          { ...ans, rot: (ans.rot + 90) % 360 },
           { ...ans, filled: !ans.filled },
-          { ...ans, count: c.count + 1 },
-          { ...ans, rot: c.rot }
+          { ...ans, count: c.count },
+          { ...ans, ring: !addRing }
         ];
         const all = shuffleArray([ans, ...distractors]);
         const correctIdx = all.indexOf(ans);
@@ -3181,42 +3445,110 @@
           subtest: 'TIU',
           subcat: 'TIU · Figural Analogi',
           figuralType: 'analogi',
-          stem: `Perhatikan hubungan perubahan antara pasangan gambar A→B. Jika pola yang sama diterapkan pada gambar C, gambar pengganti yang paling tepat adalah…`,
-          figuralFrames: [a, b, c].map(f => makeSvgShape(f.shape, f.rot, f.count, f.filled, f.dot)),
-          optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot)),
+          stem: `Perhatikan hubungan perubahan antara pasangan gambar A→B. Jika pola transformasi yang sama diterapkan pada gambar C, gambar pengganti yang paling tepat adalah…`,
+          figuralFrames: [a, b, c].map(f => makeSvgShape(f.shape, f.rot, f.count, f.filled, f.dot, f.ring)),
+          optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot, o.ring)),
           options: ['Gambar A', 'Gambar B', 'Gambar C', 'Gambar D', 'Gambar E'],
           correctIdx,
-          explanation: `Pola A→B: figur berputar ${rotStep}° searah jarum jam dan isian berubah penuh↔kosong. Penerapan pola yang sama pada C menghasilkan kunci jawaban.`
+          explanation: `Pola A→B: figur berputar ${rotStep}° searah jarum jam, isian berubah penuh↔kosong, titik biru bertambah +1${addRing ? ', dan muncul bingkai putus-putus' : ''}. Pola yang sama diterapkan pada C.`
         };
       } else {
-        // Figural Matriks 9 Kotak: baris = rotasi bertingkat, kolom = jumlah titik, isian bergantian
-        const shape = pick(['arrow', 'tri', 'pent', 'square', 'circle']);
-        const cells = [];
-        for (let r = 0; r < 3; r++) {
-          for (let col = 0; col < 3; col++) {
-            cells.push({ rot: r * 90, count: col + 1, filled: (r + col) % 2 === 0 });
+        // Figural Penalaran Matriks 3×3 HOTS (KepmenPANRB 674/2026 — 3 variasi aturan!)
+        const subRule = idx % 3;
+        let cells = [];
+        let ansObj = null;
+        let distractors = [];
+        let expl = '';
+
+        if (subRule === 0) {
+          // Rule 0: Latin-square 3 bentuk unik tiap baris/kolom + rotasi +90° per baris + titik = kolom+1
+          const rowShapes = shuffleArray(['arrow', 'tri', 'pent']);
+          for (let r = 0; r < 3; r++) {
+            for (let col = 0; col < 3; col++) {
+              cells.push({
+                shape: rowShapes[(r + col) % 3],
+                rot: r * 90,
+                count: col + 1,
+                filled: (r + col) % 2 === 0,
+                dot: false,
+                ring: false
+              });
+            }
           }
+          ansObj = cells[8];
+          distractors = [
+            { ...ansObj, shape: rowShapes[0] },
+            { ...ansObj, rot: (ansObj.rot + 90) % 360 },
+            { ...ansObj, count: 2 },
+            { ...ansObj, filled: !ansObj.filled }
+          ];
+          expl = `Aturan matriks 3×3: setiap baris dan kolom memuat ketiga bentuk tepat satu kali (persegi Latin), setiap baris bertambah rotasi +90° (baris 3 = 180°), kolom menambah +1 titik biru (kolom 3 = 3 titik), dan isian bergantian penuh/kosong.`;
+        } else if (subRule === 1) {
+          // Rule 1: Penjumlahan titik (Kolom 1 + Kolom 2 = Kolom 3) + bentuk per baris + rotasi per kolom
+          const rowShapes = ['arrow', 'tri', 'square'];
+          const dotGrid = [
+            [1, 2, 3],
+            [2, 2, 4],
+            [1, 3, 4]
+          ];
+          for (let r = 0; r < 3; r++) {
+            for (let col = 0; col < 3; col++) {
+              cells.push({
+                shape: rowShapes[r],
+                rot: col * 90,
+                count: dotGrid[r][col],
+                filled: col === 2,
+                dot: r === 2,
+                ring: false
+              });
+            }
+          }
+          ansObj = cells[8];
+          distractors = [
+            { ...ansObj, count: 3 },
+            { ...ansObj, rot: 90 },
+            { ...ansObj, filled: false },
+            { ...ansObj, dot: false }
+          ];
+          expl = `Aturan matriks 3×3: jumlah titik kolom ke-3 merupakan penjumlahan kolom ke-1 + kolom ke-2 (1 + 3 = 4 titik), setiap kolom berotasi +90° (kolom 3 = 180°), kolom ke-3 selalu terisi penuh, dan baris ke-3 memiliki titik pusat.`;
+        } else {
+          // Rule 2: Rotasi bertingkat per baris + isian bergantian + bingkai putus-putus pada kolom 3
+          const shape = pick(['arrow', 'tri', 'pent']);
+          for (let r = 0; r < 3; r++) {
+            for (let col = 0; col < 3; col++) {
+              cells.push({
+                shape,
+                rot: (r * 90 + col * 45) % 360,
+                count: r + 1,
+                filled: (r + col) % 2 === 0,
+                dot: col === 1,
+                ring: col === 2
+              });
+            }
+          }
+          ansObj = cells[8];
+          distractors = [
+            { ...ansObj, rot: (ansObj.rot + 45) % 360 },
+            { ...ansObj, ring: false },
+            { ...ansObj, filled: !ansObj.filled },
+            { ...ansObj, count: 2 }
+          ];
+          expl = `Aturan matriks 3×3: rotasi bertambah +90° tiap turun baris dan +45° tiap geser kanan (baris 3 kolom 3 = 270°), jumlah titik mengikuti nomor baris (3 titik), isian bergantian, dan kolom ke-3 selalu berbingkai putus-putus.`;
         }
-        const ans = makeSvgShape(shape, 180, 3, true, false);
-        const distractors = [
-          makeSvgShape(shape, 90, 3, true, false),
-          makeSvgShape(shape, 180, 2, true, false),
-          makeSvgShape(shape, 180, 3, false, false),
-          makeSvgShape(shape, 270, 2, false, false)
-        ];
-        const all = shuffleArray([ans, ...distractors]);
-        const correctIdx = all.indexOf(ans);
+
+        const all = shuffleArray([ansObj, ...distractors]);
+        const correctIdx = all.indexOf(ansObj);
         return {
           id: `tf_mat_${idx}`,
           subtest: 'TIU',
-          subcat: 'TIU · Figural Matriks',
+          subcat: 'TIU · Figural Penalaran Matriks',
           figuralType: 'matrix',
-          stem: `Perhatikan pola pada matriks 3×3 berikut. Jika pola tiap baris dan kolom dipertahankan, gambar pada kotak kosong yang paling tepat adalah…`,
-          figuralFrames: cells.slice(0, 8).map(c => makeSvgShape(shape, c.rot, c.count, c.filled, false)),
-          optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot)),
+          stem: `Perhatikan hubungan pola pada matriks 3×3 berikut dari perspektif baris dan kolom. Gambar yang paling tepat untuk mengisi kotak kosong (?) adalah…`,
+          figuralFrames: cells.slice(0, 8).map(c => makeSvgShape(c.shape, c.rot, c.count, c.filled, c.dot, c.ring)),
+          optionsSvg: all.map(o => makeSvgShape(o.shape, o.rot, o.count, o.filled, o.dot, o.ring)),
           options: ['Gambar A', 'Gambar B', 'Gambar C', 'Gambar D', 'Gambar E'],
           correctIdx,
-          explanation: `Pola matriks: setiap baris berikutnya berputar +90°, setiap kolom menambah 1 titik biru, dan isian bergantian penuh/kosong. Kotak kanan bawah mengikuti rotasi 180° dengan 3 titik.`
+          explanation: expl
         };
       }
     }
@@ -3276,16 +3608,32 @@
         };
       });
 
-      // 2. TIU: 35 soal (11 Verbal + 16 Numerik Prosedural + 8 Figural SVG Prosedural = 35)
-      const tiuPool = [...ONLINE_BANK.tiu, ...TIU_VERBAL_POOL];
-      const verbalRaw = pickFreshSubset(tiuPool, 11, appState.seenVerbalIds, ONLINE_BANK.tiu.length);
+      // 2. TIU: 35 soal sesuai KepmenPANRB 674/2026
+      //    12 Verbal (4 Silogisme + 4 Penalaran Induktif + 4 Analitis)
+      //  + 15 Numerik (3 Berhitung + 4 Deret + 4 Perbandingan Kuantitatif 2-3 Data + 4 Soal Cerita)
+      //  +  8 Figural (3 Penalaran Matriks 3×3 + 3 Serial + 2 Analogi) = 35 soal
+      const allVerbalPool = [...TIU_VERBAL_POOL, ...ONLINE_BANK.tiuVerbal];
+      const silPool = allVerbalPool.filter(q => /silogisme/i.test(q[1]));
+      const indPool = allVerbalPool.filter(q => /induktif/i.test(q[1]));
+      const anaPool = allVerbalPool.filter(q => /analit/i.test(q[1]));
+
+      const verbalRaw = [
+        ...pickFreshSubset(silPool, 4, appState.seenVerbalIds, 0),
+        ...pickFreshSubset(indPool, 4, appState.seenVerbalIds, 0),
+        ...pickFreshSubset(anaPool, 4, appState.seenVerbalIds, 0)
+      ];
+      if (verbalRaw.length < 12) {
+        const pickedIds = new Set(verbalRaw.map(q => q[0]));
+        const extra = allVerbalPool.filter(q => !pickedIds.has(q[0]));
+        verbalRaw.push(...shuffleArray(extra).slice(0, 12 - verbalRaw.length));
+      }
       verbalRaw.forEach(q => {
         if (!appState.seenVerbalIds.includes(q[0])) appState.seenVerbalIds.push(q[0]);
       });
-      if (appState.seenVerbalIds.length >= tiuPool.length - 3) {
-        appState.seenVerbalIds = verbalRaw.slice(-4).map(q => q[0]);
+      if (appState.seenVerbalIds.length >= allVerbalPool.length - 4) {
+        appState.seenVerbalIds = verbalRaw.slice(-6).map(q => q[0]);
       }
-      const tiuVerbal = verbalRaw.map(q => {
+      const tiuVerbal = shuffleArray(verbalRaw).map(q => {
         const pairs = q[3].map((txt, idx) => ({ txt, isCorrect: idx === q[4] }));
         const shuffled = shuffleArray(pairs);
         return {
@@ -3301,12 +3649,20 @@
 
       const tiuNumerik = [];
       for (let i = 0; i < 4; i++) tiuNumerik.push(genTiuDeret(i + appState.examRound));
-      for (let i = 0; i < 4; i++) tiuNumerik.push(genTiuHitungCepat(i + appState.examRound));
+      for (let i = 0; i < 3; i++) tiuNumerik.push(genTiuHitungCepat(i + appState.examRound));
       for (let i = 0; i < 4; i++) tiuNumerik.push(genTiuSoalCerita(i + appState.examRound));
       for (let i = 0; i < 4; i++) tiuNumerik.push(genTiuPerbandinganKuantitatif(i + appState.examRound));
 
-      const tiuFigural = [];
-      for (let i = 0; i < 8; i++) tiuFigural.push(genTiuFigural(i + appState.examRound));
+      const tiuFigural = [
+        genTiuFigural(appState.examRound + 0, 2),
+        genTiuFigural(appState.examRound + 1, 2),
+        genTiuFigural(appState.examRound + 2, 2),
+        genTiuFigural(appState.examRound + 0, 0),
+        genTiuFigural(appState.examRound + 1, 0),
+        genTiuFigural(appState.examRound + 2, 0),
+        genTiuFigural(appState.examRound + 0, 1),
+        genTiuFigural(appState.examRound + 1, 1)
+      ];
 
       const tiuQuestions = [...tiuVerbal, ...shuffleArray([...tiuNumerik, ...tiuFigural])];
 
@@ -3334,14 +3690,16 @@
       });
 
       const allQuestions = [...twkQuestions, ...tiuQuestions, ...tkpQuestions];
+      const selectedFObj = FORMASI_CONFIG.find(f => f.id === appState.selectedFormasi) || FORMASI_CONFIG[0];
+      const examDurationSec = (selectedFObj.durationMin || 100) * 60;
       return {
         paketCode,
-        formasiId: appState.selectedFormasi,
+        formasiId: selectedFObj.id,
         questions: allQuestions,
         answers: new Array(110).fill(null),
         skipped: new Array(110).fill(false),
         currentIdx: 0,
-        remainingSec: 100 * 60,
+        remainingSec: examDurationSec,
         durationUsed: 0,
         violations: 0,
         away: false,
@@ -3399,6 +3757,9 @@
     function renderLanding() {
       const container = document.getElementById('formasi-list');
       if (!container) return;
+      if (!FORMASI_CONFIG.some(f => f.id === appState.selectedFormasi)) {
+        appState.selectedFormasi = 'umum';
+      }
       container.innerHTML = FORMASI_CONFIG.map(f => {
         const selected = appState.selectedFormasi === f.id;
         return `
@@ -3411,6 +3772,19 @@
           </label>
         `;
       }).join('');
+
+      const curF = FORMASI_CONFIG.find(f => f.id === appState.selectedFormasi) || FORMASI_CONFIG[0];
+      const durValEl = document.getElementById('kpi-duration-val');
+      const durCapEl = document.getElementById('kpi-duration-cap');
+      if (durValEl) {
+        const mins = curF.durationMin || 100;
+        durValEl.innerHTML = `${mins} <span style="font-size:1rem">mnt</span>`;
+      }
+      if (durCapEl) {
+        durCapEl.textContent = (curF.durationMin === 130)
+          ? 'Durasi khusus Disabilitas Sensorik Netra (70,9 detik/soal)'
+          : 'Rata-rata 54,5 detik/soal (130 mnt Disabilitas Netra)';
+      }
 
       const resumeBtn = document.getElementById('btn-resume-exam');
       const resumeNotice = document.getElementById('landing-resume-notice');
@@ -3854,6 +4228,9 @@
         passTiu = tiu >= fObj.tiuMin;
         passTkp = tkp >= fObj.tkpMin;
         passed = passTwk && passTiu && passTkp;
+      } else if (fObj.mode === 'peringkat_terendah') {
+        passTwk = true; passTiu = true; passTkp = true; passTotal = true;
+        passed = total > 0;
       } else {
         passTiu = tiu >= fObj.tiuMin;
         passTotal = total >= fObj.totalMin;
@@ -3890,13 +4267,17 @@
       if (totalVal) totalVal.textContent = res.total;
       if (verdictBadge) {
         verdictBadge.className = `tag ${res.passed ? 'tag--positive' : 'tag--error'}`;
-        verdictBadge.textContent = res.passed ? 'MEMENUHI AMBANG BATAS (LULUS PG)' : 'BELUM MEMENUHI AMBANG BATAS';
+        verdictBadge.textContent = (res.fObj.mode === 'peringkat_terendah')
+          ? 'TERCATAT — ACUAN NILAI TERENDAH KATEGORI'
+          : (res.passed ? 'MEMENUHI AMBANG BATAS (LULUS PG)' : 'BELUM MEMENUHI AMBANG BATAS');
       }
       if (verdictDetail) {
         if (res.fObj.mode === 'per_subtest') {
           verdictDetail.textContent = res.passed
             ? `Selamat! Seluruh subtes melampaui ambang batas Formasi ${res.fObj.nama} (TWK ≥ ${res.fObj.twkMin}, TIU ≥ ${res.fObj.tiuMin}, TKP ≥ ${res.fObj.tkpMin}).`
             : `Perhatian: Masih terdapat subtes di bawah ambang batas Formasi ${res.fObj.nama}. Tinjau pembahasan bertanda merah di bawah.`;
+        } else if (res.fObj.mode === 'peringkat_terendah') {
+          verdictDetail.textContent = `Sesuai Lampiran II KepmenPANRB No. 674/2026, ambang batas Olahragawan Berprestasi ditetapkan berdasarkan nilai terendah pelamar pada kategori tersebut.`;
         } else {
           verdictDetail.textContent = res.passed
             ? `Selamat! Nilai kumulatif (≥ ${res.fObj.totalMin}) dan nilai TIU (≥ ${res.fObj.tiuMin}) memenuhi ambang batas Formasi ${res.fObj.nama}.`
