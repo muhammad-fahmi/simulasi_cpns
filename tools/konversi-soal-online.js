@@ -4,7 +4,10 @@
  * yang kompatibel dengan format bank soal di index.html.
  *
  * Cara jalankan: node tools/konversi-soal-online.js
- * Output: bank-soal-online.json
+ * Output: bank-soal-lama.json
+ *
+ * ARSIP: soal dari repo ini memakai model lama dan tidak lagi dipakai aplikasi.
+ * bank-soal-online.json kini ditulis langsung sesuai KepmenPANRB 674/2026.
  */
 
 const { execFileSync } = require('node:child_process');
@@ -585,7 +588,7 @@ async function main() {
   }
 
   await import('node:fs/promises').then((fs) =>
-    fs.writeFile('bank-soal-online.json', JSON.stringify(bank, null, 2) + '\n', 'utf8')
+    fs.writeFile('bank-soal-lama.json', JSON.stringify(bank, null, 2) + '\n', 'utf8')
   );
   console.log('Selesai:', stats);
   console.log(

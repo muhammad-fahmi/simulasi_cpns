@@ -2961,15 +2961,15 @@
        `Kursi berhadapan pada 6 posisi: 1↔4, 2↔5, 3↔6. Aris=1, Budi=4, Citra=2. Agar Doni di antara Budi(4) dan Eka sementara kursi 2 terisi Citra, maka Doni=5, Eka=6, dan Fani=3. Jadi Doni(5) berhadapan dengan Citra(2).`],
 
       ['tv20', 'TIU · Verbal Analitis',
-       `Empat ruang ujian (Ruang 1 sampai 4) dipakai oleh tim pengawas W, X, Y, Z pada sesi pagi dan siang. Pada sesi pagi, W di Ruang 1 dan Y tidak bersebelahan dengan W. Pada sesi siang, setiap pengawas berpindah tepat satu ruang dari posisi paginya, dengan X tetap berada di sebelah Z. Jika pada sesi pagi X berada di Ruang 2, manakah posisi yang pasti benar pada sesi pagi?`,
+       `Empat tim pengawas (W, X, Y, Z) menempati Ruang 1 sampai 4 yang berjajar, satu tim per ruang. W berada di Ruang 1. Y tidak bersebelahan dengan W. Z bersebelahan dengan X dan juga dengan Y. Susunan tim dari Ruang 1 sampai Ruang 4 adalah…`,
        [
-         `Z di Ruang 3 dan Y di Ruang 4`,
-         `Y di Ruang 2 dan Z di Ruang 4`,
-         `Z di Ruang 4 dan Y di Ruang 3`,
-         `X di Ruang 3 dan Z di Ruang 4`,
-         `Y di Ruang 1 dan Z di Ruang 2`
+         `W, X, Z, Y`,
+         `W, Z, X, Y`,
+         `W, X, Y, Z`,
+         `W, Y, Z, X`,
+         `W, Z, Y, X`
        ], 0,
-       `Pagi: W=1, X=2. Y tidak bersebelahan dengan W(1) → Y ∈ {3,4}. Agar X dan Z bersebelahan di pagi & siang setelah geser 1 ruang, Z harus di Ruang 3 dan Y di Ruang 4.`],
+       `Z bersebelahan dengan X dan Y, sehingga Z berada di antara keduanya: X-Z-Y atau Y-Z-X pada Ruang 2 sampai 4. Karena Y tidak boleh bersebelahan dengan W di Ruang 1, susunannya W, X, Z, Y.`],
 
       ['tv21', 'TIU · Verbal Analitis',
        `Tujuh jadwal pelatihan (A, B, C, D, E, F, G) dilaksanakan Senin hingga Minggu (satu topik per hari). A dilaksanakan tiga hari sebelum D. C dilaksanakan tepat sehari setelah B. E dilaksanakan pada hari Selasa. F dilaksanakan lebih awal daripada B, sedangkan G dilaksanakan pada hari Minggu. Jika D dilaksanakan pada hari Sabtu, pada hari apakah B dilaksanakan?`,
@@ -3005,10 +3005,16 @@
     ];
 
     // =========================================================================
-    // 4b. BANK SOAL ONLINE (dari repo publik, dimuat saat aplikasi dibuka)
+    // 4b. BANK SOAL ONLINE (bank-soal-online.json, dimuat saat aplikasi dibuka)
     //     Format JSON mengikuti format TWK_POOL / TKP_POOL / TIU_VERBAL_POOL.
     // =========================================================================
-    const ONLINE_BANK_URL = 'https://raw.githubusercontent.com/muhammad-fahmi/simulasi_cpns/master/bank-soal-online.json';
+    // Berkas di sebelah index.html dicoba lebih dulu, lalu salinan di GitHub.
+    const ONLINE_BANK_URLS = [
+      'bank-soal-online.json',
+      'https://raw.githubusercontent.com/muhammad-fahmi/simulasi_cpns/master/bank-soal-online.json'
+    ];
+    // Bank dengan versi lain ditolak agar soal kisi-kisi lama tidak ikut termuat.
+    const ONLINE_BANK_VERSI = 'kepmenpanrb-674-2026';
     const ONLINE_BANK = { twk: [], tiu: [], tiuVerbal: [], tiuNumerik: [], tkp: [], loaded: false, available: false };
 
     function normalizeTwkSubcat(raw) {
@@ -3049,18 +3055,32 @@
       }
     }
 
-    async function loadOnlineBank() {
+    async function fetchOnlineBank(url) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
-        let res;
-        try {
-          res = await fetch(ONLINE_BANK_URL, { cache: 'no-store', signal: controller.signal });
-        } finally {
-          clearTimeout(timeoutId);
-        }
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        if (data.versi !== ONLINE_BANK_VERSI) throw new Error('Versi bank soal tidak sesuai');
+        return data;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    async function loadOnlineBank() {
+      try {
+        let data = null;
+        for (const url of ONLINE_BANK_URLS) {
+          try {
+            data = await fetchOnlineBank(url);
+            break;
+          } catch (err) {
+            // Coba sumber berikutnya.
+          }
+        }
+        if (!data) throw new Error('Bank soal online tidak tersedia');
 
         const validTwkTiu = (arr) => (Array.isArray(arr) ? arr : []).filter(
           q => Array.isArray(q) && q.length >= 6 && Array.isArray(q[3]) && q[3].length === 5 &&
@@ -3318,17 +3338,17 @@
         const v1 = pick([40, 45, 50, 55, 60]);
         const v2 = pick([50, 55, 60, 65, 70]);
         const jam = pick([2, 2.5, 3, 3.5]);
-        const jarak = Math.round((v1 + v2) * jam);
+        const jarak = (v1 + v2) * jam;
         const menit = Math.round(jam * 60);
         const { options, correctIdx } = makeNumericOptions(menit, 'menit', [-30, -20, -15, -10, 10, 15, 20, 30]);
         return {
           id: `tn_sc_${idx}`,
           subtest: 'TIU',
           subcat: 'TIU · Numerik Soal Cerita',
-          stem: `Dua kendaraan dinas berangkat bersamaan dari Kota A dan Kota B yang berjarak ${jarak} km dengan arah saling mendekat. Kecepatan kendaraan dari A adalah ${v1} km/jam dan dari B adalah ${v2} km/jam. Setelah berapa menit keduanya akan berpapasan?`,
+          stem: `Dua kendaraan dinas berangkat bersamaan dari Kota A dan Kota B yang berjarak ${jarak.toLocaleString('id-ID')} km dengan arah saling mendekat. Kecepatan kendaraan dari A adalah ${v1} km/jam dan dari B adalah ${v2} km/jam. Setelah berapa menit keduanya akan berpapasan?`,
           options,
           correctIdx,
-          explanation: `Waktu berpapasan = Jarak / (v₁ + v₂) = ${jarak} / (${v1} + ${v2}) = ${jarak} / ${v1 + v2} = ${jam} jam = ${menit} menit.`
+          explanation: `Waktu berpapasan = Jarak / (v₁ + v₂) = ${jarak.toLocaleString('id-ID')} / (${v1} + ${v2}) = ${jam.toLocaleString('id-ID')} jam = ${menit} menit.`
         };
       } else if (type === 1) {
         // Perbandingan berbalik nilai dengan proyek terhenti (HOTS CPNS!)
@@ -3371,9 +3391,9 @@
         const harga = pick([200, 250, 300, 400, 500]) * 1000;
         const d1 = pick([10, 20, 25]);
         const d2 = pick([10, 20]);
-        const akhir = harga * (1 - d1 / 100) * (1 - d2 / 100);
+        const akhir = Math.round(harga * (1 - d1 / 100) * (1 - d2 / 100));
         const set = new Set([akhir]);
-        const naive = harga * (1 - (d1 + d2) / 100);
+        const naive = Math.round(harga * (1 - (d1 + d2) / 100));
         if (naive !== akhir) set.add(naive);
         while (set.size < 5) {
           set.add(akhir + pick([-20000, -10000, 10000, 15000, 25000, -15000]));
@@ -3461,7 +3481,7 @@
         };
       } else if (variant === 2) {
         // 3 DATA KUANTITATIF (P, Q, R) — urutan & ketidaksamaan (KepmenPANRB 674/2026)
-        const base = randInt(4, 9);
+        const base = randInt(5, 9);   // base 4 membuat P = R
         const P = base * 12;          // mis. 72
         const Q = base * 10 + 15;     // bandingkan
         const R = base * 11 + 4;
@@ -3486,24 +3506,25 @@
         };
       } else if (variant === 3) {
         // 3 DATA KUANTITATIF (P, Q, R) berbasis pecahan/persentase
-        const P = 0.375; // 3/8 = 37.5%
-        const Q = 0.40;  // 2/5 = 40%
-        const R = 0.35;  // 7/20 = 35%
-        const opts = [
-          `R < P < Q`,
-          `P < R < Q`,
-          `R < Q < P`,
-          `Q < P < R`,
-          `P = R < Q`
-        ];
+        const [pecahan, P] = pick([['3/8', 37.5], ['5/8', 62.5], ['7/20', 35], ['9/20', 45], ['3/5', 60]]);
+        const Q = P + pick([-4, -3, 3, 4]);
+        const R = P + pick([-2, -1, 1, 2]);
+        const desimal = v => (v / 100).toLocaleString('id-ID', { maximumFractionDigits: 3 });
+        const persen = v => `${v.toLocaleString('id-ID')}%`;
+        const urut = [['P', P], ['Q', Q], ['R', R]].sort((a, b) => a[1] - b[1]);
+        const correctOrder = urut.map(x => x[0]).join(' < ');
+        const allOrders = [
+          `P < Q < R`, `P < R < Q`, `Q < P < R`, `Q < R < P`, `R < P < Q`, `R < Q < P`
+        ].filter(o => o !== correctOrder);
+        const chosen = shuffleArray([correctOrder, ...shuffleArray(allOrders).slice(0, 4)]);
         return {
           id: `tn_pk_${idx}`,
           subtest: 'TIU',
           subcat: 'TIU · Perbandingan Kuantitatif (3 Data)',
-          stem: `Diketahui tiga data kuantitatif: P = 3/8, Q = 40%, dan R = 0,35. Pernyataan hubungan yang paling tepat untuk P, Q, dan R adalah…`,
-          options: opts,
-          correctIdx: 0,
-          explanation: `Konversi ke desimal: P = 3/8 = 0,375; Q = 40% = 0,400; R = 0,350. Maka R (0,350) < P (0,375) < Q (0,400).`
+          stem: `Diketahui tiga data kuantitatif: P = ${pecahan}, Q = ${persen(Q)}, dan R = ${desimal(R)}. Pernyataan hubungan yang paling tepat untuk P, Q, dan R adalah…`,
+          options: chosen,
+          correctIdx: chosen.indexOf(correctOrder),
+          explanation: `Ubah ke persen: P = ${persen(P)}, Q = ${persen(Q)}, dan R = ${persen(R)}. Jadi ${correctOrder}.`
         };
       } else {
         // 2 data kontekstual mini (kecepatan vs waktu)
@@ -3630,7 +3651,8 @@
         };
       } else if (mode === 1) {
         // Figural Analogi HOTS: A → B : C → ? (transformasi rotasi + isian + titik/bingkai)
-        const shapes = ['arrow', 'tri', 'pent', 'square', 'circle'];
+        // Hanya bentuk yang rotasinya terlihat; persegi/lingkaran membuat dua opsi tampak sama.
+        const shapes = ['arrow', 'tri', 'pent'];
         const shapeA = pick(shapes);
         const shapeC = pick(shapes.filter(s => s !== shapeA));
         const rotStep = pick([45, 90, 180]);
@@ -3694,7 +3716,7 @@
           expl = `Aturan matriks 3×3: setiap baris dan kolom memuat ketiga bentuk tepat satu kali (persegi Latin), setiap baris bertambah rotasi +90° (baris 3 = 180°), kolom menambah +1 titik biru (kolom 3 = 3 titik), dan isian bergantian penuh/kosong.`;
         } else if (subRule === 1) {
           // Rule 1: Penjumlahan titik (Kolom 1 + Kolom 2 = Kolom 3) + bentuk per baris + rotasi per kolom
-          const rowShapes = ['arrow', 'tri', 'square'];
+          const rowShapes = ['arrow', 'tri', 'pent']; // bukan persegi: rotasi 90° dan 180° tampak sama
           const dotGrid = [
             [1, 2, 3],
             [2, 2, 4],
@@ -3787,29 +3809,53 @@
     let mobileNavOpen = false;
     let reviewVisibleCount = REVIEW_PAGE_SIZE;
 
-    function pickFreshSubset(pool, count, seenIds, onlineCount) {
-      // Bagian awal pool adalah soal online; utamakan yang belum pernah dipakai.
-      const n = onlineCount || 0;
-      const unseenOnline = pool.slice(0, n).filter(item => !seenIds.includes(item[0]));
-      const unseenOffline = pool.slice(n).filter(item => !seenIds.includes(item[0]));
-      const seen = pool.filter(item => seenIds.includes(item[0]));
-      const ordered = [...shuffleArray(unseenOnline), ...shuffleArray(unseenOffline), ...shuffleArray(seen)];
-      return ordered.slice(0, count);
+    // Komposisi per materi. KepmenPANRB 674/2026 hanya menetapkan total per subtes;
+    // pembagian rata antarmateri adalah pilihan aplikasi ini.
+    const TWK_ASPEK = ['Nasionalisme', 'Integritas', 'Bela Negara', 'Empat Konsensus Kebangsaan', 'Bahasa Indonesia'];
+    const TKP_ASPEK = ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi (TIK)', 'Profesionalisme', 'Anti-Radikalisme'];
+    const VERBAL_ASPEK = ['TIU · Verbal Silogisme', 'TIU · Verbal Penalaran Induktif', 'TIU · Verbal Analitis'];
+
+    // Bagi total secara rata; sisa bagi digilir antarmateri di setiap paket.
+    function bagiKuota(aspekList, total, round) {
+      const n = aspekList.length;
+      const sisa = total % n;
+      return aspekList.map((aspek, i) => ({
+        aspek,
+        jumlah: Math.floor(total / n) + ((i + round * sisa) % n < sisa ? 1 : 0)
+      }));
+    }
+
+    // Ambil soal sesuai kuota tiap materi: bank online yang belum dipakai, lalu soal
+    // bawaan yang belum dipakai, lalu soal yang paling lama tidak muncul.
+    // seenIds berurutan dari yang paling lama ke yang paling baru dipakai.
+    function pickByAspek(onlinePool, builtinPool, kuota, seenIds) {
+      const hasil = [];
+      kuota.forEach(({ aspek, jumlah }) => {
+        const online = onlinePool.filter(q => q[1] === aspek);
+        const builtin = builtinPool.filter(q => q[1] === aspek);
+        const semua = [...online, ...builtin];
+        const belum = q => !seenIds.includes(q[0]);
+        const baru = [...shuffleArray(online.filter(belum)), ...shuffleArray(builtin.filter(belum))];
+        const lama = semua.filter(q => !belum(q)).sort((a, b) => seenIds.indexOf(a[0]) - seenIds.indexOf(b[0]));
+        const terpilih = [...baru, ...lama].slice(0, jumlah);
+        terpilih.forEach(q => {
+          const posisi = seenIds.indexOf(q[0]);
+          if (posisi !== -1) seenIds.splice(posisi, 1);
+          seenIds.push(q[0]);
+        });
+        hasil.push(...terpilih);
+      });
+      return shuffleArray(hasil);
     }
 
     function generateNewExamPacket() {
       appState.examRound += 1;
       const paketCode = `PKT-2026-${String(appState.examRound).padStart(2, '0')}`;
 
-      // 1. TWK: 30 soal (online diprioritaskan, bawaan sebagai pelengkap)
-      const twkPool = [...ONLINE_BANK.twk, ...TWK_POOL];
-      const twkRaw = pickFreshSubset(twkPool, 30, appState.seenTwkIds, ONLINE_BANK.twk.length);
-      twkRaw.forEach(q => {
-        if (!appState.seenTwkIds.includes(q[0])) appState.seenTwkIds.push(q[0]);
-      });
-      if (appState.seenTwkIds.length >= twkPool.length - 5) {
-        appState.seenTwkIds = twkRaw.slice(-10).map(q => q[0]);
-      }
+      // 1. TWK: 30 soal, merata pada 5 materi
+      const twkRaw = pickByAspek(
+        ONLINE_BANK.twk, TWK_POOL, bagiKuota(TWK_ASPEK, 30, appState.examRound), appState.seenTwkIds
+      );
       const twkQuestions = twkRaw.map(q => {
         const pairs = q[3].map((txt, idx) => ({ txt, isCorrect: idx === q[4] }));
         const shuffled = shuffleArray(pairs);
@@ -3828,28 +3874,10 @@
       //    12 Verbal (4 Silogisme + 4 Penalaran Induktif + 4 Analitis)
       //  + 15 Numerik (3 Berhitung + 4 Deret + 4 Perbandingan Kuantitatif 2-3 Data + 4 Soal Cerita)
       //  +  8 Figural (3 Penalaran Matriks 3×3 + 3 Serial + 2 Analogi) = 35 soal
-      const allVerbalPool = [...TIU_VERBAL_POOL, ...ONLINE_BANK.tiuVerbal];
-      const silPool = allVerbalPool.filter(q => /silogisme/i.test(q[1]));
-      const indPool = allVerbalPool.filter(q => /induktif/i.test(q[1]));
-      const anaPool = allVerbalPool.filter(q => /analit/i.test(q[1]));
-
-      const verbalRaw = [
-        ...pickFreshSubset(silPool, 4, appState.seenVerbalIds, 0),
-        ...pickFreshSubset(indPool, 4, appState.seenVerbalIds, 0),
-        ...pickFreshSubset(anaPool, 4, appState.seenVerbalIds, 0)
-      ];
-      if (verbalRaw.length < 12) {
-        const pickedIds = new Set(verbalRaw.map(q => q[0]));
-        const extra = allVerbalPool.filter(q => !pickedIds.has(q[0]));
-        verbalRaw.push(...shuffleArray(extra).slice(0, 12 - verbalRaw.length));
-      }
-      verbalRaw.forEach(q => {
-        if (!appState.seenVerbalIds.includes(q[0])) appState.seenVerbalIds.push(q[0]);
-      });
-      if (appState.seenVerbalIds.length >= allVerbalPool.length - 4) {
-        appState.seenVerbalIds = verbalRaw.slice(-6).map(q => q[0]);
-      }
-      const tiuVerbal = shuffleArray(verbalRaw).map(q => {
+      const verbalRaw = pickByAspek(
+        ONLINE_BANK.tiuVerbal, TIU_VERBAL_POOL, bagiKuota(VERBAL_ASPEK, 12, appState.examRound), appState.seenVerbalIds
+      );
+      const tiuVerbal = verbalRaw.map(q => {
         const pairs = q[3].map((txt, idx) => ({ txt, isCorrect: idx === q[4] }));
         const shuffled = shuffleArray(pairs);
         return {
@@ -3882,15 +3910,10 @@
 
       const tiuQuestions = [...tiuVerbal, ...shuffleArray([...tiuNumerik, ...tiuFigural])];
 
-      // 3. TKP: 45 soal
-      const tkpPool = [...ONLINE_BANK.tkp, ...TKP_POOL];
-      const tkpRaw = pickFreshSubset(tkpPool, 45, appState.seenTkpIds, ONLINE_BANK.tkp.length);
-      tkpRaw.forEach(q => {
-        if (!appState.seenTkpIds.includes(q[0])) appState.seenTkpIds.push(q[0]);
-      });
-      if (appState.seenTkpIds.length >= tkpPool.length - 5) {
-        appState.seenTkpIds = tkpRaw.slice(-12).map(q => q[0]);
-      }
+      // 3. TKP: 45 soal, merata pada 6 materi
+      const tkpRaw = pickByAspek(
+        ONLINE_BANK.tkp, TKP_POOL, bagiKuota(TKP_ASPEK, 45, appState.examRound), appState.seenTkpIds
+      );
       const tkpQuestions = tkpRaw.map(q => {
         const shuffled = shuffleArray(q[3]);
         return {

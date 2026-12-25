@@ -4,5 +4,6 @@
 - Gunakan branch `master` sebagai branch utama; jangan membuat branch baru kecuali diminta.
 - Sebelum commit, periksa `git status` dan `git diff` agar hanya perubahan yang dimaksud yang ikut tercommit.
 - Jangan commit file yang berisi rahasia/kredensial atau file build yang tidak diperlukan.
-- Bank soal online (`bank-soal-online.json`) berasal dari repo publik `ainunnajib/lolos-cpns`. Regenerate dengan: `node --allow-child-process --allow-fs-write=. tools/konversi-soal-online.js`.
-- Kualitas opsi jawaban diatur di `tools/konversi-soal-online.js`: `sharpenOptions` untuk near-miss otomatis dan `CURATED_OPTIONS` untuk kurasi manual.
+- Bank soal online (`bank-soal-online.json`) ditulis langsung sesuai kisi-kisi KepmenPANRB 674/2026. Nilai `versi` harus sama dengan `ONLINE_BANK_VERSI` di `index.html`; bank dengan versi lain ditolak aplikasi.
+- Setelah mengubah bank soal, jalankan `node tools/cek-bank-soal.js`.
+- `tools/konversi-soal-online.js` adalah arsip pengonversi soal model lama dari repo `ainunnajib/lolos-cpns`. Hasilnya (`bank-soal-lama.json`) tidak dipakai aplikasi.
