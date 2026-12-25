@@ -114,7 +114,7 @@
       --on-primary-container: #ffe4e5;
       --secondary: #a8a8a8;
       --tertiary: #42be65;
-      --positive: #1a8a40;
+      --positive: #188038;
       --positive-container: #072b14;
       --on-positive-container: #defbe6;
       --warning: #f1c21b;
@@ -193,13 +193,6 @@
       gap: var(--space-sm);
     }
     .unit-sm { font-size: 1rem; }
-    .kisi-list {
-      margin: 0;
-      padding-left: 1.25rem;
-      font-size: 0.875rem;
-      display: grid;
-      gap: 6px;
-    }
 
     .app-shell {
       max-width: 1200px;
@@ -409,20 +402,6 @@
       gap: var(--space-lg);
       align-items: start;
     }
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-      gap: var(--space-md);
-      margin-bottom: var(--space-lg);
-    }
-    .kpi-tile {
-      background: var(--surface-container);
-      padding: var(--space-md);
-      border-bottom: 2px solid var(--outline-variant);
-    }
-    .kpi-tile--primary {
-      border-bottom: var(--indicator);
-    }
     .kpi-value {
       font-family: var(--font-label);
       font-weight: 300;
@@ -516,11 +495,6 @@
     .formasi-khusus-group summary::-webkit-details-marker { display: none; }
     .formasi-khusus-group[open] summary {
       border-bottom: var(--rule);
-    }
-    .formasi-khusus-chevron {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
     }
     .formasi-khusus-body {
       padding: var(--space-sm);
@@ -849,11 +823,6 @@
       display: grid;
       gap: var(--space-md);
     }
-    .nav-mobile-toggle {
-      display: none;
-      width: 100%;
-      justify-content: space-between;
-    }
     .nav-legend {
       display: flex;
       flex-wrap: wrap;
@@ -953,15 +922,6 @@
       align-items: flex-start;
       gap: var(--space-lg);
     }
-    .result-score-block {
-      display: grid;
-      gap: var(--space-xs);
-    }
-    .result-verdict-col {
-      display: grid;
-      gap: var(--space-sm);
-      justify-items: start;
-    }
     .result-total-score {
       font-family: var(--font-label);
       font-weight: 300;
@@ -973,13 +933,6 @@
       font-size: 1.125rem;
       color: var(--on-surface-variant);
     }
-    .result-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-      gap: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: var(--rule);
-    }
     .result-actions-bar {
       display: flex;
       flex-wrap: wrap;
@@ -988,25 +941,6 @@
       border-top: var(--rule);
     }
 
-    .subtest-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-      gap: var(--space-lg);
-    }
-    .subtest-card {
-      background: var(--surface-container);
-      padding: var(--space-lg);
-      display: grid;
-      gap: var(--space-md);
-      border-top: 2px solid var(--outline-variant);
-    }
-    .subtest-card.is-pass { border-top-color: var(--positive); }
-    .subtest-card.is-fail { border-top-color: var(--error); }
-    .subtest-score-row {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-sm);
-    }
     .progress-track {
       height: 8px;
       background: var(--surface-container-high);
@@ -1165,20 +1099,18 @@
     .panel-card,
     .question-card,
     .layer--spacious,
-    .kpi-tile,
-    .subtest-card,
     .result-hero-card {
       background: var(--background);
       border: 1px solid var(--outline-variant);
       border-radius: var(--rounded-lg);
       box-shadow: var(--shadow-1);
     }
-    [data-theme="dark"] :is(.panel-card, .question-card, .layer--spacious, .kpi-tile, .subtest-card, .result-hero-card) {
+    [data-theme="dark"] :is(.panel-card, .question-card, .layer--spacious, .result-hero-card) {
       background: var(--surface-container-low);
     }
     .panel-card { padding: var(--space-lg); }
-    .result-hero-card.is-pass, .subtest-card.is-pass { border-color: var(--positive); }
-    .result-hero-card.is-fail, .subtest-card.is-fail { border-color: var(--error); }
+    .result-hero-card.is-pass { border-color: var(--positive); }
+    .result-hero-card.is-fail { border-color: var(--error); }
     .layer, .notice-bar, .formasi-option, .formasi-khusus-group, .switch-row, .figural-stage,
     .confirm-finish-panel, .toast-banner, .timer-box { border-radius: 0.875rem; }
     .formasi-khusus-group { overflow: hidden; }
@@ -1312,7 +1244,6 @@
       .review-opt { flex-wrap: wrap; }
       .review-opt-main { flex-basis: 100%; }
       .review-opt-note { margin-left: 36px; }
-      #header-source-tag { display: none; }
       .review-foot .btn { flex: 1; }
     }
 
@@ -1321,9 +1252,6 @@
       .landing-grid,
       .exam-workspace {
         grid-template-columns: 1fr;
-      }
-      .nav-mobile-toggle {
-        display: inline-flex;
       }
       .nav-body.is-collapsed {
         display: none;
@@ -1337,7 +1265,6 @@
       }
       .question-card,
       .result-hero-card,
-      .subtest-card,
       .panel-card,
       .layer--spacious {
         padding: var(--space-md);
@@ -1370,6 +1297,123 @@
       }
     }
 
+    /* PENYEMPURNAAN: hierarki, ponsel, dan keadaan kontrol */
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    p.mt-xs { margin-top: var(--space-xs); }
+    p.mt-sm { margin-top: 0.75rem; }
+    h3.mb-sm { margin-bottom: 0.75rem; }
+    .icon { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .masthead { flex-wrap: nowrap; }
+    .section-title { font-weight: 700; }
+    .question-stem { max-width: 72ch; }
+    .option-btn, .review-opt { font-size: 1rem; }
+    .option-btn:hover:not(.is-selected) { border-color: var(--outline); }
+    /* Di layar sentuh, warna hover tertinggal dan tampak seperti jawaban terpilih. */
+    @media (hover: none) {
+      .option-btn:hover:not(.is-selected) { background: var(--surface-container); border-color: transparent; }
+    }
+    .nav-num-btn sup { font-size: 0.6875rem; }
+    .pill-select {
+      appearance: none;
+      padding-right: 44px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23930b17' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 16px;
+      text-overflow: ellipsis;
+    }
+    [data-theme="dark"] .pill-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe4e5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+    .pill-select option { background: var(--background); color: var(--on-surface); }
+
+    /* Halaman awal */
+    .ringkas-ujian { margin: 0; color: var(--on-surface-variant); }
+    .ringkas-ujian strong { color: var(--on-surface); font-variant-numeric: tabular-nums; }
+    .landing-actions { margin-top: 0; }
+    .landing-actions .btn { min-height: 52px; font-size: 1rem; }
+    .formasi-khusus-group summary .icon { transition: transform var(--dur-short) var(--ease-out); }
+    .formasi-khusus-group[open] summary .icon { transform: rotate(180deg); }
+    .materi-list { margin: 0; display: grid; gap: var(--space-md); }
+    .materi-list dt { font-weight: 700; }
+    .materi-list dd { margin: 2px 0 0; color: var(--on-surface-variant); }
+    .spec-table { border-radius: 0.75rem; overflow: hidden; }
+
+    /* Ujian */
+    #view-exam { margin-top: calc(-1 * var(--space-lg)); }
+    .exam-topbar { border-top: 0; }
+    .question-card, #review-soal { scroll-margin-top: 88px; }
+    #btn-toggle-nav { display: none; }
+
+    /* Hasil */
+    .result-hero-card { gap: var(--space-md); }
+    .result-hero-card .section-title { font-size: 1.5rem; }
+    .result-hero-card.is-pass .section-title { color: var(--on-positive-container); }
+    .result-hero-card.is-fail .section-title { color: var(--error); }
+    .result-top-row { align-items: center; flex-wrap: nowrap; }
+    .result-top-row > div:first-child { display: grid; gap: var(--space-sm); }
+    .result-top-row p { margin: 0; max-width: 60ch; }
+    .result-total-score { white-space: nowrap; }
+    .result-actions-bar { padding-top: var(--space-md); }
+    .subtest-list { padding-block: var(--space-sm); }
+    .subtest-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 2fr) 7.5rem 9rem;
+      align-items: center;
+      gap: var(--space-lg);
+      padding: var(--space-md) 0;
+    }
+    .subtest-row + .subtest-row { border-top: var(--rule); }
+    .subtest-row p { margin: 0; }
+    .subtest-row .tag { justify-self: end; }
+    .subtest-nilai { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+    .subtest-nilai small { font-size: 0.8125rem; font-weight: 500; color: var(--on-surface-variant); }
+
+    @media (max-width: 900px) {
+      #btn-toggle-nav { display: inline-flex; }
+      .nav-panel { order: -1; }
+      .nav-panel:has(.is-collapsed) { display: none; }
+      .subtest-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm) var(--space-md); }
+      .subtest-row .progress-track { grid-column: 1 / -1; order: 3; }
+      .subtest-row .subtest-info { order: 1; }
+      .subtest-row .subtest-nilai { order: 2; }
+      .subtest-row .tag { order: 4; justify-self: start; }
+    }
+
+    @media (max-width: 640px) {
+      .masthead { padding: 0.625rem var(--space-xs); }
+      #theme-toggle-label { display: none; }
+      .theme-toggle-btn { width: 44px; padding: 0; }
+      .theme-toggle-btn svg { width: 20px; height: 20px; }
+      #view-exam { margin-top: calc(-1 * var(--space-md)); }
+      .exam-topbar { flex-wrap: nowrap; margin-inline: calc(-1 * var(--space-sm)); border-inline: 0; border-radius: 0; padding: var(--space-sm) var(--space-md); }
+      .exam-topbar-actions { flex-wrap: nowrap; }
+      #exam-formasi-badge, #exam-paket-badge, #btn-fullscreen, .timer-box .mono-label { display: none; }
+      .timer-box { padding: 0 0.75rem; }
+      .exam-workspace.mt-lg { margin-top: var(--space-md); }
+      .exam-controls {
+        position: sticky;
+        bottom: 0;
+        z-index: 20;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        margin: 0 calc(-1 * var(--space-md)) calc(-1 * var(--space-md));
+        padding: var(--space-sm) var(--space-md) max(var(--space-sm), env(safe-area-inset-bottom));
+        background: var(--background);
+        border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      }
+      [data-theme="dark"] .exam-controls { background: var(--surface-container-low); }
+      .exam-controls-group { width: auto; flex-wrap: nowrap; }
+      .exam-controls-group:last-child { flex: 1; }
+      .exam-controls .btn { padding-inline: 0.875rem; white-space: nowrap; }
+      #btn-prev { flex: 0 0 44px; padding: 0; }
+      #btn-prev span { display: none; }
+      .result-top-row { flex-wrap: wrap; }
+      .review-foot .btn { padding-inline: var(--space-sm); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -1385,13 +1429,9 @@
     <!-- MASTHEAD -->
     <header class="masthead">
       <div>
-        <p class="mono-label">SISTEM EVALUASI MANDIRI · STANDAR SKD CPNS 2027</p>
         <h1 class="display-title">Simulasi CAT <strong>SKD CPNS 2027</strong></h1>
       </div>
       <div class="masthead-meta">
-        <span class="tag" id="header-paket-tag">Paket Soal: Dinamis 2027</span>
-        <span class="tag tag--neutral" id="header-status-tag">Pemilihan Formasi</span>
-        <span class="tag tag--neutral" id="header-source-tag">Sumber: Memuat soal online…</span>
         <button type="button" class="btn btn--ghost theme-toggle-btn" id="btn-theme-toggle" onclick="toggleTheme()" aria-pressed="false" aria-label="Beralih ke tema gelap">
           <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -1404,38 +1444,14 @@
     <main id="app-main">
       <!-- VIEW 1: LANDING PAGE -->
       <section id="view-landing" class="view-section">
-        <div class="kpi-strip">
-          <div class="kpi-tile kpi-tile--primary">
-            <p class="mono-label">Total Butir Soal</p>
-            <p class="kpi-value">110</p>
-            <p class="kpi-caption">30 TWK · 35 TIU · 45 TKP</p>
-          </div>
-          <div class="kpi-tile">
-            <p class="mono-label">Durasi Ujian</p>
-            <p class="kpi-value" id="kpi-duration-val">100 <span class="unit-sm">mnt</span></p>
-            <p class="kpi-caption" id="kpi-duration-cap">Rata-rata 54,5 detik/soal (130 mnt Disabilitas Netra)</p>
-          </div>
-          <div class="kpi-tile">
-            <p class="mono-label">Skor Maksimal</p>
-            <p class="kpi-value">550</p>
-            <p class="kpi-caption">150 TWK · 175 TIU · 225 TKP</p>
-          </div>
-          <div class="kpi-tile">
-            <p class="mono-label">Kisi-Kisi &amp; Level</p>
-            <p class="kpi-value">HOTS</p>
-            <p class="kpi-caption">KepmenPANRB No. 674/2026</p>
-          </div>
-        </div>
-
         <div class="landing-grid">
           <section class="layer--spacious stack-md">
-            <div class="section-head">
-              <h2 class="section-title">Pilih Kategori Formasi CPNS 2027</h2>
-              <span class="mono-label">Wajib sebelum mulai</span>
+            <div class="stack-sm">
+              <h2 class="section-title" id="formasi-group-label">Pilih formasi, lalu mulai simulasi</h2>
+              <p class="ringkas-ujian"><strong>110</strong> soal, <strong id="landing-durasi">100 menit</strong>, nilai maksimal <strong>550</strong>. Setiap simulasi memakai paket soal baru.</p>
             </div>
 
             <div class="field-group">
-              <span class="field-label" id="formasi-group-label">Kategori Formasi Tujuan Anda</span>
               <div class="formasi-list" role="radiogroup" aria-labelledby="formasi-group-label" id="formasi-list">
                 <!-- Populated by JS -->
               </div>
@@ -1444,8 +1460,8 @@
             <label class="switch-row" for="toggle-strict-proctoring">
               <input type="checkbox" id="toggle-strict-proctoring" onchange="toggleStrictProctoring(this.checked)">
               <span>
-                <span class="formasi-title">Mode Pengawasan Ketat (Anti-Pindah Tab)</span>
-                <span class="formasi-desc">Jika aktif, timer dijeda dan pelanggaran dicatat saat Anda meninggalkan jendela ujian (maks. 3 kali). Biarkan nonaktif untuk latihan mandiri.</span>
+                <span class="formasi-title">Mode pengawasan ketat</span>
+                <span class="formasi-desc">Waktu dijeda dan pelanggaran dicatat saat Anda meninggalkan halaman ujian. Ujian berhenti pada pelanggaran keempat.</span>
               </span>
             </label>
 
@@ -1459,10 +1475,10 @@
 
             <div class="landing-actions">
               <button type="button" class="btn btn--primary" id="btn-start-exam" onclick="startNewExam()">
-                <span>Mulai Simulasi CAT 2027 (110 Soal Baru)</span>
+                <span>Mulai Simulasi</span>
               </button>
               <button type="button" class="btn btn--secondary" id="btn-resume-exam" onclick="resumeSavedExam()" hidden>
-                <span>Lanjutkan Sesi Tersimpan</span>
+                <span>Lanjutkan Simulasi Tersimpan</span>
               </button>
             </div>
           </section>
@@ -1470,7 +1486,7 @@
           <aside class="layer--spacious stack-lg">
             <div>
               <div class="section-head">
-                <h2 class="section-title">Struktur &amp; Ambang Batas 2027</h2>
+                <h2 class="section-title">Susunan dan ambang batas</h2>
                 <span class="mono-label">KepmenPANRB 674/2026</span>
               </div>
               <table class="spec-table">
@@ -1514,14 +1530,14 @@
               </p>
             </div>
 
-            <div class="layer">
-              <p class="mono-label mb-xs">Kisi-Kisi &amp; Ketentuan CAT 2027</p>
-              <ul class="kisi-list">
-                <li><strong>TWK (30 soal):</strong> Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia.</li>
-                <li><strong>TIU (35 soal):</strong> Verbal (Silogisme, Penalaran Induktif, Analitis), Numerik (Berhitung, Deret, Perbandingan 2–3 Data, Soal Cerita), dan Figural (Serial, Analogi, Penalaran Matriks).</li>
-                <li><strong>TKP (45 soal):</strong> Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme, dan Anti Radikalisme (skala 1–5, kosong 0).</li>
-                <li><strong>Bobot &amp; Durasi:</strong> TWK/TIU benar +5 (salah/kosong 0). Durasi 100 menit (130 menit khusus Disabilitas Sensorik Netra).</li>
-              </ul>
+            <div>
+              <h3 class="subhead mb-sm">Materi yang diujikan</h3>
+              <dl class="materi-list">
+                <div><dt>TWK</dt><dd>Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia.</dd></div>
+                <div><dt>TIU</dt><dd>Verbal (Silogisme, Penalaran Induktif, Analitis), Numerik (Berhitung, Deret, Perbandingan 2–3 Data, Soal Cerita), dan Figural (Serial, Analogi, Penalaran Matriks).</dd></div>
+                <div><dt>TKP</dt><dd>Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme, dan Anti Radikalisme.</dd></div>
+                <div><dt>Penilaian</dt><dd>TWK dan TIU bernilai 5 jika benar dan 0 jika salah atau kosong. TKP bernilai 1–5, kosong 0. Durasi khusus Disabilitas Sensorik Netra 130 menit.</dd></div>
+              </dl>
             </div>
           </aside>
         </div>
@@ -1540,7 +1556,8 @@
             <span class="mono-label" id="exam-progress-label">Dijawab: 0 / 110</span>
           </div>
           <div class="exam-topbar-actions">
-            <button type="button" class="btn btn--ghost btn--compact" id="btn-fullscreen" onclick="toggleExamFullscreen()" title="Jika diblokir browser, gunakan tombol F11">Masuk Fullscreen</button>
+            <button type="button" class="btn btn--ghost btn--compact" id="btn-fullscreen" onclick="toggleExamFullscreen()" title="Jika diblokir browser, gunakan tombol F11">Layar Penuh</button>
+            <button type="button" class="btn btn--secondary btn--compact" id="btn-toggle-nav" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="nav-body">Daftar Soal</button>
             <div class="timer-box" id="timer-box" role="timer" aria-label="Sisa waktu ujian">
               <span class="mono-label">Sisa Waktu</span>
               <span class="timer-value" id="timer-display">100:00</span>
@@ -1584,8 +1601,8 @@
 
             <div class="exam-controls">
               <div class="exam-controls-group">
-                <button type="button" class="btn btn--ghost" id="btn-prev" onclick="goPrevQuestion()">Sebelumnya</button>
-                <button type="button" class="btn btn--secondary" id="btn-flag" onclick="toggleFlagCurrent()">Tandai Ragu-ragu</button>
+                <button type="button" class="btn btn--ghost" id="btn-prev" onclick="goPrevQuestion()" aria-label="Soal sebelumnya"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg><span>Sebelumnya</span></button>
+                <button type="button" class="btn btn--secondary" id="btn-flag" onclick="toggleFlagCurrent()">Ragu-ragu</button>
               </div>
               <div class="exam-controls-group">
                 <button type="button" class="btn btn--primary" id="btn-save-next" onclick="saveAndNext()">Simpan &amp; Lanjutkan</button>
@@ -1596,11 +1613,6 @@
 
           <!-- Navigator Panel -->
           <aside class="nav-panel" aria-label="Navigasi Nomor Soal">
-            <button type="button" class="btn btn--secondary nav-mobile-toggle" id="btn-toggle-nav" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="nav-body">
-              <span>Navigasi Nomor Soal (1–110)</span>
-              <span class="mono-label" id="nav-toggle-state">Buka</span>
-            </button>
-
             <div id="nav-body" class="nav-body">
               <div class="panel-card">
                 <label class="panel-title panel-title--accent" for="nav-section-select">Tipe Soal</label>
@@ -1644,45 +1656,32 @@
           <!-- Hero Scorecard -->
           <div class="result-hero-card" id="result-hero-card">
             <div class="result-top-row">
-              <div class="result-score-block">
-                <p class="mono-label" id="result-formasi-label">HASIL SIMULASI SKD CPNS 2027 · FORMASI UMUM</p>
-                <div class="result-total-score">
-                  <span id="result-total-val">0</span> <span class="result-total-max">/ 550</span>
-                </div>
-                <p class="mt-xs" id="result-verdict-detail"></p>
+              <div>
+                <h2 class="section-title" id="result-verdict-badge">Hasil simulasi</h2>
+                <p id="result-verdict-detail"></p>
+                <p class="kpi-caption" id="result-ringkas"></p>
               </div>
-              <div class="result-verdict-col">
-                <span class="tag tag--lg" id="result-verdict-badge">MEMUAT...</span>
-                <span class="mono-label" id="result-time-used">Waktu Pengerjaan: 00 menit 00 detik</span>
+              <div class="result-total-score">
+                <span id="result-total-val">0</span> <span class="result-total-max">/ 550</span>
               </div>
-            </div>
-
-            <div class="result-meta-grid" id="result-meta-grid">
-              <!-- Populated by JS -->
             </div>
 
             <div class="result-actions-bar">
-              <button type="button" class="btn btn--primary" onclick="retakeNewExam()">Ulangi Ujian (Generate Soal Baru)</button>
-              <button type="button" class="btn btn--secondary" onclick="exportResultCsv()">Unduh Rapor Hasil (CSV)</button>
+              <button type="button" class="btn btn--primary" onclick="retakeNewExam()">Ulangi dengan Soal Baru</button>
+              <button type="button" class="btn btn--secondary" onclick="exportResultCsv()">Unduh Rapor (CSV)</button>
               <button type="button" class="btn btn--ghost" onclick="backToLanding()">Kembali ke Halaman Awal</button>
             </div>
           </div>
 
-          <!-- 3 Subtest Breakdown Cards -->
-          <div>
-            <div class="section-head">
-              <h2 class="section-title">Rincian Pencapaian Ambang Batas (Passing Grade) 2027</h2>
-              <span class="mono-label" id="result-pg-rule-note">Aturan Formasi</span>
-            </div>
-            <div class="subtest-grid" id="subtest-cards-grid">
-              <!-- Populated by JS -->
-            </div>
-          </div>
+          <section class="stack-md">
+            <h2 class="section-title">Nilai per subtes</h2>
+            <div class="panel-card subtest-list" id="subtest-cards-grid"></div>
+          </section>
 
           <!-- Detailed Review -->
           <div class="stack-md">
             <div>
-              <h2 class="section-title">Pembahasan Lengkap (110 Soal)</h2>
+              <h2 class="section-title">Pembahasan</h2>
               <p class="kpi-caption mt-xs">Pilih nomor di Daftar Soal. Huruf kecil di sudut nomor adalah jawaban Anda.</p>
             </div>
 
@@ -1695,8 +1694,8 @@
                       <span class="mono-label" id="review-subcat"></span>
                     </div>
                     <div class="row-wrap">
-                      <button type="button" class="btn btn--primary icon-btn" data-geser="-1" onclick="geserReview(-1)" aria-label="Soal sebelumnya">‹</button>
-                      <button type="button" class="btn btn--primary icon-btn" data-geser="1" onclick="geserReview(1)" aria-label="Soal berikutnya">›</button>
+                      <button type="button" class="btn btn--primary icon-btn" data-geser="-1" onclick="geserReview(-1)" aria-label="Soal sebelumnya"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+                      <button type="button" class="btn btn--primary icon-btn" data-geser="1" onclick="geserReview(1)" aria-label="Soal berikutnya"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
                     </div>
                   </div>
                   <p class="question-stem" id="review-stem"></p>
@@ -1745,7 +1744,7 @@
 
     <footer class="app-footer">
       <span>Simulasi CAT SKD CPNS 2027 · Mengacu pada KepmenPANRB No. 674 Tahun 2026 (110 soal: 30 TWK, 35 TIU, 45 TKP · durasi 100/130 menit).</span>
-      <span>Konsep: Portal CAT BKN &amp; KemenPAN-RB · Soal latihan, bukan soal resmi.</span>
+      <span>Soal latihan, bukan soal resmi BKN. <span id="header-source-tag">Memuat bank soal…</span></span>
     </footer>
   </div>
 
@@ -3193,11 +3192,9 @@
       const el = document.getElementById('header-source-tag');
       if (!el) return;
       if (ONLINE_BANK.available && onlineBankCount() > 0) {
-        el.textContent = `Sumber: Online ${onlineBankCount()} soal + HOTS Bawaan`;
-        el.className = 'tag tag--positive';
+        el.textContent = `Bank soal: ${onlineBankCount()} soal daring dan soal bawaan.`;
       } else {
-        el.textContent = 'Sumber: Soal HOTS Bawaan (offline)';
-        el.className = 'tag tag--neutral';
+        el.textContent = 'Bank soal: soal bawaan (bank daring tidak termuat).';
       }
     }
 
@@ -4519,18 +4516,6 @@
         if (el) el.hidden = (v !== viewName);
       });
 
-      const statusTag = document.getElementById('header-status-tag');
-      if (statusTag) {
-        if (viewName === 'landing') statusTag.textContent = 'Pemilihan Formasi';
-        else if (viewName === 'exam') statusTag.textContent = 'Ujian Berlangsung';
-        else statusTag.textContent = 'Hasil & Pembahasan';
-      }
-
-      const paketTag = document.getElementById('header-paket-tag');
-      if (paketTag && appState.activeExam) {
-        paketTag.textContent = `Paket: ${appState.activeExam.paketCode}`;
-      }
-
       if (viewName === 'exam') {
         updateFullscreenButton();
       } else {
@@ -4571,7 +4556,7 @@
         <details class="formasi-khusus-group" ${isKhususSelected ? 'open' : ''}>
           <summary>
             <span>Kebutuhan Khusus (${khususItems.length} Kategori${isKhususSelected ? ` · Terpilih: ${curF.nama}` : ''})</span>
-            <span class="formasi-khusus-chevron">Buka / Tutup</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
           </summary>
           <div class="formasi-khusus-body">
             ${khususItems.map(renderFormasiCard).join('')}
@@ -4582,17 +4567,8 @@
       const strictToggle = document.getElementById('toggle-strict-proctoring');
       if (strictToggle) strictToggle.checked = Boolean(appState.strictProctoring);
 
-      const durValEl = document.getElementById('kpi-duration-val');
-      const durCapEl = document.getElementById('kpi-duration-cap');
-      if (durValEl) {
-        const mins = curF.durationMin || 100;
-        durValEl.innerHTML = `${mins} <span class="unit-sm">mnt</span>`;
-      }
-      if (durCapEl) {
-        durCapEl.textContent = (curF.durationMin === 130)
-          ? 'Durasi khusus Disabilitas Sensorik Netra (70,9 detik/soal)'
-          : 'Rata-rata 54,5 detik/soal (130 mnt Disabilitas Netra)';
-      }
+      const durasiEl = document.getElementById('landing-durasi');
+      if (durasiEl) durasiEl.textContent = `${curF.durationMin || 100} menit`;
 
       const resumeBtn = document.getElementById('btn-resume-exam');
       const resumeNotice = document.getElementById('landing-resume-notice');
@@ -4695,7 +4671,7 @@
     // =========================================================================
     function updateFullscreenButton() {
       const btn = document.getElementById('btn-fullscreen');
-      if (btn) btn.textContent = document.fullscreenElement ? 'Keluar Fullscreen' : 'Masuk Fullscreen';
+      if (btn) btn.textContent = document.fullscreenElement ? 'Keluar Layar Penuh' : 'Layar Penuh';
     }
 
     function requestExamFullscreen(silent) {
@@ -4880,7 +4856,7 @@
 
       if (btnPrev) btnPrev.disabled = (idx === 0);
       if (btnFlag) {
-        btnFlag.textContent = isFlagged ? 'Batalkan Ragu-ragu' : 'Tandai Ragu-ragu';
+        btnFlag.textContent = isFlagged ? 'Batal Ragu' : 'Ragu-ragu';
         btnFlag.className = isFlagged ? 'btn btn--warning' : 'btn btn--secondary';
         btnFlag.setAttribute('aria-pressed', String(isFlagged));
       }
@@ -4912,12 +4888,19 @@
       announceExam(exam.skipped[idx] ? `Soal ${idx + 1} ditandai ragu-ragu.` : `Tanda ragu-ragu pada soal ${idx + 1} dibatalkan.`);
     }
 
+    // Setelah pindah soal, tampilkan awal soal bila sudah tergulir melewatinya.
+    function keAwalSoal() {
+      const kartu = document.querySelector('.question-card');
+      if (kartu.getBoundingClientRect().top < 0) kartu.scrollIntoView();
+    }
+
     function goPrevQuestion() {
       const exam = appState.activeExam;
       if (!exam || exam.currentIdx <= 0) return;
       exam.currentIdx -= 1;
       renderCurrentQuestion();
       renderNavigator();
+      keAwalSoal();
     }
 
     function saveAndNext() {
@@ -4926,6 +4909,7 @@
       exam.currentIdx += 1;
       renderCurrentQuestion();
       renderNavigator();
+      keAwalSoal();
       saveAppStateSafe();
     }
 
@@ -4935,6 +4919,8 @@
       exam.currentIdx = idx;
       renderCurrentQuestion();
       renderNavigator();
+      if (mobileNavOpen && window.innerWidth <= 900) toggleMobileNav();
+      keAwalSoal();
     }
 
     function setNavSection(sec) {
@@ -4979,11 +4965,13 @@
     function toggleMobileNav() {
       mobileNavOpen = !mobileNavOpen;
       const body = document.getElementById('nav-body');
-      const lbl = document.getElementById('nav-toggle-state');
       const btn = document.getElementById('btn-toggle-nav');
       if (body) body.classList.toggle('is-collapsed', !mobileNavOpen);
-      if (lbl) lbl.textContent = mobileNavOpen ? 'Tutup' : 'Buka';
-      if (btn) btn.setAttribute('aria-expanded', String(mobileNavOpen));
+      if (btn) {
+        btn.textContent = mobileNavOpen ? 'Tutup Daftar' : 'Daftar Soal';
+        btn.setAttribute('aria-expanded', String(mobileNavOpen));
+      }
+      if (mobileNavOpen) window.scrollTo({ top: 0 });
     }
 
     function abandonToLanding(btn) {
@@ -5015,7 +5003,10 @@
       if (summary) {
         summary.textContent = `Anda telah menjawab ${answered} dari 110 soal (${empty} soal kosong${flagged > 0 ? `, ${flagged} soal ditandai ragu-ragu` : ''}). Apakah Anda yakin ingin mengakhiri simulasi dan menghitung skor akhir?`;
       }
-      if (panel) panel.hidden = false;
+      if (panel) {
+        panel.hidden = false;
+        panel.scrollIntoView({ block: 'center' });
+      }
     }
 
     function cancelFinishConfirm() {
@@ -5091,53 +5082,40 @@
       const res = computeScores(exam);
 
       const hero = document.getElementById('result-hero-card');
-      const formLbl = document.getElementById('result-formasi-label');
       const totalVal = document.getElementById('result-total-val');
       const verdictBadge = document.getElementById('result-verdict-badge');
       const verdictDetail = document.getElementById('result-verdict-detail');
-      const timeUsedEl = document.getElementById('result-time-used');
-      const metaGrid = document.getElementById('result-meta-grid');
-      const pgRuleNote = document.getElementById('result-pg-rule-note');
 
       if (hero) {
         hero.classList.remove('is-pass', 'is-fail');
         hero.classList.add(res.passed ? 'is-pass' : 'is-fail');
       }
-      if (formLbl) formLbl.textContent = `HASIL SIMULASI SKD CPNS 2027 · ${res.fObj.nama.toUpperCase()} · ${exam.paketCode}`;
       if (totalVal) totalVal.textContent = res.total;
       if (verdictBadge) {
-        verdictBadge.className = `tag tag--lg ${res.passed ? 'tag--positive' : 'tag--error'}`;
         verdictBadge.textContent = (res.fObj.mode === 'peringkat_terendah')
-          ? 'TERCATAT — ACUAN NILAI TERENDAH KATEGORI'
-          : (res.passed ? 'MEMENUHI AMBANG BATAS (LULUS PG)' : 'BELUM MEMENUHI AMBANG BATAS');
+          ? 'Nilai tercatat'
+          : (res.passed ? 'Memenuhi ambang batas' : 'Belum memenuhi ambang batas');
       }
       if (verdictDetail) {
         if (res.fObj.mode === 'per_subtest') {
           verdictDetail.textContent = res.passed
-            ? `Selamat! Seluruh subtes melampaui ambang batas Formasi ${res.fObj.nama} (TWK ≥ ${res.fObj.twkMin}, TIU ≥ ${res.fObj.tiuMin}, TKP ≥ ${res.fObj.tkpMin}).`
-            : `Perhatian: Masih terdapat subtes di bawah ambang batas Formasi ${res.fObj.nama}. Tinjau pembahasan bertanda merah di bawah.`;
+            ? `Semua subtes mencapai ambang batas formasi ${res.fObj.nama} (TWK ≥ ${res.fObj.twkMin}, TIU ≥ ${res.fObj.tiuMin}, TKP ≥ ${res.fObj.tkpMin}).`
+            : `Masih ada subtes di bawah ambang batas formasi ${res.fObj.nama}. Pelajari pembahasan soal yang bertanda merah.`;
         } else if (res.fObj.mode === 'peringkat_terendah') {
           verdictDetail.textContent = `Sesuai Lampiran II KepmenPANRB No. 674/2026, ambang batas Olahragawan Berprestasi ditetapkan berdasarkan nilai terendah pelamar pada kategori tersebut.`;
         } else {
           verdictDetail.textContent = res.passed
-            ? `Selamat! Nilai kumulatif (≥ ${res.fObj.totalMin}) dan nilai TIU (≥ ${res.fObj.tiuMin}) memenuhi ambang batas Formasi ${res.fObj.nama}.`
+            ? `Nilai kumulatif (≥ ${res.fObj.totalMin}) dan nilai TIU (≥ ${res.fObj.tiuMin}) memenuhi ambang batas Formasi ${res.fObj.nama}.`
             : `Belum memenuhi syarat Formasi ${res.fObj.nama} (Kumulatif min. ${res.fObj.totalMin} dan TIU min. ${res.fObj.tiuMin}).`;
         }
       }
 
       const usedM = Math.floor(exam.durationUsed / 60);
       const usedS = exam.durationUsed % 60;
-      if (timeUsedEl) timeUsedEl.textContent = `Durasi Pengerjaan: ${usedM} menit ${usedS} detik`;
-      if (pgRuleNote) pgRuleNote.textContent = res.fObj.nama;
-
-      if (metaGrid) {
-        metaGrid.innerHTML = `
-          <div><p class="mono-label">Soal Terjawab</p><p class="subhead">${res.answeredTotal} / 110 butir</p></div>
-          <div><p class="mono-label">TWK Benar</p><p class="subhead">${res.twkCorrect} / 30 soal</p></div>
-          <div><p class="mono-label">TIU Benar</p><p class="subhead">${res.tiuCorrect} / 35 soal</p></div>
-          <div><p class="mono-label">TKP Poin Penuh (5)</p><p class="subhead">${res.tkpMaxCount} / 45 soal</p></div>
-          <div><p class="mono-label">Pelanggaran Fokus</p><p class="subhead">${exam.violations || 0} kali meninggalkan halaman</p></div>
-        `;
+      const ringkas = document.getElementById('result-ringkas');
+      if (ringkas) {
+        ringkas.textContent = `${res.fObj.nama}, paket ${exam.paketCode}. ${res.answeredTotal} dari 110 soal dijawab dalam ${usedM} menit ${usedS} detik.`
+          + (exam.violations ? ` Meninggalkan halaman ${exam.violations} kali.` : '');
       }
 
       const subGrid = document.getElementById('subtest-cards-grid');
@@ -5150,7 +5128,7 @@
             pg: res.fObj.mode === 'per_subtest' ? res.fObj.twkMin : 65,
             pass: res.fObj.mode === 'per_subtest' ? res.passTwk : true,
             pgText: res.fObj.mode === 'per_subtest' ? `Ambang Batas: ${res.fObj.twkMin}` : `Acuan Umum: 65 (Kumulatif)`,
-            detail: `${res.twkCorrect} jawaban benar dari 30 soal`
+            detail: `${res.twkCorrect} jawaban benar dari 30 soal, ambang batas ${res.fObj.mode === 'per_subtest' ? res.fObj.twkMin : 'kumulatif'}`
           },
           {
             code: 'TIU',
@@ -5158,8 +5136,8 @@
             score: res.tiu, max: 175,
             pg: res.fObj.tiuMin,
             pass: res.passTiu,
-            pgText: `Ambang Batas Formasi: ${res.fObj.tiuMin}`,
-            detail: `${res.tiuCorrect} jawaban benar dari 35 soal`
+            pgText: `Ambang Batas: ${res.fObj.tiuMin}`,
+            detail: `${res.tiuCorrect} jawaban benar dari 35 soal, ambang batas ${res.fObj.tiuMin}`
           },
           {
             code: 'TKP',
@@ -5168,31 +5146,30 @@
             pg: res.fObj.mode === 'per_subtest' ? res.fObj.tkpMin : 166,
             pass: res.fObj.mode === 'per_subtest' ? res.passTkp : true,
             pgText: res.fObj.mode === 'per_subtest' ? `Ambang Batas: ${res.fObj.tkpMin}` : `Acuan Umum: 166 (Kumulatif)`,
-            detail: `${res.tkpMaxCount} jawaban opsi maksimal (5 poin) dari 45 soal`
+            detail: `${res.tkpMaxCount} jawaban bernilai 5 dari 45 soal, ambang batas ${res.fObj.mode === 'per_subtest' ? res.fObj.tkpMin : 'kumulatif'}`
           }
         ];
 
         subGrid.innerHTML = subCards.map(c => {
           const pct = Math.min(100, Math.round((c.score / c.max) * 100));
           const pgPct = Math.min(100, Math.round((c.pg / c.max) * 100));
+          // Pada formasi kumulatif, TWK dan TKP tidak punya ambang batas sendiri.
+          const berambang = res.fObj.mode === 'per_subtest' || c.code === 'TIU';
+          const [gaya, status] = !berambang ? ['tag--neutral', 'Bagian nilai total']
+            : c.pass ? ['tag--positive', 'Memenuhi'] : ['tag--error', `Kurang ${c.pg - c.score} poin`];
+          const isi = !berambang ? '' : c.pass ? ' progress-fill--pass' : ' progress-fill--fail';
           return `
-            <div class="subtest-card ${c.pass ? 'is-pass' : 'is-fail'}">
-              <div class="row-between">
-                <div>
-                  <p class="mono-label">${c.code}</p>
-                  <h3 class="subhead">${c.title}</h3>
-                </div>
-                <span class="tag ${c.pass ? 'tag--positive' : 'tag--error'}">${c.pass ? 'Lulus' : 'Di Bawah PG'}</span>
+            <div class="subtest-row">
+              <div class="subtest-info">
+                <h3 class="subhead">${c.title}</h3>
+                <p class="kpi-caption">${c.detail}</p>
               </div>
-              <div class="subtest-score-row">
-                <span class="kpi-value">${c.score}</span>
-                <span class="kpi-caption">/ ${c.max} (${c.pgText})</span>
-              </div>
-              <div class="progress-track" role="progressbar" aria-label="Progres ${c.code}" aria-valuenow="${c.score}" aria-valuemin="0" aria-valuemax="${c.max}">
-                <div class="progress-fill ${c.pass ? 'progress-fill--pass' : 'progress-fill--fail'}" style="width:${pct}%"></div>
+              <div class="progress-track" role="img" aria-label="Nilai ${c.score} dari ${c.max}. ${c.pgText}">
+                <div class="progress-fill${isi}" style="width:${pct}%"></div>
                 <div class="pg-marker" style="left:${pgPct}%" title="${c.pgText}"></div>
               </div>
-              <p class="kpi-caption">${c.detail}</p>
+              <p class="subtest-nilai">${c.score} <small>/ ${c.max}</small></p>
+              <span class="tag ${gaya}">${status}</span>
             </div>
           `;
         }).join('');
@@ -5427,6 +5404,11 @@
         return;
       }
 
+      if (appState.view === 'results' && appState.activeExam && !e.ctrlKey && !e.metaKey && !e.altKey
+        && !/^(input|textarea|select)$/i.test(e.target.tagName) && /^Arrow(Left|Right)$/.test(e.key)) {
+        geserReview(e.key === 'ArrowRight' ? 1 : -1);
+        return;
+      }
       if (appState.view !== 'exam' || !appState.activeExam || appState.activeExam.finished) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
 
