@@ -703,7 +703,13 @@
       color: var(--on-surface);
       display: block;
     }
+    .tabel-soal { border-collapse: collapse; max-width: 100%; }
+    .tabel-soal caption { font-weight: 600; padding: 0 8px 4px; white-space: nowrap; }
+    .tabel-soal th, .tabel-soal td { border: 1px solid var(--on-surface); padding: 6px 12px; text-align: center; }
+    @media (max-width: 480px) { .tabel-soal th, .tabel-soal td { padding: 6px; font-size: 0.875rem; } }
+
     .question-stem {
+      white-space: pre-line;
       font-size: 1.03125rem;
       line-height: 1.65;
       max-width: 68ch;
@@ -3100,6 +3106,7 @@
           if (kind === 'verbal') {
             const subLow = String(q[1] || '').toLowerCase();
             const label = /induktif/.test(subLow) ? 'TIU · Verbal Penalaran Induktif'
+              : /dua kesimpulan/.test(subLow) ? 'TIU · Verbal Silogisme (Dua Kesimpulan)'
               : /silogisme/.test(subLow) ? 'TIU · Verbal Silogisme'
               : 'TIU · Verbal Analitis';
             tiuVerbal.push([q[0], label, q[2], q[3], q[4], q[5]]);
@@ -3545,6 +3552,245 @@
       }
     }
 
+    // --- Tipe soal tambahan: soal dibuat baru dengan angka/gambar acak ---
+    const angkaId = (v, maks = 3) => v.toLocaleString('id-ID', { maximumFractionDigits: maks });
+
+    function soalTiu(id, subcat, stem, benar, pengecoh, explanation, lain) {
+      const options = shuffleArray([benar, ...pengecoh]);
+      return { id, subtest: 'TIU', subcat, stem, options, correctIdx: options.indexOf(benar), explanation, ...lain };
+    }
+
+    // Ambil 4 pengecoh berbeda dari kunci dan berbeda satu sama lain.
+    function ambilPengecoh(kunci, kandidat) {
+      return shuffleArray([...new Set(kandidat)].filter(v => v !== kunci && v > 0)).slice(0, 4);
+    }
+
+    // Dua cara pengemasan dengan total yang sama
+    function genTiuPasanganKali(idx) {
+      const pasangan = shuffleArray([[4, 5], [3, 4], [5, 6], [4, 7], [5, 8]]);
+      const faktor = shuffleArray([21, 24, 27, 32, 36, 39, 42, 48]);
+      const kali = shuffleArray([20, 30, 40, 50, 60, 70]);
+      const tulis = (a, b, c, d) => `${a} × ${b} = ${c} × ${d}`;
+      let penjelasan = '';
+      const opsi = pasangan.map(([p, q], i) => {
+        const a = p * faktor[i], b = q * kali[i], c = q * faktor[i], d = p * kali[i];
+        if (i > 0) return tulis(a, b, c, d + pick([-10, 10]));
+        penjelasan = `${a} × ${b} = ${angkaId(a * b)} dan ${c} × ${d} = ${angkaId(c * d)}. Cara cepat: ${a} : ${c} = ${p} : ${q}, sehingga pengali pasangannya harus berbanding terbalik, ${b} : ${d} = ${q} : ${p}.`;
+        return tulis(a, b, c, d);
+      });
+      return soalTiu(`tn_ps_${idx}`, 'TIU · Numerik Berhitung',
+        'Sebuah percetakan mengepak buku dengan dua cara: jumlah kardus × isi tiap kardus. Pasangan perhitungan yang menghasilkan jumlah buku yang sama adalah…',
+        opsi[0], opsi.slice(1), penjelasan);
+    }
+
+    function genTiuEstimasi(idx) {
+      const c = pick([19, 21, 29, 31, 39, 41, 49, 51]);
+      const a = c * randInt(14, 38) + randInt(1, 6);
+      const b = pick([42, 48, 53, 57, 62, 68, 73, 79, 82, 88]);
+      const nilai = (a * b) / c;
+      const kunci = Math.round(nilai / 100) * 100;
+      const geser = kunci > 800 ? pick([-4, -3, -2, -1, 0]) : -1;
+      const semua = [0, 1, 2, 3, 4].map(i => kunci + (geser + i) * 200);
+      return soalTiu(`tn_est_${idx}`, 'TIU · Numerik Berhitung',
+        `Nilai yang paling dekat dengan hasil (${angkaId(a)} × ${b}) ÷ ${c} adalah…`,
+        angkaId(kunci), semua.filter(v => v !== kunci).map(v => angkaId(v)),
+        `${angkaId(a)} ÷ ${c} ≈ ${Math.round(a / c)}, lalu ${Math.round(a / c)} × ${b} = ${angkaId(Math.round(a / c) * b)}. Nilai terdekat pada pilihan adalah ${angkaId(kunci)}.`);
+    }
+
+    function genTiuPecahanDesimal(idx) {
+      const [p, q] = pick([[3, 8], [5, 8], [7, 8], [3, 4], [1, 4]]);
+      const d = pick([1.6, 2.4, 3.2, 4.8]);
+      const [r, s, n] = pick([[1, 2, 4], [3, 4, 3], [4, 5, 4], [3, 5, 6], [1, 2, 5]]);
+      const persen = pick([5, 15, 20, 25, 35]);
+      const bulat = v => Math.round(v * 1000) / 1000;
+      const satu = bulat((p / q) * d), dua = bulat(r / s / n);
+      const hasil = bulat(satu - dua + persen / 100);
+      const kandidat = [bulat(satu - dua), bulat(satu + dua + persen / 100), ...[-0.2, -0.1, -0.05, 0.05, 0.1, 0.2, 0.25].map(x => bulat(hasil + x))];
+      return soalTiu(`tn_pd_${idx}`, 'TIU · Numerik Berhitung',
+        `Hasil dari ${p}/${q} × ${angkaId(d)} − ${r}/${s} ÷ ${n} + ${persen}% adalah…`,
+        angkaId(hasil), ambilPengecoh(hasil, kandidat).map(v => angkaId(v)),
+        `Dahulukan perkalian dan pembagian: ${p}/${q} × ${angkaId(d)} = ${angkaId(satu)} dan ${r}/${s} ÷ ${n} = ${angkaId(dua)}. Jadi ${angkaId(satu)} − ${angkaId(dua)} + ${angkaId(persen / 100)} = ${angkaId(hasil)}.`);
+    }
+
+    function genTiuKotakBilangan(idx) {
+      const k = randInt(3, 9);
+      const [a, b, c, d] = shuffleArray([3, 4, 5, 6, 7, 8, 9, 11, 12]);
+      const kunci = c * k;
+      return soalTiu(`tn_kb_${idx}`, 'TIU · Numerik Deret Angka',
+        'Kotak soal mengikuti pola yang sama dengan kotak contoh. Bilangan yang tepat untuk mengganti tanda tanya adalah…',
+        `${kunci}`, ambilPengecoh(kunci, [c * (k + 1), c * (k - 1), c * k + k, c * k - k, c * d, kunci + 2, kunci + 5, kunci - 3]).map(String),
+        `Bilangan di baris bawah adalah ${k} kali bilangan yang letaknya diagonal di baris atas: ${b} × ${k} = ${b * k} dan ${a} × ${k} = ${a * k}. Pada kotak soal, ${d} × ${k} = ${d * k}, sehingga tanda tanya = ${c} × ${k} = ${kunci}.`,
+        { tabel: [
+          { judul: 'Kotak contoh', baris: [[a, b], [b * k, a * k]] },
+          { judul: 'Kotak soal', baris: [[c, d], [d * k, '?']] }
+        ] });
+    }
+
+    const ATURAN_TABEL = [
+      { f: (a, b) => a * b + a, teks: 'kolom 1 × kolom 2 + kolom 1' },
+      { f: (a, b) => a * b - b, teks: 'kolom 1 × kolom 2 − kolom 2' },
+      { f: (a, b) => a * b + a + b, teks: 'kolom 1 × kolom 2 + kolom 1 + kolom 2' },
+      { f: (a, b) => (a + b) * 3, teks: '(kolom 1 + kolom 2) × 3' },
+      { f: (a, b) => a * a + b, teks: 'kolom 1 × kolom 1 + kolom 2' },
+      { f: (a, b) => a * b + 7, teks: 'kolom 1 × kolom 2 + 7' }
+    ];
+
+    function genTiuTabelAngka(idx) {
+      const aturan = pick(ATURAN_TABEL);
+      let baris, kosong;
+      do {
+        baris = [0, 1, 2, 3].map(() => [randInt(3, 9), randInt(2, 9)]);
+        kosong = randInt(0, 3);
+      } while (
+        new Set(baris.map(b => b.join())).size < 4 ||
+        // Aturan lain tidak boleh cocok dengan ketiga baris yang lengkap.
+        ATURAN_TABEL.some(x => x !== aturan && baris.every(([a, b], i) => i === kosong || x.f(a, b) === aturan.f(a, b)))
+      );
+      const [a, b] = baris[kosong];
+      const kunci = aturan.f(a, b);
+      const contoh = baris[kosong === 0 ? 1 : 0];
+      return soalTiu(`tn_ta_${idx}`, 'TIU · Numerik Deret Angka',
+        'Setiap baris pada tabel berikut mengikuti aturan yang sama. Nilai x adalah…',
+        `${kunci}`, ambilPengecoh(kunci, [...ATURAN_TABEL.map(x => x.f(a, b)), kunci + 2, kunci - 2, kunci + 4, kunci + 6]).map(String),
+        `Kolom 3 = ${aturan.teks}. Contohnya, baris ${contoh.join(' dan ')} menghasilkan ${aturan.f(...contoh)}. Untuk ${a} dan ${b}, nilai x = ${kunci}.`,
+        { tabel: [{ baris: baris.map(([p, q], i) => [p, q, i === kosong ? 'x' : aturan.f(p, q)]) }] });
+    }
+
+    const OPSI_KECUKUPAN = [
+      'Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup.',
+      'Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup.',
+      'Kedua pernyataan bersama-sama cukup, tetapi masing-masing saja tidak cukup.',
+      'Pernyataan (1) saja cukup dan pernyataan (2) saja juga cukup.',
+      'Kedua pernyataan bersama-sama tetap tidak cukup.'
+    ];
+
+    function genTiuKecukupanData(idx) {
+      const a = randInt(3, 9), b = randInt(2, 8);
+      const suku = (k, v) => `${k === 1 ? '' : k}${v}`;
+      const tulis = ([p, q]) => `${suku(p, 'a')} ${q < 0 ? '−' : '+'} ${suku(Math.abs(q), 'b')}`;
+      const nilai = ([p, q]) => p * a + q * b;
+      const kali = ([p, q], k) => [p * k, q * k];
+      const [target, lain1, lain2] = shuffleArray([[2, 3], [3, 2], [4, -1], [3, -2], [1, 4], [5, 1]]);
+      const kunci = randInt(0, 4);
+      const k = randInt(2, 4);
+      const [s1, s2] = [
+        [kali(target, k), lain1],
+        [lain1, kali(target, k)],
+        [lain1, lain2],
+        [kali(target, k), kali(target, k + 1)],
+        [lain1, kali(lain1, k)]
+      ][kunci];
+      const alasan = [
+        `Pernyataan (1) adalah ${k} kali ${tulis(target)}, sehingga nilainya langsung diperoleh dengan membagi ${k}. Pernyataan (2) saja masih memuat dua bilangan yang tidak diketahui.`,
+        `Pernyataan (2) adalah ${k} kali ${tulis(target)}, sehingga nilainya langsung diperoleh dengan membagi ${k}. Pernyataan (1) saja masih memuat dua bilangan yang tidak diketahui.`,
+        `Masing-masing pernyataan memuat dua bilangan yang tidak diketahui. Bersama-sama keduanya membentuk dua persamaan berbeda sehingga a = ${a} dan b = ${b} dapat ditentukan.`,
+        `Pernyataan (1) adalah ${k} kali dan pernyataan (2) adalah ${k + 1} kali ${tulis(target)}, sehingga masing-masing sudah cukup.`,
+        `Pernyataan (2) hanya ${k} kali pernyataan (1). Keduanya memberi informasi yang sama sehingga a dan b tidak dapat ditentukan.`
+      ][kunci];
+      return {
+        id: `tn_kd_${idx}`,
+        subtest: 'TIU',
+        subcat: 'TIU · Perbandingan Kuantitatif (Kecukupan Data)',
+        stem: `Bilangan real a dan b menyatakan berat dua jenis paket dalam kilogram. Berapakah nilai ${tulis(target)}?\nTentukan apakah pernyataan berikut cukup untuk menjawab pertanyaan tersebut.\n(1) ${tulis(s1)} = ${nilai(s1)}\n(2) ${tulis(s2)} = ${nilai(s2)}`,
+        options: OPSI_KECUKUPAN.slice(),
+        correctIdx: kunci,
+        explanation: alasan
+      };
+    }
+
+    function genTiuTabelSeleksi(idx) {
+      const nama = shuffleArray(['Arif', 'Bella', 'Cakra', 'Dinda', 'Erlang', 'Farah', 'Galih', 'Hesti']).slice(0, 6);
+      const minBahasa = pick([75, 78, 80]);
+      const minWawancara = { Pusat: pick([82, 84]), Daerah: pick([76, 78]) };
+      const jenis = shuffleArray(['Pusat', 'Pusat', 'Pusat', 'Daerah', 'Daerah', 'Daerah']);
+      const lulus = randInt(0, 5);
+      const baris = nama.map((n, i) => {
+        const batas = minWawancara[jenis[i]];
+        // Yang tidak lulus gagal tepat pada satu syarat.
+        const gagalBahasa = i !== lulus && i % 2 === 0;
+        const gagalWawancara = i !== lulus && i % 2 === 1;
+        return [n, jenis[i],
+          gagalBahasa ? minBahasa - randInt(1, 4) : minBahasa + randInt(0, 9),
+          gagalWawancara ? batas - randInt(1, 3) : batas + randInt(0, 8)];
+      });
+      const kunci = nama[lulus];
+      const p = baris[lulus];
+      return soalTiu(`tv_ts_${idx}`, 'TIU · Verbal Analitis',
+        `Tabel berikut memuat nilai calon peserta tugas belajar. Nilai bahasa minimal ${minBahasa} untuk semua calon. Nilai wawancara minimal ${minWawancara.Pusat} untuk pegawai pusat dan ${minWawancara.Daerah} untuk pegawai daerah. Calon yang memenuhi semua syarat adalah…`,
+        kunci, shuffleArray(nama.filter(n => n !== kunci)).slice(0, 4),
+        `${kunci} adalah pegawai ${p[1].toLowerCase()} dengan nilai bahasa ${p[2]} (minimal ${minBahasa}) dan wawancara ${p[3]} (minimal ${minWawancara[p[1]]}). Calon lain gagal pada salah satu syarat.`,
+        { tabel: [{ kepala: ['Nama', 'Asal instansi', 'Nilai bahasa', 'Nilai wawancara'], baris }] });
+    }
+
+    function bungkusSvg(isi) {
+      return `<svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><g fill="none" stroke="var(--on-surface)" stroke-width="2.5">${isi}</g></svg>`;
+    }
+
+    function soalMatriks(id, stem, sel, benar, pengecoh, explanation) {
+      const semua = shuffleArray([benar, ...pengecoh]);
+      return {
+        id, subtest: 'TIU', subcat: 'TIU · Figural Penalaran Matriks', figuralType: 'matrix', stem,
+        figuralFrames: sel, optionsSvg: semua,
+        options: ['Gambar A', 'Gambar B', 'Gambar C', 'Gambar D', 'Gambar E'],
+        correctIdx: semua.indexOf(benar), explanation
+      };
+    }
+
+    // Matriks dua unsur: bentuk luar dan bentuk dalam masing-masing muncul sekali per baris/kolom
+    function genTiuMatriksUnsur(idx) {
+      const luar = shuffleArray([
+        ['persegi', '<rect x="12" y="12" width="56" height="56"/>'],
+        ['lingkaran', '<circle cx="40" cy="40" r="29"/>'],
+        ['tanda silang', '<path d="M14 14 L66 66 M66 14 L14 66"/>'],
+        ['segitiga', '<polygon points="40,6 73,66 7,66"/>']
+      ]).slice(0, 3);
+      const dalam = shuffleArray([
+        ['belah ketupat hitam', '<polygon points="40,26 54,40 40,54 26,40" fill="var(--on-surface)"/>'],
+        ['titik hitam', '<circle cx="40" cy="42" r="8" fill="var(--on-surface)"/>'],
+        ['tanda tambah', '<path d="M40 24 V60 M22 42 H58"/>'],
+        ['cincin kecil', '<circle cx="40" cy="42" r="10"/>']
+      ]).slice(0, 3);
+      const gambar = (l, d) => bungkusSvg(luar[l][1] + dalam[d][1]);
+      const sel = [];
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) sel.push(gambar((r + c) % 3, (2 * r + c) % 3));
+      return soalMatriks(`tf_mu_${idx}`,
+        'Setiap kotak pada matriks 3×3 berikut memuat satu bentuk luar dan satu bentuk dalam. Gambar yang paling tepat untuk mengisi kotak kosong (?) adalah…',
+        sel.slice(0, 8), sel[8], [gambar(1, 1), gambar(1, 2), gambar(0, 0), gambar(2, 0)],
+        `Setiap bentuk luar dan setiap bentuk dalam muncul tepat satu kali pada tiap baris dan kolom. Baris ketiga belum memiliki ${luar[1][0]} sebagai bentuk luar dan ${dalam[0][0]} sebagai bentuk dalam.`);
+    }
+
+    // Matriks panah: kolom 3 adalah bentuk kolom 1 dengan sisi hitam menghadap arah panah kolom 2
+    function genTiuMatriksPanah(idx) {
+      const ARAH = ['atas', 'kanan', 'bawah', 'kiri'];
+      const bentuk = shuffleArray([
+        '<rect x="14" y="14" width="52" height="52"/><rect x="14" y="14" width="52" height="26" fill="var(--on-surface)"/>',
+        '<circle cx="40" cy="40" r="28"/><path d="M12 40 A28 28 0 0 1 68 40 Z" fill="var(--on-surface)"/>',
+        '<polygon points="40,8 72,40 40,72 8,40"/><polygon points="40,8 72,40 8,40" fill="var(--on-surface)"/>'
+      ]);
+      const putar = (isi, arah) => bungkusSvg(`<g transform="rotate(${arah * 90} 40 40)">${isi}</g>`);
+      const panah = arah => putar('<path d="M40 66 V14 M26 30 L40 14 L54 30"/>', arah);
+      const tujuan = shuffleArray([0, 1, 2, 3]);
+      const selisih = shuffleArray([1, 2, 3]); // arah awal berbeda dari arah panah
+      const sel = [0, 1, 2].flatMap(r => [
+        putar(bentuk[r], (tujuan[r] + selisih[r]) % 4), panah(tujuan[r]), putar(bentuk[r], tujuan[r])
+      ]);
+      const t = tujuan[2];
+      return soalMatriks(`tf_mp_${idx}`,
+        'Pada setiap baris, gambar di kolom ketiga diperoleh dari gambar pertama dan panah di sebelahnya. Gambar yang paling tepat untuk mengisi kotak kosong (?) adalah…',
+        sel.slice(0, 8), sel[8],
+        [1, 2, 3].map(x => putar(bentuk[2], (t + x) % 4)).concat(putar(bentuk[0], t)),
+        `Bentuk pada kolom pertama diputar sampai sisi hitamnya menghadap arah panah. Panah baris ketiga mengarah ke ${ARAH[t]}, sehingga sisi hitam bentuk itu berada di ${ARAH[t]}.`);
+    }
+
+    function renderTabelSoal(q) {
+      return (q.tabel || []).map(t => `
+        <table class="tabel-soal">
+          ${t.judul ? `<caption>${t.judul}</caption>` : ''}
+          ${t.kepala ? `<thead><tr>${t.kepala.map(k => `<th scope="col">${k}</th>`).join('')}</tr></thead>` : ''}
+          <tbody>${t.baris.map(b => `<tr>${b.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>`).join('');
+    }
+
     // Procedural SVG Figural Generator (Serial, Analogi, Penalaran Matriks 3×3 — KepmenPANRB 674/2026)
     function makeSvgShape(shape, rotDeg, count, filled, innerDot, outerRing) {
       const fillCol = filled ? 'var(--on-surface)' : 'none';
@@ -3813,7 +4059,13 @@
     // pembagian rata antarmateri adalah pilihan aplikasi ini.
     const TWK_ASPEK = ['Nasionalisme', 'Integritas', 'Bela Negara', 'Empat Konsensus Kebangsaan', 'Bahasa Indonesia'];
     const TKP_ASPEK = ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi (TIK)', 'Profesionalisme', 'Anti-Radikalisme'];
-    const VERBAL_ASPEK = ['TIU · Verbal Silogisme', 'TIU · Verbal Penalaran Induktif', 'TIU · Verbal Analitis'];
+    // Soal analitis keempat berasal dari genTiuTabelSeleksi.
+    const VERBAL_KUOTA = [
+      { aspek: 'TIU · Verbal Silogisme', jumlah: 3 },
+      { aspek: 'TIU · Verbal Silogisme (Dua Kesimpulan)', jumlah: 1 },
+      { aspek: 'TIU · Verbal Penalaran Induktif', jumlah: 4 },
+      { aspek: 'TIU · Verbal Analitis', jumlah: 3 }
+    ];
 
     // Bagi total secara rata; sisa bagi digilir antarmateri di setiap paket.
     function bagiKuota(aspekList, total, round) {
@@ -3874,9 +4126,13 @@
       //    12 Verbal (4 Silogisme + 4 Penalaran Induktif + 4 Analitis)
       //  + 15 Numerik (3 Berhitung + 4 Deret + 4 Perbandingan Kuantitatif 2-3 Data + 4 Soal Cerita)
       //  +  8 Figural (3 Penalaran Matriks 3×3 + 3 Serial + 2 Analogi) = 35 soal
-      const verbalRaw = pickByAspek(
-        ONLINE_BANK.tiuVerbal, TIU_VERBAL_POOL, bagiKuota(VERBAL_ASPEK, 12, appState.examRound), appState.seenVerbalIds
-      );
+      const verbalRaw = pickByAspek(ONLINE_BANK.tiuVerbal, TIU_VERBAL_POOL, VERBAL_KUOTA, appState.seenVerbalIds);
+      if (verbalRaw.length < 11) {
+        // Bank online tidak termuat: soal dua kesimpulan diganti silogisme biasa.
+        const dipakai = new Set(verbalRaw.map(q => q[0]));
+        const sisa = TIU_VERBAL_POOL.filter(q => /Silogisme/.test(q[1]) && !dipakai.has(q[0]));
+        verbalRaw.push(...shuffleArray(sisa).slice(0, 11 - verbalRaw.length));
+      }
       const tiuVerbal = verbalRaw.map(q => {
         const pairs = q[3].map((txt, idx) => ({ txt, isCorrect: idx === q[4] }));
         const shuffled = shuffleArray(pairs);
@@ -3891,24 +4147,36 @@
         };
       });
 
-      const tiuNumerik = [];
-      for (let i = 0; i < 4; i++) tiuNumerik.push(genTiuDeret(i + appState.examRound));
-      for (let i = 0; i < 3; i++) tiuNumerik.push(genTiuHitungCepat(i + appState.examRound));
-      for (let i = 0; i < 4; i++) tiuNumerik.push(genTiuSoalCerita(i + appState.examRound));
-      for (let i = 0; i < 4; i++) tiuNumerik.push(genTiuPerbandinganKuantitatif(i + appState.examRound));
+      tiuVerbal.push(genTiuTabelSeleksi(appState.examRound));
+
+      const round = appState.examRound;
+      // Berhitung: 1 bentuk lama + 2 dari 3 bentuk baru, digilir tiap paket
+      const berhitungBaru = [genTiuPasanganKali, genTiuEstimasi, genTiuPecahanDesimal];
+      const tiuNumerik = [
+        genTiuHitungCepat(round),
+        berhitungBaru[round % 3](round),
+        berhitungBaru[(round + 1) % 3](round),
+        genTiuDeret(round * 2),
+        genTiuDeret(round * 2 + 1),
+        genTiuKotakBilangan(round),
+        genTiuTabelAngka(round),
+        genTiuKecukupanData(round)
+      ];
+      for (let i = 0; i < 3; i++) tiuNumerik.push(genTiuPerbandinganKuantitatif(round * 3 + i));
+      for (let i = 0; i < 4; i++) tiuNumerik.push(genTiuSoalCerita(round + i));
 
       const tiuFigural = [
-        genTiuFigural(appState.examRound + 0, 2),
-        genTiuFigural(appState.examRound + 1, 2),
-        genTiuFigural(appState.examRound + 2, 2),
-        genTiuFigural(appState.examRound + 0, 0),
-        genTiuFigural(appState.examRound + 1, 0),
-        genTiuFigural(appState.examRound + 2, 0),
-        genTiuFigural(appState.examRound + 0, 1),
-        genTiuFigural(appState.examRound + 1, 1)
+        genTiuFigural(round, 2),
+        genTiuMatriksUnsur(round),
+        genTiuMatriksPanah(round),
+        genTiuFigural(round, 0),
+        genTiuFigural(round + 1, 0),
+        genTiuFigural(round + 2, 0),
+        genTiuFigural(round, 1),
+        genTiuFigural(round + 1, 1)
       ];
 
-      const tiuQuestions = [...tiuVerbal, ...shuffleArray([...tiuNumerik, ...tiuFigural])];
+      const tiuQuestions = [...shuffleArray(tiuVerbal), ...shuffleArray([...tiuNumerik, ...tiuFigural])];
 
       // 3. TKP: 45 soal, merata pada 6 materi
       const tkpRaw = pickByAspek(
@@ -4403,7 +4671,10 @@
       if (stemEl) stemEl.textContent = q.stem;
 
       if (figWrap) {
-        if (q.figuralFrames && q.figuralFrames.length > 0) {
+        if (q.tabel) {
+          figWrap.hidden = false;
+          figWrap.innerHTML = renderTabelSoal(q);
+        } else if (q.figuralFrames && q.figuralFrames.length > 0) {
           figWrap.hidden = false;
           figWrap.innerHTML = renderFiguralStage(q);
         } else {
@@ -4859,7 +5130,7 @@
           else statusHtml = `<span class="mark-salah">Jawaban Anda Salah (0 Poin)</span>`;
         }
 
-        const figHtml = q.figuralFrames ? `
+        const figHtml = q.tabel ? `<div class="figural-stage">${renderTabelSoal(q)}</div>` : q.figuralFrames ? `
           <div class="figural-stage figural-stage--col">
             ${renderFiguralStage(q)}
           </div>

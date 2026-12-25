@@ -11,7 +11,7 @@ const path = require('node:path');
 const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'bank-soal-online.json'), 'utf8'));
 const MATERI = {
   twk: ['Nasionalisme', 'Integritas', 'Bela Negara', 'Empat Konsensus Kebangsaan', 'Bahasa Indonesia'],
-  tiu: ['Silogisme', 'Penalaran Induktif', 'Analitis'],
+  tiu: ['Silogisme', 'Silogisme (Dua Kesimpulan)', 'Penalaran Induktif', 'Analitis'],
   tkp: ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'Teknologi Informasi (TIK)', 'Profesionalisme', 'Anti-Radikalisme'],
 };
 

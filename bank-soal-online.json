@@ -898,6 +898,146 @@
       ],
       1,
       "Zaki pagi sehingga Wira pagi. Shift pagi sudah terisi dua orang, maka Yuni dan Hana berjaga malam."
+    ],
+    [
+      "tiu27_25",
+      "Silogisme (Dua Kesimpulan)",
+      "Semua relawan yang lulus pelatihan mendapat sertifikat. Semua penerima sertifikat ditugaskan di posko.\n(1) Semua orang yang ditugaskan di posko lulus pelatihan.\n(2) Semua relawan yang lulus pelatihan ditugaskan di posko.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      1,
+      "Lulus pelatihan → sertifikat → posko, sehingga (2) benar. Arah sebaliknya pada (1) tidak dapat dipastikan karena orang lain mungkin juga bertugas di posko."
+    ],
+    [
+      "tiu27_26",
+      "Silogisme (Dua Kesimpulan)",
+      "Tidak ada dokumen rahasia yang disimpan di rak terbuka. Semua laporan audit adalah dokumen rahasia.\n(1) Tidak ada laporan audit yang disimpan di rak terbuka.\n(2) Semua dokumen rahasia adalah laporan audit.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      0,
+      "Laporan audit termasuk dokumen rahasia sehingga tidak berada di rak terbuka. Kesimpulan (2) membalik premis secara tidak sah."
+    ],
+    [
+      "tiu27_27",
+      "Silogisme (Dua Kesimpulan)",
+      "Semua pemandu museum menguasai bahasa asing. Sebagian mahasiswa adalah pemandu museum.\n(1) Sebagian mahasiswa menguasai bahasa asing.\n(2) Sebagian orang yang menguasai bahasa asing adalah mahasiswa.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      2,
+      "Mahasiswa yang menjadi pemandu pasti menguasai bahasa asing. Pernyataan \"sebagian A adalah B\" juga berarti \"sebagian B adalah A\"."
+    ],
+    [
+      "tiu27_28",
+      "Silogisme (Dua Kesimpulan)",
+      "Semua atlet renang berlatih pada pagi hari. Sebagian orang yang berlatih pada pagi hari adalah pelajar.\n(1) Sebagian atlet renang adalah pelajar.\n(2) Semua pelajar berlatih pada pagi hari.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      3,
+      "Pelajar yang berlatih pagi belum tentu atlet renang, dan pelajar lain mungkin tidak berlatih pagi. Keduanya tidak dapat dipastikan."
+    ],
+    [
+      "tiu27_29",
+      "Silogisme (Dua Kesimpulan)",
+      "Jika stok beras menipis, gudang memesan beras. Jika gudang memesan beras, truk disiapkan.\n(1) Jika stok beras menipis, truk disiapkan.\n(2) Jika truk tidak disiapkan, stok beras tidak menipis.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      2,
+      "Kesimpulan (1) diperoleh dengan merangkai kedua premis, sedangkan (2) adalah kontraposisi dari (1)."
+    ],
+    [
+      "tiu27_30",
+      "Silogisme (Dua Kesimpulan)",
+      "Jika terjadi hujan lebat, lomba ditunda. Hari ini lomba ditunda.\n(1) Hari ini terjadi hujan lebat.\n(2) Jika lomba tidak ditunda, tidak terjadi hujan lebat.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      1,
+      "Lomba dapat ditunda karena sebab lain sehingga (1) tidak pasti. Kesimpulan (2) adalah kontraposisi premis pertama."
+    ],
+    [
+      "tiu27_31",
+      "Silogisme (Dua Kesimpulan)",
+      "Semua bus di terminal timur bertenaga listrik. Bus Melati berada di terminal timur dan tidak bertenaga listrik.\n(1) Bus Melati bertenaga listrik.\n(2) Semua bus yang bertenaga listrik berada di terminal timur.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      4,
+      "Menurut premis pertama, Bus Melati harus bertenaga listrik, tetapi premis kedua menyatakan sebaliknya. Kedua premis tidak mungkin benar bersamaan."
+    ],
+    [
+      "tiu27_32",
+      "Silogisme (Dua Kesimpulan)",
+      "Semua peserta lokakarya membawa laptop. Sebagian peserta lokakarya bukan pegawai.\n(1) Sebagian orang yang membawa laptop bukan pegawai.\n(2) Semua pegawai membawa laptop.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      0,
+      "Peserta yang bukan pegawai tetap membawa laptop, sehingga (1) benar. Premis tidak menjelaskan pegawai yang bukan peserta."
+    ],
+    [
+      "tiu27_33",
+      "Silogisme (Dua Kesimpulan)",
+      "Hanya warga terdaftar yang menerima kupon. Pak Darto tidak terdaftar.\n(1) Semua warga terdaftar menerima kupon.\n(2) Pak Darto tidak menerima kupon.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      1,
+      "\"Hanya warga terdaftar yang menerima kupon\" berarti penerima pasti terdaftar, tetapi warga terdaftar belum tentu menerima. Pak Darto tidak terdaftar sehingga tidak menerima."
+    ],
+    [
+      "tiu27_34",
+      "Silogisme (Dua Kesimpulan)",
+      "Sebagian pedagang menjual sayur. Sebagian pedagang menjual buah.\n(1) Sebagian pedagang menjual sayur dan buah.\n(2) Tidak ada pedagang yang menjual sayur sekaligus buah.\nPenilaian yang tepat terhadap kedua kesimpulan adalah…",
+      [
+        "Hanya kesimpulan (1) yang pasti benar.",
+        "Hanya kesimpulan (2) yang pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya pasti benar.",
+        "Kesimpulan (1) dan (2) keduanya tidak dapat dipastikan.",
+        "Kedua premis saling bertentangan."
+      ],
+      3,
+      "Kedua kelompok pedagang mungkin beririsan dan mungkin terpisah. Premis tidak cukup untuk memastikan salah satunya."
     ]
   ],
   "tkp": [
