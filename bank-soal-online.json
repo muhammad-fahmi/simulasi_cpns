@@ -527,7 +527,7 @@
         "Penambahan koleksi buku menjadi penyebab utama naiknya jumlah pengunjung perpustakaan.",
         "Jumlah petugas perpustakaan perlu dikurangi karena tidak memengaruhi jumlah pengunjung.",
         "Seluruh pengunjung baru perpustakaan datang pada malam hari setelah selesai bekerja.",
-        "Jumlah pengunjung perpustakaan pasti akan mencapai 2.600 orang per bulan pada 2026.",
+        "Jumlah pengunjung perpustakaan pasti akan mencapai 2.600 orang per bulan pada 2027.",
         "Perpanjangan jam buka diduga berperan dalam kenaikan jumlah pengunjung perpustakaan."
       ],
       4,
@@ -748,16 +748,16 @@
     [
       "tiu27_14",
       "Penalaran Induktif",
-      "Kode arsip suatu kantor: surat masuk Maret 2025 ditulis SM-03-25, surat keluar Juli 2024 ditulis SK-07-24, dan nota dinas Oktober 2025 ditulis ND-10-25. Berdasarkan pola tersebut, kode untuk surat keluar bulan Januari 2026 adalah…",
+      "Kode arsip suatu kantor: surat masuk Maret 2025 ditulis SM-03-25, surat keluar Juli 2024 ditulis SK-07-24, dan nota dinas Oktober 2025 ditulis ND-10-25. Berdasarkan pola tersebut, kode untuk surat keluar bulan Januari 2027 adalah…",
       [
-        "ND-01-26",
-        "SK-01-26",
-        "SM-01-26",
-        "SK-26-01",
-        "SK-1-2026"
+        "ND-01-27",
+        "SK-01-27",
+        "SM-01-27",
+        "SK-27-01",
+        "SK-1-2027"
       ],
       1,
-      "Polanya adalah singkatan jenis dokumen, dua digit bulan, lalu dua digit terakhir tahun. Surat keluar Januari 2026 menjadi SK-01-26."
+      "Polanya adalah singkatan jenis dokumen, dua digit bulan, lalu dua digit terakhir tahun. Surat keluar Januari 2027 menjadi SK-01-27."
     ],
     [
       "tiu27_15",
